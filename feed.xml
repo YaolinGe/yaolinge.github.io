@@ -1,5 +1,518 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.3.2">Jekyll</generator><link href="https://yaolinge.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://yaolinge.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2025-03-12T09:26:38+01:00</updated><id>https://yaolinge.github.io/feed.xml</id><title type="html">Yao’s Profile</title><subtitle>Yao&apos;s personal webpage. Based on [*folio](https://github.com/bogoli/-folio) design.
-</subtitle><entry><title type="html">Capture the flag</title><link href="https://yaolinge.github.io/blog/2025/ctf/" rel="alternate" type="text/html" title="Capture the flag" /><published>2025-03-12T00:00:00+01:00</published><updated>2025-03-12T00:00:00+01:00</updated><id>https://yaolinge.github.io/blog/2025/ctf</id><content type="html" xml:base="https://yaolinge.github.io/blog/2025/ctf/"><![CDATA[<p>Interesting websites for capture the flag
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://yaolinge.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://yaolinge.github.io/" rel="alternate" type="text/html" hreflang="en" /><updated>2025-04-24T10:19:02+02:00</updated><id>https://yaolinge.github.io/feed.xml</id><title type="html">Yao’s Profile</title><subtitle>Yao&apos;s personal webpage. Based on [*folio](https://github.com/bogoli/-folio) design.
+</subtitle><entry><title type="html">DION career presentation</title><link href="https://yaolinge.github.io/blog/2025/DION-career/" rel="alternate" type="text/html" title="DION career presentation" /><published>2025-04-24T00:00:00+02:00</published><updated>2025-04-24T00:00:00+02:00</updated><id>https://yaolinge.github.io/blog/2025/DION-career</id><content type="html" xml:base="https://yaolinge.github.io/blog/2025/DION-career/"><![CDATA[<p><a href="https://yaolinge.github.io/assets/presentation/index.html">View Presentation</a></p>]]></content><author><name></name></author><summary type="html"><![CDATA[My journey of finding a job in Norway]]></summary></entry><entry><title type="html">Task and async in C#</title><link href="https://yaolinge.github.io/blog/2025/task/" rel="alternate" type="text/html" title="Task and async in C#" /><published>2025-03-13T00:00:00+01:00</published><updated>2025-03-13T00:00:00+01:00</updated><id>https://yaolinge.github.io/blog/2025/task</id><content type="html" xml:base="https://yaolinge.github.io/blog/2025/task/"><![CDATA[<p>Let’s explore various aspects of C# programming through different code examples.</p>
+
+<h2 id="1-parallel-processing-with-task-parallel-library-tpl">1. Parallel Processing with Task Parallel Library (TPL)</h2>
+
+<p>The first example demonstrates parallel processing using TPL:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">ParallelOptions</span> <span class="n">options</span> <span class="p">=</span> <span class="k">new</span> <span class="n">ParallelOptions</span> <span class="p">{</span> <span class="n">MaxDegreeOfParallelism</span> <span class="p">=</span> <span class="m">10</span> <span class="p">};</span>
+<span class="n">Parallel</span><span class="p">.</span><span class="nf">For</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">10</span><span class="p">,</span> <span class="n">options</span><span class="p">,</span> <span class="n">i</span> <span class="p">=&gt;</span>
+<span class="p">{</span>
+    <span class="c1">// Parallel processing code here</span>
+<span class="p">});</span>
+
+<span class="c1">// Resource-intensive computation</span>
+<span class="k">static</span> <span class="k">void</span> <span class="nf">ResourceIntensiveFunction</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="kt">double</span> <span class="n">result</span> <span class="p">=</span> <span class="m">0</span><span class="p">;</span>
+    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="p">=</span> <span class="m">0</span><span class="p">;</span> <span class="n">i</span> <span class="p">&lt;</span> <span class="m">1000000000</span><span class="p">;</span> <span class="n">i</span><span class="p">++)</span>
+    <span class="p">{</span>
+        <span class="n">result</span> <span class="p">+=</span> <span class="n">Math</span><span class="p">.</span><span class="nf">Sqrt</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This code shows how to limit parallel processing to 10 threads and measure performance using <code class="language-plaintext highlighter-rouge">Stopwatch</code>.</p>
+
+<h2 id="2-delegates-in-c">2. Delegates in C#</h2>
+
+<p>Here’s an example of using delegates for method invocation:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">delegate</span> <span class="kt">int</span> <span class="nf">Operation</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">);</span>
+
+<span class="k">public</span> <span class="k">static</span> <span class="kt">int</span> <span class="nf">Add</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="n">a</span> <span class="p">+</span> <span class="n">b</span><span class="p">;</span>
+<span class="k">public</span> <span class="k">static</span> <span class="kt">int</span> <span class="nf">Multiply</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="n">a</span> <span class="p">*</span> <span class="n">b</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="nf">PerformOperation</span><span class="p">(</span><span class="kt">int</span> <span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="n">b</span><span class="p">,</span> <span class="n">Operation</span> <span class="n">operation</span><span class="p">)</span>
+<span class="p">{</span>
+    <span class="kt">int</span> <span class="n">result</span> <span class="p">=</span> <span class="nf">operation</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">);</span>
+    <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"Result: "</span> <span class="p">+</span> <span class="n">result</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>Delegates provide a way to pass methods as parameters, enabling flexible and reusable code.</p>
+
+<h2 id="3-unicode-output-in-console">3. Unicode Output in Console</h2>
+
+<p>Console applications can display Unicode characters:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Console</span><span class="p">.</span><span class="n">OutputEncoding</span> <span class="p">=</span> <span class="n">System</span><span class="p">.</span><span class="n">Text</span><span class="p">.</span><span class="n">Encoding</span><span class="p">.</span><span class="n">Unicode</span><span class="p">;</span>
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"\u2304"</span><span class="p">);</span>        <span class="c1">// ⌄</span>
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"\U0001F4AF"</span><span class="p">);</span>    <span class="c1">// 💯</span>
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"\U0001F604"</span><span class="p">);</span>    <span class="c1">// 😄</span>
+</code></pre></div></div>
+
+<p>Setting proper encoding ensures correct display of Unicode characters.</p>
+
+<h2 id="4-asynchronous-matrix-operations">4. Asynchronous Matrix Operations</h2>
+
+<p>This example shows parallel matrix computations:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">static</span> <span class="k">async</span> <span class="n">Task</span> <span class="nf">Main</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="k">const</span> <span class="kt">int</span> <span class="n">N</span> <span class="p">=</span> <span class="m">10000</span><span class="p">;</span>
+    <span class="n">Task</span><span class="p">[]</span> <span class="n">tasks</span> <span class="p">=</span> <span class="k">new</span> <span class="n">Task</span><span class="p">[</span><span class="m">4</span><span class="p">];</span>
+    <span class="k">for</span> <span class="p">(</span><span class="kt">int</span> <span class="n">i</span> <span class="p">=</span> <span class="m">0</span><span class="p">;</span> <span class="n">i</span> <span class="p">&lt;</span> <span class="m">4</span><span class="p">;</span> <span class="n">i</span><span class="p">++)</span>
+    <span class="p">{</span>
+        <span class="n">tasks</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="p">=</span> <span class="n">Task</span><span class="p">.</span><span class="nf">Run</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="nf">ComputeMatrixInverse</span><span class="p">(</span><span class="n">N</span><span class="p">));</span>
+    <span class="p">}</span>
+    <span class="k">await</span> <span class="n">Task</span><span class="p">.</span><span class="nf">WhenAll</span><span class="p">(</span><span class="n">tasks</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The code demonstrates parallel matrix operations using Tasks for improved performance.</p>
+
+<h2 id="5-task-and-thread-management">5. Task and Thread Management</h2>
+
+<p>Here’s an example of task and thread management:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Task</span> <span class="n">singleTask</span> <span class="p">=</span> <span class="n">Task</span><span class="p">.</span><span class="nf">Run</span><span class="p">(()</span> <span class="p">=&gt;</span> <span class="p">{</span>
+    <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"Single task on thread </span><span class="p">{</span><span class="n">Thread</span><span class="p">.</span><span class="n">CurrentThread</span><span class="p">.</span><span class="n">ManagedThreadId</span><span class="p">}</span><span class="s">"</span><span class="p">);</span>
+    <span class="n">Thread</span><span class="p">.</span><span class="nf">Sleep</span><span class="p">(</span><span class="m">2000</span><span class="p">);</span>
+<span class="p">});</span>
+
+<span class="n">Parallel</span><span class="p">.</span><span class="nf">For</span><span class="p">(</span><span class="m">0</span><span class="p">,</span> <span class="m">4</span><span class="p">,</span> <span class="n">i</span> <span class="p">=&gt;</span> <span class="p">{</span>
+    <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"Parallel </span><span class="p">{</span><span class="n">i</span><span class="p">}</span><span class="s"> on thread </span><span class="p">{</span><span class="n">Thread</span><span class="p">.</span><span class="n">CurrentThread</span><span class="p">.</span><span class="n">ManagedThreadId</span><span class="p">}</span><span class="s">"</span><span class="p">);</span>
+    <span class="n">Thread</span><span class="p">.</span><span class="nf">Sleep</span><span class="p">(</span><span class="m">2000</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<p>This demonstrates different ways to handle concurrent operations in C#.</p>
+
+<h2 id="6-timer-implementation">6. Timer Implementation</h2>
+
+<p>Finally, a timer example:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">private</span> <span class="k">static</span> <span class="n">System</span><span class="p">.</span><span class="n">Timers</span><span class="p">.</span><span class="n">Timer</span> <span class="n">aTimer</span><span class="p">;</span>
+
+<span class="k">private</span> <span class="k">static</span> <span class="k">void</span> <span class="nf">SetTimer</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="n">aTimer</span> <span class="p">=</span> <span class="k">new</span> <span class="n">System</span><span class="p">.</span><span class="n">Timers</span><span class="p">.</span><span class="nf">Timer</span><span class="p">(</span><span class="m">2000</span><span class="p">);</span>
+    <span class="n">aTimer</span><span class="p">.</span><span class="n">Elapsed</span> <span class="p">+=</span> <span class="n">OnTimedEvent</span><span class="p">;</span>
+    <span class="n">aTimer</span><span class="p">.</span><span class="n">AutoReset</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
+    <span class="n">aTimer</span><span class="p">.</span><span class="n">Enabled</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This shows how to implement recurring events using Timer in C#.</p>
+
+<p>Each of these examples demonstrates different aspects of C# programming, from basic concepts to advanced parallel processing techniques. The code samples provide practical implementations that can be used as building blocks for larger applications.</p>
+
+<h1 id="volatile-keyword"><code class="language-plaintext highlighter-rouge">volatile</code> Keyword</h1>
+<h2 id="why-volatile-is-useful">Why <code class="language-plaintext highlighter-rouge">volatile</code> is Useful</h2>
+
+<p>In multi-threaded applications, threads may cache variables in their local memory, leading to inconsistencies when the variable is updated by another thread. The <code class="language-plaintext highlighter-rouge">volatile</code> keyword prevents such caching, ensuring that the variable is always read from the main memory, thus maintaining data consistency across threads.</p>
+
+<h2 id="how-volatile-is-used">How <code class="language-plaintext highlighter-rouge">volatile</code> is Used</h2>
+
+<p>To use the <code class="language-plaintext highlighter-rouge">volatile</code> keyword, simply declare the field with the <code class="language-plaintext highlighter-rouge">volatile</code> modifier. For example:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">private</span> <span class="k">volatile</span> <span class="kt">bool</span> <span class="n">keepRunning</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>In the provided code, <code class="language-plaintext highlighter-rouge">keepRunning</code> is marked as <code class="language-plaintext highlighter-rouge">volatile</code> to ensure that changes made by one thread (e.g., the <code class="language-plaintext highlighter-rouge">Stop</code> method) are immediately visible to other threads (e.g., the <code class="language-plaintext highlighter-rouge">Worker</code> method).</p>
+
+<h2 id="when-to-use-volatile">When to Use <code class="language-plaintext highlighter-rouge">volatile</code></h2>
+
+<ul>
+  <li>When a field is accessed by multiple threads without using locks.</li>
+  <li>When you need to ensure that the most recent value of a field is always read by all threads.</li>
+</ul>
+
+<h2 id="when-not-to-use-volatile">When Not to Use <code class="language-plaintext highlighter-rouge">volatile</code></h2>
+
+<ul>
+  <li>When more complex synchronization is required (e.g., atomic operations, multiple fields).</li>
+  <li>When you need to perform compound operations (e.g., incrementing a counter) that must be atomic.</li>
+  <li>When the field is not accessed by multiple threads.</li>
+</ul>
+
+<p>In such cases, other synchronization mechanisms like <code class="language-plaintext highlighter-rouge">lock</code>, <code class="language-plaintext highlighter-rouge">Monitor</code>, or <code class="language-plaintext highlighter-rouge">Interlocked</code> should be used to ensure thread safety.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+<span class="k">using</span> <span class="nn">System</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.Threading</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="k">class</span> <span class="nc">VolatileExample</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="k">volatile</span> <span class="kt">bool</span> <span class="n">keepRunning</span> <span class="p">=</span> <span class="k">true</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">Start</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">Thread</span> <span class="n">workerThread</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Thread</span><span class="p">(</span><span class="n">Worker</span><span class="p">);</span>
+        <span class="n">workerThread</span><span class="p">.</span><span class="nf">Start</span><span class="p">();</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">void</span> <span class="nf">Worker</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="k">while</span> <span class="p">(</span><span class="n">keepRunning</span><span class="p">)</span>
+        <span class="p">{</span>
+            <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"Working..."</span><span class="p">);</span>
+            <span class="n">Thread</span><span class="p">.</span><span class="nf">Sleep</span><span class="p">(</span><span class="m">1000</span><span class="p">);</span> <span class="c1">// Simulate work</span>
+        <span class="p">}</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">"Stopped working."</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">Stop</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">keepRunning</span> <span class="p">=</span> <span class="k">false</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="nf">Main</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">VolatileExample</span> <span class="n">example</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">VolatileExample</span><span class="p">();</span>
+        <span class="n">example</span><span class="p">.</span><span class="nf">Start</span><span class="p">();</span>
+
+        <span class="c1">// Simulate some work, then stop the worker thread</span>
+        <span class="n">Thread</span><span class="p">.</span><span class="nf">Sleep</span><span class="p">(</span><span class="m">5000</span><span class="p">);</span> <span class="c1">// Let it run for 5 seconds</span>
+        <span class="n">example</span><span class="p">.</span><span class="nf">Stop</span><span class="p">();</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+</code></pre></div></div>
+
+<h1 id="time-measurement-in-c">Time Measurement in C#</h1>
+
+<p>Time is a critical aspect of many applications. C# provides several ways to measure, track, and represent time. Let’s explore the most common approaches:</p>
+
+<h2 id="datetime">DateTime</h2>
+
+<p>DateTime represents a specific point in time, typically expressed as a date and time of day.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Get current date and time</span>
+<span class="n">DateTime</span> <span class="n">now</span> <span class="p">=</span> <span class="n">DateTime</span><span class="p">.</span><span class="n">Now</span><span class="p">;</span> <span class="c1">// Local time</span>
+<span class="n">DateTime</span> <span class="n">utcNow</span> <span class="p">=</span> <span class="n">DateTime</span><span class="p">.</span><span class="n">UtcNow</span><span class="p">;</span> <span class="c1">// UTC time</span>
+
+<span class="c1">// Creating specific dates</span>
+<span class="n">DateTime</span> <span class="n">specificDate</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">DateTime</span><span class="p">(</span><span class="m">2023</span><span class="p">,</span> <span class="m">12</span><span class="p">,</span> <span class="m">31</span><span class="p">,</span> <span class="m">23</span><span class="p">,</span> <span class="m">59</span><span class="p">,</span> <span class="m">59</span><span class="p">);</span>
+
+<span class="c1">// Parsing from string</span>
+<span class="n">DateTime</span> <span class="n">parsedDate</span> <span class="p">=</span> <span class="n">DateTime</span><span class="p">.</span><span class="nf">Parse</span><span class="p">(</span><span class="s">"2023-01-01 12:30:45"</span><span class="p">);</span>
+
+<span class="c1">// Formatting</span>
+<span class="kt">string</span> <span class="n">formatted</span> <span class="p">=</span> <span class="n">now</span><span class="p">.</span><span class="nf">ToString</span><span class="p">(</span><span class="s">"yyyy-MM-dd HH:mm:ss"</span><span class="p">);</span>
+
+<span class="c1">// Date calculations</span>
+<span class="n">DateTime</span> <span class="n">tomorrow</span> <span class="p">=</span> <span class="n">now</span><span class="p">.</span><span class="nf">AddDays</span><span class="p">(</span><span class="m">1</span><span class="p">);</span>
+<span class="n">DateTime</span> <span class="n">nextMonth</span> <span class="p">=</span> <span class="n">now</span><span class="p">.</span><span class="nf">AddMonths</span><span class="p">(</span><span class="m">1</span><span class="p">);</span>
+<span class="n">TimeSpan</span> <span class="n">difference</span> <span class="p">=</span> <span class="n">tomorrow</span> <span class="p">-</span> <span class="n">now</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="timespan">TimeSpan</h2>
+
+<p>TimeSpan represents a time interval (duration).</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Create from explicit values</span>
+<span class="n">TimeSpan</span> <span class="n">duration</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">TimeSpan</span><span class="p">(</span><span class="m">2</span><span class="p">,</span> <span class="m">30</span><span class="p">,</span> <span class="m">45</span><span class="p">);</span> <span class="c1">// 2 hours, 30 minutes, 45 seconds</span>
+<span class="n">TimeSpan</span> <span class="n">twoHours</span> <span class="p">=</span> <span class="n">TimeSpan</span><span class="p">.</span><span class="nf">FromHours</span><span class="p">(</span><span class="m">2</span><span class="p">);</span>
+<span class="n">TimeSpan</span> <span class="n">tenMinutes</span> <span class="p">=</span> <span class="n">TimeSpan</span><span class="p">.</span><span class="nf">FromMinutes</span><span class="p">(</span><span class="m">10</span><span class="p">);</span>
+
+<span class="c1">// Create from difference between DateTimes</span>
+<span class="n">DateTime</span> <span class="n">start</span> <span class="p">=</span> <span class="n">DateTime</span><span class="p">.</span><span class="n">Now</span><span class="p">;</span>
+<span class="n">DateTime</span> <span class="n">end</span> <span class="p">=</span> <span class="n">start</span><span class="p">.</span><span class="nf">AddHours</span><span class="p">(</span><span class="m">3</span><span class="p">);</span>
+<span class="n">TimeSpan</span> <span class="n">elapsed</span> <span class="p">=</span> <span class="n">end</span> <span class="p">-</span> <span class="n">start</span><span class="p">;</span>
+
+<span class="c1">// Properties</span>
+<span class="kt">double</span> <span class="n">totalHours</span> <span class="p">=</span> <span class="n">elapsed</span><span class="p">.</span><span class="n">TotalHours</span><span class="p">;</span>
+<span class="kt">int</span> <span class="n">minutes</span> <span class="p">=</span> <span class="n">elapsed</span><span class="p">.</span><span class="n">Minutes</span><span class="p">;</span> <span class="c1">// Just the minutes component (0-59)</span>
+</code></pre></div></div>
+
+<h2 id="stopwatch">Stopwatch</h2>
+
+<p>Stopwatch provides high-precision timing for measuring code execution performance.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">System.Diagnostics</span><span class="p">;</span>
+
+<span class="c1">// Basic usage</span>
+<span class="n">Stopwatch</span> <span class="n">sw</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">Stopwatch</span><span class="p">();</span>
+<span class="n">sw</span><span class="p">.</span><span class="nf">Start</span><span class="p">();</span>
+<span class="c1">// Code to measure</span>
+<span class="nf">DoSomethingExpensive</span><span class="p">();</span>
+<span class="n">sw</span><span class="p">.</span><span class="nf">Stop</span><span class="p">();</span>
+
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"Execution took </span><span class="p">{</span><span class="n">sw</span><span class="p">.</span><span class="n">ElapsedMilliseconds</span><span class="p">}</span><span class="s"> ms"</span><span class="p">);</span>
+<span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"Or more precisely: </span><span class="p">{</span><span class="n">sw</span><span class="p">.</span><span class="n">Elapsed</span><span class="p">.</span><span class="n">TotalSeconds</span><span class="p">}</span><span class="s"> seconds"</span><span class="p">);</span>
+
+<span class="c1">// Reusing stopwatch</span>
+<span class="n">sw</span><span class="p">.</span><span class="nf">Reset</span><span class="p">();</span> <span class="c1">// Resets back to zero</span>
+<span class="n">sw</span><span class="p">.</span><span class="nf">Restart</span><span class="p">();</span> <span class="c1">// Combines Reset() and Start()</span>
+</code></pre></div></div>
+
+<h2 id="environmenttickcount">Environment.TickCount</h2>
+
+<p>TickCount provides the number of milliseconds since the system started.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Get system uptime in milliseconds (wraps around after ~25 days)</span>
+<span class="kt">int</span> <span class="n">tickCount</span> <span class="p">=</span> <span class="n">Environment</span><span class="p">.</span><span class="n">TickCount</span><span class="p">;</span>
+
+<span class="c1">// Get system uptime in milliseconds (Int64 version, doesn't wrap)</span>
+<span class="kt">long</span> <span class="n">tickCount64</span> <span class="p">=</span> <span class="n">Environment</span><span class="p">.</span><span class="n">TickCount64</span><span class="p">;</span>
+
+<span class="c1">// Calculate elapsed time between operations</span>
+<span class="kt">int</span> <span class="n">start</span> <span class="p">=</span> <span class="n">Environment</span><span class="p">.</span><span class="n">TickCount</span><span class="p">;</span>
+<span class="nf">DoSomeWork</span><span class="p">();</span>
+<span class="kt">int</span> <span class="n">end</span> <span class="p">=</span> <span class="n">Environment</span><span class="p">.</span><span class="n">TickCount</span><span class="p">;</span>
+<span class="kt">int</span> <span class="n">elapsed</span> <span class="p">=</span> <span class="n">end</span> <span class="p">-</span> <span class="n">start</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="datetimeoffset">DateTimeOffset</h2>
+
+<p>DateTimeOffset represents a point in time with timezone awareness.</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Create with timezone information</span>
+<span class="n">DateTimeOffset</span> <span class="n">now</span> <span class="p">=</span> <span class="n">DateTimeOffset</span><span class="p">.</span><span class="n">Now</span><span class="p">;</span>
+<span class="n">DateTimeOffset</span> <span class="n">utcNow</span> <span class="p">=</span> <span class="n">DateTimeOffset</span><span class="p">.</span><span class="n">UtcNow</span><span class="p">;</span>
+
+<span class="c1">// Create with specific offset</span>
+<span class="n">DateTimeOffset</span> <span class="n">custom</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">DateTimeOffset</span><span class="p">(</span><span class="m">2023</span><span class="p">,</span> <span class="m">12</span><span class="p">,</span> <span class="m">31</span><span class="p">,</span> <span class="m">23</span><span class="p">,</span> <span class="m">59</span><span class="p">,</span> <span class="m">59</span><span class="p">,</span> <span class="n">TimeSpan</span><span class="p">.</span><span class="nf">FromHours</span><span class="p">(-</span><span class="m">5</span><span class="p">));</span>
+
+<span class="c1">// Get from DateTime</span>
+<span class="n">DateTimeOffset</span> <span class="n">fromDateTime</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">DateTimeOffset</span><span class="p">(</span><span class="n">DateTime</span><span class="p">.</span><span class="n">Now</span><span class="p">);</span>
+
+<span class="c1">// Access timezone information</span>
+<span class="n">TimeSpan</span> <span class="n">offset</span> <span class="p">=</span> <span class="n">now</span><span class="p">.</span><span class="n">Offset</span><span class="p">;</span>
+</code></pre></div></div>
+
+<h2 id="valuestopwatch-high-performance-option">ValueStopwatch (High-Performance Option)</h2>
+
+<p>For extremely performance-sensitive code, a struct-based stopwatch can reduce allocations:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">System.Runtime.CompilerServices</span><span class="p">;</span>
+
+<span class="c1">// Lightweight stopwatch (struct-based to avoid allocations)</span>
+<span class="k">public</span> <span class="k">readonly</span> <span class="k">struct</span> <span class="nc">ValueStopwatch</span>
+<span class="p">{</span>
+    <span class="k">private</span> <span class="k">readonly</span> <span class="kt">long</span> <span class="n">_startTimestamp</span><span class="p">;</span>
+    
+    <span class="k">public</span> <span class="k">static</span> <span class="n">ValueStopwatch</span> <span class="nf">StartNew</span><span class="p">()</span> <span class="p">=&gt;</span> <span class="k">new</span> <span class="nf">ValueStopwatch</span><span class="p">(</span><span class="n">Stopwatch</span><span class="p">.</span><span class="nf">GetTimestamp</span><span class="p">());</span>
+    
+    <span class="k">private</span> <span class="nf">ValueStopwatch</span><span class="p">(</span><span class="kt">long</span> <span class="n">startTimestamp</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">_startTimestamp</span> <span class="p">=</span> <span class="n">startTimestamp</span><span class="p">;</span>
+    <span class="p">}</span>
+    
+    <span class="k">public</span> <span class="n">TimeSpan</span> <span class="nf">GetElapsedTime</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="kt">long</span> <span class="n">end</span> <span class="p">=</span> <span class="n">Stopwatch</span><span class="p">.</span><span class="nf">GetTimestamp</span><span class="p">();</span>
+        <span class="kt">long</span> <span class="n">elapsed</span> <span class="p">=</span> <span class="n">end</span> <span class="p">-</span> <span class="n">_startTimestamp</span><span class="p">;</span>
+        <span class="k">return</span> <span class="n">TimeSpan</span><span class="p">.</span><span class="nf">FromTicks</span><span class="p">(</span><span class="n">elapsed</span> <span class="p">*</span> <span class="n">TimeSpan</span><span class="p">.</span><span class="n">TicksPerSecond</span> <span class="p">/</span> <span class="n">Stopwatch</span><span class="p">.</span><span class="n">Frequency</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Usage</span>
+<span class="kt">var</span> <span class="n">watch</span> <span class="p">=</span> <span class="n">ValueStopwatch</span><span class="p">.</span><span class="nf">StartNew</span><span class="p">();</span>
+<span class="nf">DoSomeWork</span><span class="p">();</span>
+<span class="n">TimeSpan</span> <span class="n">elapsed</span> <span class="p">=</span> <span class="n">watch</span><span class="p">.</span><span class="nf">GetElapsedTime</span><span class="p">();</span>
+</code></pre></div></div>
+
+<h2 id="choosing-the-right-tool">Choosing the Right Tool</h2>
+
+<ul>
+  <li><strong>DateTime</strong>: For calendar dates and times</li>
+  <li><strong>DateTimeOffset</strong>: When timezone information matters</li>
+  <li><strong>TimeSpan</strong>: For time intervals and calculations</li>
+  <li><strong>Stopwatch</strong>: For precise code performance measurement</li>
+  <li><strong>Environment.TickCount</strong>: For system uptime or simple elapsed time</li>
+</ul>
+
+<p>Each approach has its strengths and is designed for specific scenarios. For performance-critical applications, Stopwatch is usually the best choice for timing code execution.</p>
+
+<h2 id="observer-pattern-in-c">Observer Pattern in C#</h2>
+
+<p>The Observer pattern is a behavioral design pattern where an object (the subject) maintains a list of dependents (observers) and notifies them automatically of state changes. This pattern is fundamental for implementing distributed event handling systems.</p>
+
+<h3 id="implementation-using-event-handlers">Implementation Using Event Handlers</h3>
+
+<p>The most common way to implement the Observer pattern in C# is using events and delegates:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">public</span> <span class="k">class</span> <span class="nc">StockMarket</span>
+<span class="p">{</span>
+    <span class="c1">// Event declaration using built-in EventHandler</span>
+    <span class="k">public</span> <span class="k">event</span> <span class="n">EventHandler</span><span class="p">&lt;</span><span class="n">StockChangeEventArgs</span><span class="p">&gt;</span> <span class="n">StockPriceChanged</span><span class="p">;</span>
+
+    <span class="k">private</span> <span class="kt">decimal</span> <span class="n">currentPrice</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">decimal</span> <span class="n">CurrentPrice</span>
+    <span class="p">{</span>
+        <span class="k">get</span> <span class="p">{</span> <span class="k">return</span> <span class="n">currentPrice</span><span class="p">;</span> <span class="p">}</span>
+        <span class="k">set</span>
+        <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">currentPrice</span> <span class="p">!=</span> <span class="k">value</span><span class="p">)</span>
+            <span class="p">{</span>
+                <span class="n">currentPrice</span> <span class="p">=</span> <span class="k">value</span><span class="p">;</span>
+                <span class="c1">// Notify observers about the price change</span>
+                <span class="nf">OnStockPriceChanged</span><span class="p">(</span><span class="k">new</span> <span class="nf">StockChangeEventArgs</span><span class="p">(</span><span class="n">currentPrice</span><span class="p">));</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+
+    <span class="c1">// Method to raise the event</span>
+    <span class="k">protected</span> <span class="k">virtual</span> <span class="k">void</span> <span class="nf">OnStockPriceChanged</span><span class="p">(</span><span class="n">StockChangeEventArgs</span> <span class="n">e</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">StockPriceChanged</span><span class="p">?.</span><span class="nf">Invoke</span><span class="p">(</span><span class="k">this</span><span class="p">,</span> <span class="n">e</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Custom event args</span>
+<span class="k">public</span> <span class="k">class</span> <span class="nc">StockChangeEventArgs</span> <span class="p">:</span> <span class="n">EventArgs</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="kt">decimal</span> <span class="n">NewPrice</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span>
+
+    <span class="k">public</span> <span class="nf">StockChangeEventArgs</span><span class="p">(</span><span class="kt">decimal</span> <span class="n">newPrice</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">NewPrice</span> <span class="p">=</span> <span class="n">newPrice</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Observer</span>
+<span class="k">public</span> <span class="k">class</span> <span class="nc">StockTrader</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="kt">string</span> <span class="n">Name</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span>
+
+    <span class="k">public</span> <span class="nf">StockTrader</span><span class="p">(</span><span class="kt">string</span> <span class="n">name</span><span class="p">,</span> <span class="n">StockMarket</span> <span class="n">market</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Name</span> <span class="p">=</span> <span class="n">name</span><span class="p">;</span>
+        <span class="c1">// Subscribe to the event</span>
+        <span class="n">market</span><span class="p">.</span><span class="n">StockPriceChanged</span> <span class="p">+=</span> <span class="n">OnStockPriceChanged</span><span class="p">;</span>
+    <span class="p">}</span>
+
+    <span class="k">private</span> <span class="k">void</span> <span class="nf">OnStockPriceChanged</span><span class="p">(</span><span class="kt">object</span> <span class="n">sender</span><span class="p">,</span> <span class="n">StockChangeEventArgs</span> <span class="n">e</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"</span><span class="p">{</span><span class="n">Name</span><span class="p">}</span><span class="s"> noticed stock price changed to </span><span class="p">{</span><span class="n">e</span><span class="p">.</span><span class="n">NewPrice</span><span class="p">:</span><span class="n">C</span><span class="p">}</span><span class="s">"</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Usage</span>
+<span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="nf">Main</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">market</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">StockMarket</span><span class="p">();</span>
+    <span class="kt">var</span> <span class="n">trader1</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">StockTrader</span><span class="p">(</span><span class="s">"Alice"</span><span class="p">,</span> <span class="n">market</span><span class="p">);</span>
+    <span class="kt">var</span> <span class="n">trader2</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">StockTrader</span><span class="p">(</span><span class="s">"Bob"</span><span class="p">,</span> <span class="n">market</span><span class="p">);</span>
+
+    <span class="n">market</span><span class="p">.</span><span class="n">CurrentPrice</span> <span class="p">=</span> <span class="m">100.00m</span><span class="p">;</span> <span class="c1">// Both traders will be notified</span>
+    <span class="n">market</span><span class="p">.</span><span class="n">CurrentPrice</span> <span class="p">=</span> <span class="m">105.75m</span><span class="p">;</span> <span class="c1">// Both traders will be notified again</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>This implementation is clean and straightforward, leveraging C#’s built-in event system. The <code class="language-plaintext highlighter-rouge">StockMarket</code> acts as the subject, while <code class="language-plaintext highlighter-rouge">StockTrader</code> instances are observers.</p>
+
+<h3 id="implementation-using-reactive-extensions-rx">Implementation Using Reactive Extensions (Rx)</h3>
+
+<p>For more complex scenarios, Reactive Extensions provide a powerful way to implement the Observer pattern:</p>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">using</span> <span class="nn">System</span><span class="p">;</span>
+<span class="k">using</span> <span class="nn">System.Reactive.Subjects</span><span class="p">;</span>
+
+<span class="k">public</span> <span class="k">class</span> <span class="nc">StockMarketRx</span>
+<span class="p">{</span>
+    <span class="c1">// Subject acts as both an observable and an observer</span>
+    <span class="k">private</span> <span class="k">readonly</span> <span class="n">Subject</span><span class="p">&lt;</span><span class="kt">decimal</span><span class="p">&gt;</span> <span class="n">priceSubject</span> <span class="p">=</span> <span class="k">new</span> <span class="n">Subject</span><span class="p">&lt;</span><span class="kt">decimal</span><span class="p">&gt;();</span>
+    
+    <span class="c1">// Expose the observable interface to prevent direct calls to OnNext</span>
+    <span class="k">public</span> <span class="n">IObservable</span><span class="p">&lt;</span><span class="kt">decimal</span><span class="p">&gt;</span> <span class="n">PriceChanges</span> <span class="p">=&gt;</span> <span class="n">priceSubject</span><span class="p">;</span>
+
+    <span class="k">private</span> <span class="kt">decimal</span> <span class="n">currentPrice</span><span class="p">;</span>
+    <span class="k">public</span> <span class="kt">decimal</span> <span class="n">CurrentPrice</span>
+    <span class="p">{</span>
+        <span class="k">get</span> <span class="p">{</span> <span class="k">return</span> <span class="n">currentPrice</span><span class="p">;</span> <span class="p">}</span>
+        <span class="k">set</span>
+        <span class="p">{</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">currentPrice</span> <span class="p">!=</span> <span class="k">value</span><span class="p">)</span>
+            <span class="p">{</span>
+                <span class="n">currentPrice</span> <span class="p">=</span> <span class="k">value</span><span class="p">;</span>
+                <span class="c1">// Publish new price to all subscribers</span>
+                <span class="n">priceSubject</span><span class="p">.</span><span class="nf">OnNext</span><span class="p">(</span><span class="n">currentPrice</span><span class="p">);</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">public</span> <span class="k">class</span> <span class="nc">StockTraderRx</span> <span class="p">:</span> <span class="n">IObserver</span><span class="p">&lt;</span><span class="kt">decimal</span><span class="p">&gt;</span>
+<span class="p">{</span>
+    <span class="k">public</span> <span class="kt">string</span> <span class="n">Name</span> <span class="p">{</span> <span class="k">get</span><span class="p">;</span> <span class="p">}</span>
+    <span class="k">private</span> <span class="n">IDisposable</span> <span class="n">subscription</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="nf">StockTraderRx</span><span class="p">(</span><span class="kt">string</span> <span class="n">name</span><span class="p">,</span> <span class="n">StockMarketRx</span> <span class="n">market</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Name</span> <span class="p">=</span> <span class="n">name</span><span class="p">;</span>
+        <span class="c1">// Subscribe to price changes</span>
+        <span class="n">subscription</span> <span class="p">=</span> <span class="n">market</span><span class="p">.</span><span class="n">PriceChanges</span><span class="p">.</span><span class="nf">Subscribe</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">OnCompleted</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"</span><span class="p">{</span><span class="n">Name</span><span class="p">}</span><span class="s">: Market closed for the day"</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">OnError</span><span class="p">(</span><span class="n">Exception</span> <span class="n">error</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"</span><span class="p">{</span><span class="n">Name</span><span class="p">}</span><span class="s">: Error occurred: </span><span class="p">{</span><span class="n">error</span><span class="p">.</span><span class="n">Message</span><span class="p">}</span><span class="s">"</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">OnNext</span><span class="p">(</span><span class="kt">decimal</span> <span class="n">price</span><span class="p">)</span>
+    <span class="p">{</span>
+        <span class="n">Console</span><span class="p">.</span><span class="nf">WriteLine</span><span class="p">(</span><span class="s">$"</span><span class="p">{</span><span class="n">Name</span><span class="p">}</span><span class="s"> noticed stock price changed to </span><span class="p">{</span><span class="n">price</span><span class="p">:</span><span class="n">C</span><span class="p">}</span><span class="s">"</span><span class="p">);</span>
+    <span class="p">}</span>
+
+    <span class="k">public</span> <span class="k">void</span> <span class="nf">Unsubscribe</span><span class="p">()</span>
+    <span class="p">{</span>
+        <span class="n">subscription</span><span class="p">?.</span><span class="nf">Dispose</span><span class="p">();</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Usage</span>
+<span class="k">public</span> <span class="k">static</span> <span class="k">void</span> <span class="nf">RxExample</span><span class="p">()</span>
+<span class="p">{</span>
+    <span class="kt">var</span> <span class="n">market</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">StockMarketRx</span><span class="p">();</span>
+    <span class="kt">var</span> <span class="n">trader1</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">StockTraderRx</span><span class="p">(</span><span class="s">"Alice"</span><span class="p">,</span> <span class="n">market</span><span class="p">);</span>
+    <span class="kt">var</span> <span class="n">trader2</span> <span class="p">=</span> <span class="k">new</span> <span class="nf">StockTraderRx</span><span class="p">(</span><span class="s">"Bob"</span><span class="p">,</span> <span class="n">market</span><span class="p">);</span>
+
+    <span class="n">market</span><span class="p">.</span><span class="n">CurrentPrice</span> <span class="p">=</span> <span class="m">100.00m</span><span class="p">;</span>
+    <span class="n">market</span><span class="p">.</span><span class="n">CurrentPrice</span> <span class="p">=</span> <span class="m">105.75m</span><span class="p">;</span>
+    
+    <span class="c1">// Unsubscribe one trader</span>
+    <span class="n">trader1</span><span class="p">.</span><span class="nf">Unsubscribe</span><span class="p">();</span>
+    
+    <span class="c1">// Only trader2 gets this update</span>
+    <span class="n">market</span><span class="p">.</span><span class="n">CurrentPrice</span> <span class="p">=</span> <span class="m">110.50m</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<p>The Rx implementation provides additional benefits:</p>
+<ul>
+  <li>Built-in support for error handling</li>
+  <li>Explicit completion notification</li>
+  <li>Easy subscription management with IDisposable</li>
+  <li>Ability to transform and filter events using LINQ operators</li>
+</ul>
+
+<h3 id="which-approach-to-choose">Which Approach to Choose?</h3>
+
+<p><strong>Use C# Events when:</strong></p>
+<ul>
+  <li>You need a simple, lightweight implementation</li>
+  <li>Your application has straightforward publisher-subscriber relationships</li>
+  <li>You want to leverage familiar C# language features</li>
+</ul>
+
+<p><strong>Use Reactive Extensions when:</strong></p>
+<ul>
+  <li>You need advanced event processing capabilities (filtering, throttling, etc.)</li>
+  <li>Your application deals with complex event streams</li>
+  <li>You want better error handling and resource cleanup</li>
+  <li>You need to compose multiple event sources together</li>
+</ul>
+
+<p>Both approaches effectively implement the Observer pattern, but Reactive Extensions scales better for complex scenarios while adding a small learning curve and dependency.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Task Parallel Library and async programming in C#]]></summary></entry><entry><title type="html">Capture the flag</title><link href="https://yaolinge.github.io/blog/2025/ctf/" rel="alternate" type="text/html" title="Capture the flag" /><published>2025-03-12T00:00:00+01:00</published><updated>2025-03-12T00:00:00+01:00</updated><id>https://yaolinge.github.io/blog/2025/ctf</id><content type="html" xml:base="https://yaolinge.github.io/blog/2025/ctf/"><![CDATA[<p>Interesting websites for capture the flag
 <a href="https://s2gctf.ncr.ntnu.no/play/resources">NTNU</a></p>]]></content><author><name></name></author><summary type="html"><![CDATA[resources about capture the flag]]></summary></entry><entry><title type="html">Pixels</title><link href="https://yaolinge.github.io/blog/2025/pixels/" rel="alternate" type="text/html" title="Pixels" /><published>2025-03-05T00:00:00+01:00</published><updated>2025-03-05T00:00:00+01:00</updated><id>https://yaolinge.github.io/blog/2025/pixels</id><content type="html" xml:base="https://yaolinge.github.io/blog/2025/pixels/"><![CDATA[<h1 id="pixelated-image">Pixelated image</h1>
 
 <p><img src="https://apenasimagens.com/wp-content/uploads/2016/05/pixel_03_text.jpg" alt="Pixelated images" /></p>
@@ -367,7 +880,7 @@ class Program
 <span class="c1"># Example: Fair coin toss
 </span><span class="n">probabilities</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
 <span class="n">entropy</span> <span class="o">=</span> <span class="nf">calculate_entropy</span><span class="p">(</span><span class="n">probabilities</span><span class="p">)</span>
-<span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="s">'Entropy: </span><span class="si">{</span><span class="n">entropy</span><span class="si">}</span><span class="s"> bits'</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">'</span><span class="s">Entropy: </span><span class="si">{</span><span class="n">entropy</span><span class="si">}</span><span class="s"> bits</span><span class="sh">'</span><span class="p">)</span>
 </code></pre></div></div>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Entropy: 1.0 bits
@@ -379,7 +892,7 @@ class Program
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="mi">6</span><span class="p">]</span><span class="o">*</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">entropy</span> <span class="o">=</span> <span class="nf">calculate_entropy</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-<span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="s">'Entropy: </span><span class="si">{</span><span class="n">entropy</span><span class="si">}</span><span class="s"> bits for event with 6 equiprobable outcomes'</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">'</span><span class="s">Entropy: </span><span class="si">{</span><span class="n">entropy</span><span class="si">}</span><span class="s"> bits for event with 6 equiprobable outcomes</span><span class="sh">'</span><span class="p">)</span>
 </code></pre></div></div>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Entropy: 2.584962500721156 bits for event with 6 equiprobable outcomes
@@ -388,7 +901,7 @@ class Program
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">array</span><span class="p">([</span><span class="mi">1</span><span class="o">/</span><span class="mi">10000</span><span class="p">]</span><span class="o">*</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">p</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">np</span><span class="p">.</span><span class="nf">sum</span><span class="p">(</span><span class="n">p</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 <span class="n">entropy</span> <span class="o">=</span> <span class="nf">calculate_entropy</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
-<span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="s">'Entropy: </span><span class="si">{</span><span class="n">entropy</span><span class="si">}</span><span class="s"> bits for event with 6 outcomes, one with much higher probability'</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">'</span><span class="s">Entropy: </span><span class="si">{</span><span class="n">entropy</span><span class="si">}</span><span class="s"> bits for event with 6 outcomes, one with much higher probability</span><span class="sh">'</span><span class="p">)</span>
 </code></pre></div></div>
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Entropy: 0.007365023343275353 bits for event with 6 outcomes, one with much higher probability
@@ -500,49 +1013,4 @@ where:</p>
 <p>Using gradient descent, the weights and bias are updated as follows: 
 \(\mathbf{w} \leftarrow \mathbf{w} - \eta \frac{\partial J}{\partial \mathbf{w}}\) 
 \(b \leftarrow b - \eta \frac{\partial J}{\partial b}\) 
-where $ \eta $ is the learning rate.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Notes for Support Vector Machine]]></summary></entry><entry><title type="html">To Read List</title><link href="https://yaolinge.github.io/blog/2024/TOREAD/" rel="alternate" type="text/html" title="To Read List" /><published>2024-12-16T00:00:00+01:00</published><updated>2024-12-16T00:00:00+01:00</updated><id>https://yaolinge.github.io/blog/2024/TOREAD</id><content type="html" xml:base="https://yaolinge.github.io/blog/2024/TOREAD/"><![CDATA[<h1 id="books">Books</h1>
-<ul class="task-list">
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Art-Statistics-Learning-From-Data/dp/1541618513">The Art of Statistics: Learning from Data</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Signal-Noise-Many-Predictions-Fail--/dp/0143125087">The Signal and the Noise: Why So Many Predictions Fail–but Some Don’t</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Book-Why-Science-Cause-Effect/dp/046509760X">The Book of Why: The New Science of Cause and Effect</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Master-Algorithm-Ultimate-Learning-Machine/dp/0465065708">The Master Algorithm: How the Quest for the Ultimate Learning Machine Will Remake Our World</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Hundred-Page-Machine-Learning-Book/dp/199957950X">The Hundred-Page Machine Learning Book</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Hands-Generative-Transformers-Diffusion-Models/dp/1098149246/ref=tmm_pap_swatch_0?_encoding=UTF8&amp;qid=&amp;sr=">Hands-On Generative AI with Transformers and Diffusion Models</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Deep-Learning-Coders-fastai-PyTorch/dp/1492045527">Deep Learning for Coders with fastai and PyTorch: AI Applications Without a PhD</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Deep-Learning-Practitioners-Josh-Patterson/dp/1491914254">Deep Learning: A Practitioner’s Approach</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Deep-Learning-Python-Francois-Chollet/dp/1617294438">Deep Learning with Python</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Deep-Learning-Comprehensive-Guide-Deep/dp/109811578X">Deep Learning: A Comprehensive Guide to Deep Learning</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Deep-Learning-Visual-Approach/dp/109811578X">Deep Learning: A Visual Approach</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/AI-Engineering-Building-Applications-Foundation/dp/149208939X">AI Engineering: Building Applications with Foundation Models</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Designing-Machine-Learning-Systems-Production-Ready/dp/1492045101">Designing Machine Learning Systems: An Iterative Process for Production-Ready Applications</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Python-Algorithmic-Trading-Cookbook-deploying/dp/1801078569">Python for Algorithmic Trading Cookbook: Recipes for designing, building, and deploying algorithmic trading strategies with Python</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/LLM-Engineers-Handbook-engineering-production/dp/1801078569">LLM Engineer’s Handbook: Master the art of engineering large language models from concept to production</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.amazon.com/Hands-Large-Language-Models-Understanding/dp/1801078569">Hands-On Large Language Models: Language Understanding and Generation</a></li>
-</ul>
-
-<h1 id="courses">Courses</h1>
-<ul class="task-list">
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.deeplearning.ai/short-courses/ai-python-for-beginners/">AI Python for Beginners</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.netacad.com/launch?id=f393c38f-b410-4d2b-8275-70e144273519&amp;tab=curriculum&amp;view=ae8638aa-428f-5d03-b275-742d5f1b805c">Networking Basics</a></li>
-</ul>
-
-<h1 id="youtube-series">Youtube series</h1>
-<ul class="task-list">
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.youtube.com/watch?v=kYB8IZa5AuE&amp;list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab&amp;index=4">Essence of Linear Algebra</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.youtube.com/watch?v=s8B4A5ubw6c&amp;ab_channel=Stanford">Machine Learning for SVM</a></li>
-  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><a href="https://www.youtube.com/watch?v=UzxYlbK2c7E&amp;list=PLA89DCFA6ADACE599&amp;ab_channel=Stanford">Machine Learning Stanford</a></li>
-</ul>]]></content><author><name></name></author><summary type="html"><![CDATA[Here comes a personal collections of books, articles, and videos that I want to read.]]></summary></entry><entry><title type="html">Principal Component Analysis</title><link href="https://yaolinge.github.io/blog/2024/PCA/" rel="alternate" type="text/html" title="Principal Component Analysis" /><published>2024-12-11T00:00:00+01:00</published><updated>2024-12-11T00:00:00+01:00</updated><id>https://yaolinge.github.io/blog/2024/PCA</id><content type="html" xml:base="https://yaolinge.github.io/blog/2024/PCA/"><![CDATA[<h1 id="eigenvalues-and-eigenvectors">Eigenvalues and Eigenvectors</h1>
-<p>What is an eigenvector? What is an eigenvalue? What is the relationship between the two?</p>
-
-<h1 id="principal-components">Principal components</h1>
-<p>TV &amp; Movies only contain 2D information but most of the information is still preserved and the depth information does not add too much value. Thus, we can reduce the dimensionality of the data by projecting it onto a 2D plane.</p>
-
-<h1 id="auto-correlation-coefficient-acf---todo-check-and-understand">Auto-correlation coefficient (ACF) - TODO: check and understand</h1>
-<p>The ACF is a measure of the correlation between the data and a lagged version of itself. It is used to find the optimal number of lags to use in a time series model.</p>
-
-<p><img src="https://yaolinge.github.io/assets/img/some.jpg" alt="Nordlys" width="100%" /></p>
-
-<h1 id="references">References</h1>
-<ul>
-  <li><a href="https://www.youtube.com/watch?v=_UVHneBUBW0&amp;ab_channel=StatQuestwithJoshStarmer">StatQuest</a></li>
-</ul>]]></content><author><name></name></author><summary type="html"><![CDATA[A brief introduction to PCA]]></summary></entry></feed>
+where $ \eta $ is the learning rate.</p>]]></content><author><name></name></author><summary type="html"><![CDATA[Notes for Support Vector Machine]]></summary></entry></feed>
