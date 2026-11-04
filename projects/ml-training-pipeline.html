@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>From labelled cuts to C# constants — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="From labelled cuts to C# constants" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/projects/ml-training-pipeline" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="From labelled cuts to C# constants" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="An Azure ML pipeline that trains candidate detectors in parallel, picks a champion against the challengers, and exports the winner straight into production code." />
+    <meta property="og:description" content="An Azure ML pipeline that trains candidate detectors in parallel, picks a champion against the challengers, and exports the winner straight into production code." />
+    <meta name="twitter:description" content="An Azure ML pipeline that trains candidate detectors in parallel, picks a champion against the challengers, and exports the winner straight into production code." />
+    <link rel="canonical" href="https://yaolinge.com/projects/ml-training-pipeline" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell wide">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects" class="active" aria-current="page">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell wide">
+<article class="item"><nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/projects">Projects</a> <span>/</span> <span>2026</span>
+</nav>
+<header class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">Sandvik Coromant &#183; MLOps</p>
+        <h1 class="display">From labelled cuts to C# constants</h1>
+        <p class="lede">An Azure ML pipeline that trains candidate detectors in parallel, picks a champion against the challengers, and exports the winner straight into production code.</p>
+    </div>
+    <figure class="hero-art"><svg class="art art-live" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Candidate detectors trained in parallel; the champion&#x27;s constants are exported to C# and tested">
+  <path class="a-ink" d="M94 140 L93.7 141 L92.9 142.1 L91.6 143.1 L89.7 144 L87.4 144.9 L84.6 145.7 L81.5 146.3 L78 146.9 L74.2 147.4 L70.3 147.7 L66.2 147.9 L62 148 L57.8 147.9 L53.7 147.7 L49.8 147.4 L46 146.9 L42.5 146.3 L39.4 145.7 L36.6 144.9 L34.3 144 L32.4 143.1 L31.1 142.1 L30.3 141 L30 140 L30.3 139 L31.1 137.9 L32.4 136.9 L34.3 136 L36.6 135.1 L39.4 134.3 L42.5 133.7 L46 133.1 L49.8 132.6 L53.7 132.3 L57.8 132.1 L62 132 L66.2 132.1 L70.3 132.3 L74.2 132.6 L78 133.1 L81.5 133.7 L84.6 134.3 L87.4 135.1 L89.7 136 L91.6 136.9 L92.9 137.9 L93.7 139 L94 140 Z"/>
+  <line class="a-ink" x1="30" y1="140" x2="30" y2="210"/>
+  <line class="a-ink" x1="94" y1="140" x2="94" y2="210"/>
+  <path class="a-ink" d="M94 210 L93.7 211 L92.9 212.1 L91.6 213.1 L89.7 214 L87.4 214.9 L84.6 215.7 L81.5 216.3 L78 216.9 L74.2 217.4 L70.3 217.7 L66.2 217.9 L62 218 L57.8 217.9 L53.7 217.7 L49.8 217.4 L46 216.9 L42.5 216.3 L39.4 215.7 L36.6 214.9 L34.3 214 L32.4 213.1 L31.1 212.1 L30.3 211 L30 210"/>
+  <path class="a-thin" d="M94 175 L93.7 176 L92.9 177.1 L91.6 178.1 L89.7 179 L87.4 179.9 L84.6 180.7 L81.5 181.3 L78 181.9 L74.2 182.4 L70.3 182.7 L66.2 182.9 L62 183 L57.8 182.9 L53.7 182.7 L49.8 182.4 L46 181.9 L42.5 181.3 L39.4 180.7 L36.6 179.9 L34.3 179 L32.4 178.1 L31.1 177.1 L30.3 176 L30 175"/>
+  <text class="a-label" x="62" y="250" text-anchor="middle">labelled cuts</text>
+  <line class="a-mute" x1="100" y1="175" x2="176" y2="85"/><path class="a-mute" d="M174.3 91.8 L176 85 L169.6 87.9"/>
+  <rect class="a-ink" x="182" y="70" width="150" height="30"/>
+  <rect class="a-fill-ink" x="190" y="79" width="69.7" height="12"/>
+  <text class="a-label" x="182" y="64">candidate A</text>
+  <line class="a-mute" x1="100" y1="175" x2="176" y2="151"/><path class="a-mute" d="M170.9 155.8 L176 151 L169.1 150"/>
+  <rect class="a-ink" x="182" y="136" width="150" height="30"/>
+  <rect class="a-fill-ink" x="190" y="145" width="104.5" height="12"/>
+  <text class="a-label" x="182" y="130">candidate B</text>
+  <line class="a-mute" x1="100" y1="175" x2="176" y2="217"/><path class="a-mute" d="M169 216.6 L176 217 L172 211.3"/>
+  <rect class="a-ink" x="182" y="202" width="150" height="30"/>
+  <rect class="a-fill-sig" x="190" y="211" width="126" height="12"/>
+  <text class="a-label-sig" x="182" y="196">candidate C</text>
+  <line class="a-mute" x1="100" y1="175" x2="176" y2="283"/><path class="a-mute" d="M169.9 279.6 L176 283 L174.9 276.1"/>
+  <rect class="a-ink" x="182" y="268" width="150" height="30"/>
+  <rect class="a-fill-ink" x="190" y="277" width="88.4" height="12"/>
+  <text class="a-label" x="182" y="262">candidate D</text>
+  <line class="a-sig a-bold" x1="340" y1="217" x2="410" y2="175"/><path class="a-sig a-bold" d="M406.2 180.9 L410 175 L403 175.6"/>
+  <text class="a-label-sig" x="370" y="245" text-anchor="middle">champion</text>
+  <path class="a-ink" d="M420 146 L461 146 L470 155 L470 208 L420 208 Z"/>
+  <path class="a-ink" d="M461 146 L461 155 L470 155"/>
+  <line class="a-thin" x1="427" y1="163" x2="463" y2="163"/>
+  <line class="a-thin" x1="427" y1="170" x2="463" y2="170"/>
+  <line class="a-thin" x1="427" y1="177" x2="463" y2="177"/>
+  <text class="a-label" x="445" y="230" text-anchor="middle">constants</text>
+  <text class="a-label" x="445" y="246" text-anchor="middle">→ C#</text>
+  <line class="a-mute" x1="480" y1="175" x2="520" y2="175"/><path class="a-mute" d="M513.7 178 L520 175 L513.7 172"/>
+  <rect class="a-ink" x="524" y="150" width="52" height="50"/>
+  <path class="a-ink a-bold" d="M534 176 L546 188 L566 162"/>
+  <text class="a-label" x="550" y="226" text-anchor="middle">tests</text>
+  <circle class="a-fill-ink" cx="186" cy="340" r="3"/>
+  <circle class="a-fill-ink" cx="202" cy="340" r="3"/>
+  <circle class="a-fill-ink" cx="218" cy="340" r="3"/>
+  <circle class="a-fill-ink" cx="234" cy="340" r="3"/>
+  <circle class="a-fill-ink" cx="250" cy="340" r="3"/>
+  <circle class="a-fill-ink" cx="266" cy="340" r="3"/>
+  <circle class="a-fill-ink" cx="282" cy="340" r="3"/>
+  <circle class="a-fill-ink" cx="298" cy="340" r="3"/>
+  <circle class="a-fill-ink" cx="314" cy="340" r="3"/>
+  <circle class="a-fill-sig" cx="330" cy="340" r="3"/>
+  <text class="a-label" x="186" y="326">tracked runs</text>
+</svg></figure>
+</header><div class="item-body">
+    <div class="prose"><h2 id="why-a-pipeline-for-a-simple-model">Why a pipeline for a &quot;simple&quot; model</h2>
+<p>The <a href="/projects/streaming-anomaly-detector">fault detector</a> has only a few parameters, but
+every one of them was chosen by an experiment. When new labelled recordings arrive, those
+experiments have to run again in exactly the same way, or the shipped constants slowly
+stop meaning anything.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>Trains candidates in parallel</strong> on Azure ML compute, each a different configuration
+of the detector.</li>
+<li><strong>Tracks every run in MLflow</strong>: parameters, metrics and the data they were measured on.</li>
+<li><strong>Champion against challengers.</strong> A candidate replaces the current model only if it
+beats it on the same evaluation, including the false-alarm criteria that matter on a
+shop floor.</li>
+<li><strong>Exports the winner as code.</strong> The constants go into the C# source, where unit tests
+check them, instead of into a config file someone could edit.</li>
+</ul>
+<h2 id="what-it-taught-me">What it taught me</h2>
+<p>MLOps for a small model is mostly about provenance: being able to answer &quot;why is this
+number 0.x?&quot; months later. The environment reads the production recording format through
+the same <a href="/projects/python-bridge">Python bridge</a> the data scientists use, so training and
+production parse the data identically.</p>
+</div>
+    <aside class="item-side"><h2 class="eyebrow">Skills</h2>
+<ul class="plain"><li><a href="/skills/ml-production">ML in production &amp; MLOps</a></li><li><a href="/skills/cloud">Azure cloud &amp; DevOps</a></li></ul><h2 class="eyebrow">Stack</h2>
+<ul class="chips"><li>Azure ML</li><li>MLflow</li><li>Python</li><li>Docker</li><li>C#</li></ul></aside>
+</div>
+<nav class="pager" aria-label="More projects">
+    <a href="/projects/streaming-anomaly-detector"><span class="eyebrow">&larr; Previous</span>A fault detector the shop floor can trust</a>
+    <a href="/projects/gpu-time-series-renderer" class="pager-next"><span class="eyebrow">Next &rarr;</span>Thousands of sensor traces, drawn on the GPU</a>
+</nav></article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell wide">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

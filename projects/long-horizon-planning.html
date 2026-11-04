@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planning a long way ahead, around obstacles — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Planning a long way ahead, around obstacles" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/projects/long-horizon-planning" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Planning a long way ahead, around obstacles" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="An RRT*-based planner that looks beyond the next waypoint: it trades information against distance over a cost valley while respecting obstacles and a time budget." />
+    <meta property="og:description" content="An RRT*-based planner that looks beyond the next waypoint: it trades information against distance over a cost valley while respecting obstacles and a time budget." />
+    <meta name="twitter:description" content="An RRT*-based planner that looks beyond the next waypoint: it trades information against distance over a cost valley while respecting obstacles and a time budget." />
+    <link rel="canonical" href="https://yaolinge.com/projects/long-horizon-planning" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell wide">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects" class="active" aria-current="page">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell wide">
+<article class="item"><nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/projects">Projects</a> <span>/</span> <span>2022–25</span>
+</nav>
+<header class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">PhD &#183; NTNU &#183; path planning</p>
+        <h1 class="display">Planning a long way ahead, around obstacles</h1>
+        <p class="lede">An RRT*-based planner that looks beyond the next waypoint: it trades information against distance over a cost valley while respecting obstacles and a time budget.</p>
+    </div>
+    <figure class="hero-art"><svg class="art art-live" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="A random tree grows around obstacles over a cost field; the chosen route to the goal is highlighted">
+  <path class="a-thin a-dash" d=""/>
+  <path class="a-thin a-dash" d="M150.8 16 L147.7 17.1 L139.5 20.3 L131.2 23.8 L130.9 24 L123 27.6 L114.8 31.6 L114 32 L106.6 35.9 L99.3 40 L98.3 40.5 L90.1 45.6 L86.3 48 L81.9 51 L74.8 56 L73.6 56.9 L65.4 63.3 L64.5 64 L57.2 70.3 L55.3 72 L48.9 78.1 L47 80 L40.7 86.8 L39.6 88 L33 96 L32.5 96.8 L27.2 104 L24.2 108.5 L22 112 L17.5 120 L16 123 M449.3 16 L452.3 17.1 L460.5 20.3 L468.8 23.8 L469.2 24 L477 27.5 L485.2 31.5 L486.1 32 L493.4 35.8 L500.9 40 L501.7 40.4 L509.9 45.4 L514 48 L518.1 50.7 L525.7 56 L526.4 56.5 L534.6 62.7 L536.2 64 L542.8 69.5 L545.7 72 L551.1 76.9 L554.4 80 L559.3 85 L562.2 88 L567.5 94 L569.3 96 L575.8 104 L575.8 104 L581.7 112 L584 115.4 M150.8 344 L147.7 342.9 L139.5 339.7 L131.2 336.2 L130.9 336 L123 332.4 L114.8 328.4 L114 328 L106.6 324.1 L99.3 320 L98.3 319.5 L90.1 314.4 L86.3 312 L81.9 309 L74.8 304 L73.6 303.1 L65.4 296.7 L64.5 296 L57.2 289.7 L55.3 288 L48.9 281.9 L47 280 L40.7 273.2 L39.6 272 L33 264 L32.5 263.2 L27.2 256 L24.2 251.5 L22 248 L17.5 240 L16 237 M584 310.7 L582.8 312 L575.8 318.6 L574.2 320 L567.5 325.3 L563.6 328 L559.3 330.9 L551.1 335.6 L550.2 336 L542.8 339.6 L534.6 342.9 L531.4 344"/>
+  <path class="a-thin a-dash" d="M271.2 39.7 L267.9 40 L263 40.5 L254.7 41.5 L246.5 42.7 L238.3 44.1 L230 45.7 L221.8 47.5 L219.9 48 L213.6 49.6 L205.3 52 L197.1 54.6 L192.9 56 L188.9 57.4 L180.6 60.6 L172.6 64 L172.4 64.1 L164.2 68 L156.3 72 L155.9 72.2 L147.7 76.9 L142.7 80 L139.5 82.1 L131.2 87.9 L131 88 L123 94.4 L121.1 96 L114.8 101.7 L112.4 104 L106.6 110.3 L105 112 L98.6 120 L98.3 120.4 L93.2 128 L90.1 133.4 L88.7 136 L84.9 144 L82 152 L81.9 152.6 L79.9 160 L78.4 168 L77.7 176 L77.7 184 L78.4 192 L79.9 200 L81.9 207.4 L82 208 L84.9 216 L88.7 224 L90.1 226.6 L93.2 232 L98.3 239.6 L98.6 240 L105 248 L106.6 249.7 L112.4 256 L114.8 258.3 L121.1 264 L123 265.6 L131 272 L131.2 272.1 L139.5 277.9 L142.7 280 L147.7 283.1 L155.9 287.8 L156.3 288 L164.2 292 L172.4 295.9 L172.6 296 L180.6 299.4 L188.9 302.6 L192.9 304 L197.1 305.4 L205.3 308 L213.6 310.4 L219.9 312 L221.8 312.5 L230 314.3 L238.3 315.9 L246.5 317.3 L254.7 318.5 L263 319.5 L267.8 320 L271.2 320.3 L279.4 320.9 L287.7 321.3 L295.9 321.5 L304.1 321.5 L312.3 321.4 L320.6 321.1 L328.8 320.6 L336.3 320 L337 319.9 L345.3 319.2 L353.5 318.3 L361.7 317.3 L370 316.4 L378.2 315.4 L386.4 314.5 L394.7 313.8 L402.9 313.2 L411.1 312.9 L419.4 312.9 L427.6 313.1 L435.8 313.5 L444.1 314.1 L452.3 314.7 L460.5 315.4 L468.8 315.9 L477 316.3 L485.2 316.3 L493.4 316 L501.7 315.1 L509.9 313.7 L516.8 312 L518.1 311.7 L526.4 308.8 L534.6 305 L536.3 304 L542.8 299.9 L548 296 L551.1 293.4 L556.4 288 L559.3 284.5 L562.7 280 L567.4 272 L567.5 271.8 L570.9 264 L573.4 256 L575 248 L575.8 240.2 L575.8 240 L575.8 232 L575.8 231.7 L575.1 224 L573.7 216 L571.6 208 L568.8 200 L567.5 197 L565.3 192 L561.2 184 L559.3 180.6 L556.5 176 L551.2 168 L551.1 167.8 L545.3 160 L542.8 156.8 L538.9 152 L534.6 146.9 L532 144 L526.4 137.7 L524.8 136 L518.1 129 L517.2 128 L509.9 120.7 L509.1 120 L501.7 113 L500.6 112 L493.4 105.7 L491.5 104 L485.2 98.9 L481.6 96 L477 92.6 L470.6 88 L468.8 86.7 L460.5 81.4 L458.3 80 L452.3 76.4 L444.2 72 L444.1 71.9 L435.8 67.8 L427.6 64 L419.4 60.5 L411.1 57.4 L407.2 56 L402.9 54.5 L394.7 51.9 L386.4 49.6 L380.1 48 L378.2 47.5 L370 45.7 L361.7 44.1 L353.5 42.7 L345.3 41.5 L337 40.5 L332.1 40 L328.8 39.7 L320.6 39.1 L312.3 38.7 L304.1 38.5 L295.9 38.5 L287.7 38.7 L279.4 39.1 L271.2 39.7 M427.6 64 L427.6 64"/>
+  <path class="a-thin a-dash" d="M279.4 87.4 L273.8 88 L271.2 88.3 L263 89.5 L254.7 91.1 L246.5 92.9 L238.3 95.1 L235.5 96 L230 97.8 L221.8 100.9 L214.4 104 L213.6 104.4 L205.3 108.5 L199.1 112 L197.1 113.3 L188.9 118.8 L187.3 120 L180.6 125.5 L177.9 128 L172.4 133.7 L170.3 136 L164.4 144 L164.2 144.3 L159.8 152 L156.4 160 L155.9 161.8 L154.3 168 L153.2 176 L153.2 184 L154.3 192 L155.9 198.2 L156.4 200 L159.8 208 L164.2 215.7 L164.4 216 L170.3 224 L172.4 226.3 L177.9 232 L180.6 234.5 L187.3 240 L188.9 241.2 L197.1 246.7 L199.1 248 L205.3 251.5 L213.6 255.6 L214.4 256 L221.8 259.1 L230 262.2 L235.5 264 L238.3 264.9 L246.5 267.1 L254.7 268.9 L263 270.5 L271.2 271.7 L273.7 272 L279.4 272.6 L287.7 273.2 L295.9 273.5 L304.1 273.6 L312.3 273.4 L320.6 272.9 L328.8 272.2 L330.6 272 L337 271.3 L345.3 270.1 L353.5 268.8 L361.7 267.4 L370 266 L378.2 264.7 L383.1 264 L386.4 263.5 L394.7 262.5 L402.9 261.8 L411.1 261.7 L419.4 262.1 L427.6 263.1 L432 264 L435.8 264.7 L444.1 266.6 L452.3 268.8 L460.5 271.2 L463.5 272 L468.8 273.2 L477 274.8 L485.2 275.7 L493.4 275.7 L501.7 274.7 L509.9 272.3 L510.5 272 L518.1 267.5 L522.2 264 L526.4 258.9 L528.2 256 L531.2 248 L532.2 240 L531.5 232 L529.3 224 L526.4 217.5 L525.6 216 L520.1 208 L518.1 205.6 L512.9 200 L509.9 197 L504.1 192 L501.7 190 L494 184 L493.4 183.6 L485.2 177.5 L483.1 176 L477 171.4 L472.6 168 L468.8 164.9 L462.9 160 L460.5 158 L453.8 152 L452.3 150.7 L444.9 144 L444.1 143.3 L435.8 136 L427.6 129.3 L426 128 L419.4 123.1 L415 120 L411.1 117.5 L402.9 112.4 L402.1 112 L394.7 108.1 L386.4 104.1 L386.2 104 L378.2 100.7 L370 97.7 L364.8 96 L361.7 95.1 L353.5 92.9 L345.3 91.1 L337 89.5 L328.8 88.3 L326.2 88 L320.6 87.4 L312.3 86.8 L304.1 86.5 L295.9 86.5 L287.7 86.8 L279.4 87.4 M435.8 136 L435.8 136"/>
+  <path class="a-fill-soft" d="M140 170 L220 140 L245 250 L160 290 Z"/>
+  <path class="a-mute" d="M140 170 L220 140 L245 250 L160 290 Z"/>
+  <path class="a-fill-soft" d="M265 50 L350 70 L345 215 L280 225 Z"/>
+  <path class="a-mute" d="M265 50 L350 70 L345 215 L280 225 Z"/>
+  <path class="a-fill-soft" d="M390 140 L470 125 L495 250 L405 275 Z"/>
+  <path class="a-mute" d="M390 140 L470 125 L495 250 L405 275 Z"/>
+  <path class="a-fill-soft" d="M430 24 L505 36 L482 100 Z"/>
+  <path class="a-mute" d="M430 24 L505 36 L482 100 Z"/>
+  <path class="a-mute a-tree" d="M50.7 274.4 L46 300 M51.4 248.4 L50.7 274.4 M77.3 249.6 L51.4 248.4 M99.8 236.4 L77.3 249.6 M95.8 210.7 L99.8 236.4 M125.6 239.4 L99.8 236.4 M103.8 186 L95.8 210.7 M151.2 244.1 L125.6 239.4 M70 214.1 L95.8 210.7 M63.6 319.1 L46 300 M124.6 170.5 L103.8 186 M148.8 160.9 L124.6 170.5 M174.2 155.3 L148.8 160.9 M193 137.4 L174.2 155.3 M172.9 132.7 L193 137.4 M154.3 114.6 L172.9 132.7 M174.5 98.2 L154.3 114.6 M40.3 244.7 L51.4 248.4 M85.1 167.9 L103.8 186 M218.9 138.7 L193 137.4 M237.6 156.8 L218.9 138.7 M124.7 161.7 L124.6 170.5 M74.1 144.3 L85.1 167.9 M263.4 154.3 L237.6 156.8 M71.2 338 L63.6 319.1 M160.4 76.4 L174.5 98.2 M97.1 339.6 L71.2 338 M274.3 177.9 L263.4 154.3 M183.2 64 L160.4 76.4 M153.6 270 L151.2 244.1 M208 55.9 L183.2 64 M153.7 84.2 L160.4 76.4 M141.1 292.8 L153.6 270 M160 310.7 L141.1 292.8 M58.2 334.5 L71.2 338 M88.5 333.7 L97.1 339.6 M66.1 119.6 L74.1 144.3 M152 51.8 L160.4 76.4 M23.4 303.5 L46 300 M56.9 95.3 L66.1 119.6 M94.8 134.9 L74.1 144.3 M232.5 47.4 L208 55.9 M64.7 70.5 L56.9 95.3 M116.5 301 L141.1 292.8 M100.8 178.1 L103.8 186 M34.7 108.8 L56.9 95.3 M59 96.5 L56.9 95.3 M185.8 314.3 L160 310.7 M95.4 268.3 L77.3 249.6 M97.8 281.4 L95.4 268.3 M211.5 318.1 L185.8 314.3 M49.2 49.6 L64.7 70.5 M146.8 123.1 L154.3 114.6 M229.3 299.2 L211.5 318.1 M246.5 25.5 L232.5 47.4 M222.9 327.9 L211.5 318.1 M127 44.6 L152 51.8 M193.4 46 L208 55.9 M142.2 320.5 L160 310.7 M186 326.9 L185.8 314.3 M105.5 47.7 L127 44.6 M85.2 36.1 L105.5 47.7 M180.2 308 L185.8 314.3 M267.3 41 L246.5 25.5 M291 38.2 L267.3 41 M316.1 45.2 L291 38.2 M255.3 299.1 L229.3 299.2 M235.7 154.8 L237.6 156.8 M341.9 48.4 L316.1 45.2 M26.6 329.3 L23.4 303.5 M105 294.3 L116.5 301 M141.5 190.2 L124.6 170.5 M366.5 56.9 L341.9 48.4 M385.9 74.1 L366.5 56.9 M410 83.9 L385.9 74.1 M424 105.9 L410 83.9 M281.1 302.8 L255.3 299.1 M307 304.7 L281.1 302.8 M37.1 223.3 L40.3 244.7 M437.7 127.9 L424 105.9 M333 305.2 L307 304.7 M216.5 42.7 L208 55.9 M157.9 81.9 L153.7 84.2 M358.9 307 L333 305.2 M82.3 337 L88.5 333.7 M305.2 16.4 L291 38.2 M362.2 281.2 L358.9 307 M461.1 116.5 L437.7 127.9 M53.2 159.7 L74.1 144.3 M220.4 308 L229.3 299.2 M479.4 113.8 L461.1 116.5 M358.5 28.4 L341.9 48.4 M492.9 136 L479.4 113.8 M26.2 306.9 L23.4 303.5 M372.4 292.1 L362.2 281.2 M371.2 95.6 L385.9 74.1 M33.1 102.5 L34.7 108.8 M498.1 95.7 L479.4 113.8 M65.3 339.5 L71.2 338 M68.3 85.4 L59 96.5 M393.9 306.8 L372.4 292.1 M80.8 127.7 L94.8 134.9 M522.9 87.9 L498.1 95.7 M496.2 69.7 L498.1 95.7 M516.2 53.2 L496.2 69.7 M117.8 251.6 L125.6 239.4 M545.6 75.3 L522.9 87.9 M127.7 83.8 L153.7 84.2 M548 74 L545.6 75.3 M202.4 338.4 L186 326.9 M222.9 340.8 L222.9 327.9 M138.1 329.6 L142.2 320.5 M402.6 331.3 L393.9 306.8 M548 74 L548 74 M382 264.3 L362.2 281.2 M75.2 81.5 L68.3 85.4 M224.4 273.7 L229.3 299.2 M140.5 94.2 L153.7 84.2 M126.5 220.9 L125.6 239.4 M124.3 130.2 L146.8 123.1 M136.8 24.8 L127 44.6 M298.5 29.6 L291 38.2 M229.4 168.1 L237.6 156.8 M548 74 L548 74 M287.6 327.9 L281.1 302.8 M118.9 217.7 L126.5 220.9 M358 254.4 L382 264.3 M548 74 L548 74 M548 74 L548 74 M376.3 71.8 L385.9 74.1 M388.4 239.1 L382 264.3 M547.8 100.6 L545.6 75.3 M506 80.6 L496.2 69.7 M83.8 305.7 L105 294.3 M572.3 64.8 L548 74 M355 32.9 L358.5 28.4 M512.5 42.4 L516.2 53.2 M165.5 34.8 L152 51.8 M507.9 84.6 L506 80.6 M520.4 110.4 L522.9 87.9 M24 200.8 L37.1 223.3 M61.5 155.2 L53.2 159.7 M177 293.4 L180.2 308 M428.5 333.6 L402.6 331.3 M548 74 L548 74 M548 74 L548 74 M379.8 235 L388.4 239.1 M52.6 159.1 L53.2 159.7 M75.1 265.9 L77.3 249.6 M211 113.9 L218.9 138.7 M83.1 226.3 L70 214.1 M558.6 67.5 L548 74 M220.1 264.9 L224.4 273.7 M112.9 174.2 L124.6 170.5 M343.3 232.9 L358 254.4 M126.1 330.1 L138.1 329.6 M428.2 329.3 L428.5 333.6 M205 115.7 L211 113.9 M186.5 119.7 L172.9 132.7 M388.7 114.8 L371.2 95.6 M469 123.8 L461.1 116.5 M116.2 47.4 L105.5 47.7 M38.4 25.9 L49.2 49.6 M17.5 230.9 L37.1 223.3 M142.6 96.5 L140.5 94.2 M232.8 99.7 L211 113.9 M431.9 111.3 L424 105.9 M548 74 L548 74 M548 74 L548 74 M248.4 263.7 L224.4 273.7 M563.8 121.1 L547.8 100.6 M383.6 21.6 L358.5 28.4 M553.6 145 L563.8 121.1 M238.9 44.3 L232.5 47.4 M135.7 25 L136.8 24.8 M87.7 165.8 L85.1 167.9 M444.2 308.8 L428.2 329.3 M396.3 307.6 L393.9 306.8 M535 49.8 L516.2 53.2 M468.3 318.4 L444.2 308.8 M539.5 166.8 L553.6 145 M541 109.4 L547.8 100.6 M36.2 303.9 L26.2 306.9 M398.1 94.1 L410 83.9 M287.9 303.7 L281.1 302.8 M255.7 153.1 L263.4 154.3 M86.4 299.9 L83.8 305.7 M548 74 L548 74 M175.3 62.3 L183.2 64 M391.3 336.1 L402.6 331.3 M465.6 334.2 L468.3 318.4 M437.2 130.1 L437.7 127.9 M445 282.8 L444.2 308.8 M369 77.3 L376.3 71.8 M116 21.8 L135.7 25 M510.1 116 L520.4 110.4 M548 74 L548 74 M519.2 183 L539.5 166.8 M48.1 36.8 L49.2 49.6 M114.9 17.8 L116 21.8 M468.9 90 L479.4 113.8 M548 74 L548 74 M418 316.3 L428.2 329.3 M376.7 54.9 L366.5 56.9 M70.6 298.8 L83.8 305.7 M419.6 303.7 L418 316.3 M133.5 97.4 L140.5 94.2 M236 39 L238.9 44.3 M379.2 302 L372.4 292.1 M428.1 286.3 L445 282.8 M259.1 284.6 L255.3 299.1 M77.1 63.3 L64.7 70.5 M274.9 299.5 L281.1 302.8 M501.8 136.2 L492.9 136 M28.3 149.8 L52.6 159.1 M516.5 109.9 L520.4 110.4 M494 322.6 L468.3 318.4 M237.3 192.9 L229.4 168.1 M364.2 78 L369 77.3 M323.1 39.4 L316.1 45.2 M61.8 167.2 L53.2 159.7 M452.7 77.5 L468.9 90 M19.6 146.9 L28.3 149.8 M108.4 177.2 L112.9 174.2 M519.8 325.9 L494 322.6 M450.3 125.5 L437.7 127.9 M548 74 L548 74"/>
+  <path class="a-sig a-bold a-draw" pathLength="1" d="M46 300 L232.5 47.4 L366.5 56.9 L479.4 113.8 L548 74"/>
+  <circle class="a-fill-ink" cx="46" cy="300" r="6"/>
+  <circle class="a-fill-sig a-pulse" cx="548" cy="74" r="6"/>
+  <text class="a-label" x="58" y="322">start</text>
+  <text class="a-label-sig" x="536" y="60" text-anchor="end">goal</text>
+</svg></figure>
+</header><ul class="stats"><li><span class="stat-value">2</span><span class="stat-label">papers (IFAC 2022, Knowledge-Based Systems 2025)</span></li></ul><div class="item-body">
+    <div class="prose"><h2 id="why-greedy-is-not-enough">Why greedy is not enough</h2>
+<p>A planner that only picks the best <em>next</em> sample walks into dead ends: a narrow inlet, an
+island, a front that bends behind the vehicle. Over a few hours that short-sightedness
+wastes most of the battery.</p>
+<h2 id="the-approach">The approach</h2>
+<ul>
+<li><strong>A cost valley.</strong> Information value, distance, obstacles and the remaining time budget
+are folded into one cost field. The good routes run along the bottom of the valley.</li>
+<li><strong>RRT* over it.</strong> A random tree grows through free water and rewires itself towards
+cheaper routes, so the vehicle commits to a path that is good for the whole horizon,
+not just the next leg.</li>
+<li><strong>Replanning.</strong> As new measurements change the belief, the valley changes, and the plan
+follows.</li>
+</ul>
+<p>The first version was published at IFAC CAMS 2022, and the full cost-valley method in
+<em>Knowledge-Based Systems</em> in 2025.</p>
+</div>
+    <aside class="item-side"><h2 class="eyebrow">Skills</h2>
+<ul class="plain"><li><a href="/skills/bayesian-statistics">Bayesian &amp; spatial statistics</a></li></ul><h2 class="eyebrow">Stack</h2>
+<ul class="chips"><li>Python</li><li>C++</li><li>RRT*</li><li>Monte Carlo</li></ul><h2 class="eyebrow">Links</h2>
+<ul class="plain"><li><a href="https://doi.org/10.1016/j.ifacol.2022.10.419">IFAC-PapersOnLine, 2022 (doi)</a></li><li><a href="/assets/pdf/rrt_long_horizon.pdf">Paper (pdf)</a></li></ul></aside>
+</div>
+<nav class="pager" aria-label="More projects">
+    <a href="/projects/mascot"><span class="eyebrow">&larr; Previous</span>Teaching an underwater robot where to look</a>
+    <a href="/projects/water-mass-classification" class="pager-next"><span class="eyebrow">Next &rarr;</span>Classifying water masses in three dimensions</a>
+</nav></article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell wide">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

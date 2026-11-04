@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northern Lights — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Northern Lights" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/blog/2022/09/northern-lights" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Northern Lights" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="northern lights" />
+    <meta property="og:description" content="northern lights" />
+    <meta name="twitter:description" content="northern lights" />
+    <link rel="canonical" href="https://yaolinge.com/blog/2022/09/northern-lights" />
+    <meta property="article:published_time" content="2022-09-10" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>Northern Lights</h1>
+        <div class="meta">
+            <time datetime="2022-09-10">10 September 2022</time>
+                <span class="tags"><span>#norway</span><span>#personal</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <p>Long ago, in a land of eternal snow and ice, there lived a tribe of people who had never seen the sun. They had heard stories of it from travelers who passed through their village, but to them, it was nothing more than a myth.</p>
+<p>One night, as the villagers sat around their fires, a strange and wondrous thing happened. The sky above them began to shimmer and dance with colors they had never seen before. Shades of green, blue, and purple swirled and twisted above their heads, as if a great wizard was painting the sky.</p>
+<p>At first, the villagers were frightened. They had never seen anything like it before and did not know what to make of it. But as they watched, they began to feel a sense of wonder and awe. They realized that this was the sun they had heard about, only it was not a fiery ball of light, but a magnificent display of colors and light.</p>
+<p>The people of the tribe gathered together and watched in amazement as the northern lights danced above them. They sang songs and told stories, passing down tales of this mystical phenomenon to future generations.</p>
+<p>And so, the northern lights became a symbol of hope and wonder for the people of the village. They knew that even in the midst of the darkest and coldest nights, there was beauty and magic in the world. And as long as the northern lights continued to dance in the sky above them, they knew that they would always have something to marvel at and cherish.</p>
+<picture>
+  <img src="/media/northern-lights/nordlys-1920.webp"
+       srcset="/media/northern-lights/nordlys-480.webp 480w, /media/northern-lights/nordlys-960.webp 960w, /media/northern-lights/nordlys-1920.webp 1920w"
+       sizes="(max-width: 40rem) 100vw, 68ch"
+       width="1920" height="1440"
+       alt="Nordlys" loading="lazy" decoding="async" />
+</picture>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

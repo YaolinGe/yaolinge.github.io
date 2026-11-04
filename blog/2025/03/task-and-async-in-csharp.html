@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task and async in C# — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Task and async in C#" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/blog/2025/03/task-and-async-in-csharp" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Task and async in C#" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="Task Parallel Library and async programming in C#" />
+    <meta property="og:description" content="Task Parallel Library and async programming in C#" />
+    <meta name="twitter:description" content="Task Parallel Library and async programming in C#" />
+    <link rel="canonical" href="https://yaolinge.com/blog/2025/03/task-and-async-in-csharp" />
+    <meta property="article:published_time" content="2025-03-13" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>Task and async in C#</h1>
+        <div class="meta">
+            <time datetime="2025-03-13">13 March 2025</time>
+                <span class="tags"><span>#csharp</span><span>#dotnet</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <p>Let's explore various aspects of C# programming through different code examples.</p>
+<h2 id="parallel-processing-with-task-parallel-library-tpl">1. Parallel Processing with Task Parallel Library (TPL)</h2>
+<p>The first example demonstrates parallel processing using TPL:</p>
+<pre><code class="language-csharp">
+ParallelOptions options = <span class="keyword">new</span> ParallelOptions { MaxDegreeOfParallelism = <span class="number">10</span> };
+Parallel.For(<span class="number">0</span>, <span class="number">10</span>, options, i =&gt;
+{
+    <span class="comment">// Parallel processing code here</span>
+});
+
+<span class="comment">// Resource-intensive computation</span>
+<span class="keyword">static</span> <span class="keyword">void</span> ResourceIntensiveFunction()
+{
+    <span class="keyword">double</span> result = <span class="number">0</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; <span class="number">1000000000</span>; i++)
+    {
+        result += Math.Sqrt(i);
+    }
+}
+</code></pre>
+<p>This code shows how to limit parallel processing to 10 threads and measure performance using <code>Stopwatch</code>.</p>
+<h2 id="delegates-in-c">2. Delegates in C#</h2>
+<p>Here's an example of using delegates for method invocation:</p>
+<pre><code class="language-csharp">
+<span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">int</span> Operation(<span class="keyword">int</span> a, <span class="keyword">int</span> b);
+
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">int</span> Add(<span class="keyword">int</span> a, <span class="keyword">int</span> b) =&gt; a + b;
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">int</span> Multiply(<span class="keyword">int</span> a, <span class="keyword">int</span> b) =&gt; a * b;
+
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> PerformOperation(<span class="keyword">int</span> a, <span class="keyword">int</span> b, Operation operation)
+{
+    <span class="keyword">int</span> result = operation(a, b);
+    Console.WriteLine(<span class="string">&quot;Result: &quot;</span> + result);
+}
+</code></pre>
+<p>Delegates provide a way to pass methods as parameters, enabling flexible and reusable code.</p>
+<h2 id="unicode-output-in-console">3. Unicode Output in Console</h2>
+<p>Console applications can display Unicode characters:</p>
+<pre><code class="language-csharp">
+Console.OutputEncoding = System.Text.Encoding.Unicode;
+Console.WriteLine(<span class="string">&quot;\u2304&quot;</span>);        <span class="comment">// ⌄</span>
+Console.WriteLine(<span class="string">&quot;\U0001F4AF&quot;</span>);    <span class="comment">// &#128175;</span>
+Console.WriteLine(<span class="string">&quot;\U0001F604&quot;</span>);    <span class="comment">// &#128516;</span>
+</code></pre>
+<p>Setting proper encoding ensures correct display of Unicode characters.</p>
+<h2 id="asynchronous-matrix-operations">4. Asynchronous Matrix Operations</h2>
+<p>This example shows parallel matrix computations:</p>
+<pre><code class="language-csharp">
+<span class="keyword">static</span> <span class="keyword">async</span> Task Main()
+{
+    <span class="keyword">const</span> <span class="keyword">int</span> N = <span class="number">10000</span>;
+    Task[] tasks = <span class="keyword">new</span> Task[<span class="number">4</span>];
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i &lt; <span class="number">4</span>; i++)
+    {
+        tasks[i] = Task.Run(() =&gt; ComputeMatrixInverse(N));
+    }
+    <span class="keyword">await</span> Task.WhenAll(tasks);
+}
+</code></pre>
+<p>The code demonstrates parallel matrix operations using Tasks for improved performance.</p>
+<h2 id="task-and-thread-management">5. Task and Thread Management</h2>
+<p>Here's an example of task and thread management:</p>
+<pre><code class="language-csharp">
+Task singleTask = Task.Run(() =&gt; {
+    Console.WriteLine($<span class="string">&quot;Single task on thread {Thread.CurrentThread.ManagedThreadId}&quot;</span>);
+    Thread.Sleep(<span class="number">2000</span>);
+});
+
+Parallel.For(<span class="number">0</span>, <span class="number">4</span>, i =&gt; {
+    Console.WriteLine($<span class="string">&quot;Parallel {i} on thread {Thread.CurrentThread.ManagedThreadId}&quot;</span>);
+    Thread.Sleep(<span class="number">2000</span>);
+});
+</code></pre>
+<p>This demonstrates different ways to handle concurrent operations in C#.</p>
+<h2 id="timer-implementation">6. Timer Implementation</h2>
+<p>Finally, a timer example:</p>
+<pre><code class="language-csharp">
+<span class="keyword">private</span> <span class="keyword">static</span> System.Timers.Timer aTimer;
+
+<span class="keyword">private</span> <span class="keyword">static</span> <span class="keyword">void</span> SetTimer()
+{
+    aTimer = <span class="keyword">new</span> System.Timers.Timer(<span class="number">2000</span>);
+    aTimer.Elapsed += OnTimedEvent;
+    aTimer.AutoReset = <span class="keyword">true</span>;
+    aTimer.Enabled = <span class="keyword">true</span>;
+}
+</code></pre>
+<p>This shows how to implement recurring events using Timer in C#.</p>
+<p>Each of these examples demonstrates different aspects of C# programming, from basic concepts to advanced parallel processing techniques. The code samples provide practical implementations that can be used as building blocks for larger applications.</p>
+<h1 id="volatile-keyword"><code>volatile</code> Keyword</h1>
+<h2 id="why-volatile-is-useful">Why <code>volatile</code> is Useful</h2>
+<p>In multi-threaded applications, threads may cache variables in their local memory, leading to inconsistencies when the variable is updated by another thread. The <code>volatile</code> keyword prevents such caching, ensuring that the variable is always read from the main memory, thus maintaining data consistency across threads.</p>
+<h2 id="how-volatile-is-used">How <code>volatile</code> is Used</h2>
+<p>To use the <code>volatile</code> keyword, simply declare the field with the <code>volatile</code> modifier. For example:</p>
+<pre><code class="language-csharp">
+<span class="keyword">private</span> <span class="keyword">volatile</span> <span class="keyword">bool</span> keepRunning = <span class="keyword">true</span>;
+</code></pre>
+<p>In the provided code, <code>keepRunning</code> is marked as <code>volatile</code> to ensure that changes made by one thread (e.g., the <code>Stop</code> method) are immediately visible to other threads (e.g., the <code>Worker</code> method).</p>
+<h2 id="when-to-use-volatile">When to Use <code>volatile</code></h2>
+<ul>
+<li>When a field is accessed by multiple threads without using locks.</li>
+<li>When you need to ensure that the most recent value of a field is always read by all threads.</li>
+</ul>
+<h2 id="when-not-to-use-volatile">When Not to Use <code>volatile</code></h2>
+<ul>
+<li>When more complex synchronization is required (e.g., atomic operations, multiple fields).</li>
+<li>When you need to perform compound operations (e.g., incrementing a counter) that must be atomic.</li>
+<li>When the field is not accessed by multiple threads.</li>
+</ul>
+<p>In such cases, other synchronization mechanisms like <code>lock</code>, <code>Monitor</code>, or <code>Interlocked</code> should be used to ensure thread safety.</p>
+<pre><code class="language-csharp">
+
+<span class="keyword">using</span> System;
+<span class="keyword">using</span> System.Threading;
+
+<span class="keyword">public</span> <span class="keyword">class</span> VolatileExample
+{
+    <span class="keyword">private</span> <span class="keyword">volatile</span> <span class="keyword">bool</span> keepRunning = <span class="keyword">true</span>;
+
+    <span class="keyword">public</span> <span class="keyword">void</span> Start()
+    {
+        Thread workerThread = <span class="keyword">new</span> Thread(Worker);
+        workerThread.Start();
+    }
+
+    <span class="keyword">private</span> <span class="keyword">void</span> Worker()
+    {
+        <span class="keyword">while</span> (keepRunning)
+        {
+            Console.WriteLine(<span class="string">&quot;Working...&quot;</span>);
+            Thread.Sleep(<span class="number">1000</span>); <span class="comment">// Simulate work</span>
+        }
+        Console.WriteLine(<span class="string">&quot;Stopped working.&quot;</span>);
+    }
+
+    <span class="keyword">public</span> <span class="keyword">void</span> Stop()
+    {
+        keepRunning = <span class="keyword">false</span>;
+    }
+
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> Main()
+    {
+        VolatileExample example = <span class="keyword">new</span> VolatileExample();
+        example.Start();
+
+        <span class="comment">// Simulate some work, then stop the worker thread</span>
+        Thread.Sleep(<span class="number">5000</span>); <span class="comment">// Let it run for 5 seconds</span>
+        example.Stop();
+    }
+}
+</code></pre>
+<h1 id="time-measurement-in-c">Time Measurement in C#</h1>
+<p>Time is a critical aspect of many applications. C# provides several ways to measure, track, and represent time. Let's explore the most common approaches:</p>
+<h2 id="datetime">DateTime</h2>
+<p>DateTime represents a specific point in time, typically expressed as a date and time of day.</p>
+<pre><code class="language-csharp">
+<span class="comment">// Get current date and time</span>
+DateTime now = DateTime.Now; <span class="comment">// Local time</span>
+DateTime utcNow = DateTime.UtcNow; <span class="comment">// UTC time</span>
+
+<span class="comment">// Creating specific dates</span>
+DateTime specificDate = <span class="keyword">new</span> DateTime(<span class="number">2023</span>, <span class="number">12</span>, <span class="number">31</span>, <span class="number">23</span>, <span class="number">59</span>, <span class="number">59</span>);
+
+<span class="comment">// Parsing from string</span>
+DateTime parsedDate = DateTime.Parse(<span class="string">&quot;2023-01-01 12:30:45&quot;</span>);
+
+<span class="comment">// Formatting</span>
+<span class="keyword">string</span> formatted = now.ToString(<span class="string">&quot;yyyy-MM-dd HH:mm:ss&quot;</span>);
+
+<span class="comment">// Date calculations</span>
+DateTime tomorrow = now.AddDays(<span class="number">1</span>);
+DateTime nextMonth = now.AddMonths(<span class="number">1</span>);
+TimeSpan difference = tomorrow - now;
+</code></pre>
+<h2 id="timespan">TimeSpan</h2>
+<p>TimeSpan represents a time interval (duration).</p>
+<pre><code class="language-csharp">
+<span class="comment">// Create from explicit values</span>
+TimeSpan duration = <span class="keyword">new</span> TimeSpan(<span class="number">2</span>, <span class="number">30</span>, <span class="number">45</span>); <span class="comment">// 2 hours, 30 minutes, 45 seconds</span>
+TimeSpan twoHours = TimeSpan.FromHours(<span class="number">2</span>);
+TimeSpan tenMinutes = TimeSpan.FromMinutes(<span class="number">10</span>);
+
+<span class="comment">// Create from difference between DateTimes</span>
+DateTime start = DateTime.Now;
+DateTime end = start.AddHours(<span class="number">3</span>);
+TimeSpan elapsed = end - start;
+
+<span class="comment">// Properties</span>
+<span class="keyword">double</span> totalHours = elapsed.TotalHours;
+<span class="keyword">int</span> minutes = elapsed.Minutes; <span class="comment">// Just the minutes component (0-59)</span>
+</code></pre>
+<h2 id="stopwatch">Stopwatch</h2>
+<p>Stopwatch provides high-precision timing for measuring code execution performance.</p>
+<pre><code class="language-csharp">
+<span class="keyword">using</span> System.Diagnostics;
+
+<span class="comment">// Basic usage</span>
+Stopwatch sw = <span class="keyword">new</span> Stopwatch();
+sw.Start();
+<span class="comment">// Code to measure</span>
+DoSomethingExpensive();
+sw.Stop();
+
+Console.WriteLine($<span class="string">&quot;Execution took {sw.ElapsedMilliseconds} ms&quot;</span>);
+Console.WriteLine($<span class="string">&quot;Or more precisely: {sw.Elapsed.TotalSeconds} seconds&quot;</span>);
+
+<span class="comment">// Reusing stopwatch</span>
+sw.Reset(); <span class="comment">// Resets back to zero</span>
+sw.Restart(); <span class="comment">// Combines Reset() and Start()</span>
+</code></pre>
+<h2 id="environment.tickcount">Environment.TickCount</h2>
+<p>TickCount provides the number of milliseconds since the system started.</p>
+<pre><code class="language-csharp">
+<span class="comment">// Get system uptime in milliseconds (wraps around after ~25 days)</span>
+<span class="keyword">int</span> tickCount = Environment.TickCount;
+
+<span class="comment">// Get system uptime in milliseconds (Int64 version, doesn&#39;t wrap)</span>
+<span class="keyword">long</span> tickCount64 = Environment.TickCount64;
+
+<span class="comment">// Calculate elapsed time between operations</span>
+<span class="keyword">int</span> start = Environment.TickCount;
+DoSomeWork();
+<span class="keyword">int</span> end = Environment.TickCount;
+<span class="keyword">int</span> elapsed = end - start;
+</code></pre>
+<h2 id="datetimeoffset">DateTimeOffset</h2>
+<p>DateTimeOffset represents a point in time with timezone awareness.</p>
+<pre><code class="language-csharp">
+<span class="comment">// Create with timezone information</span>
+DateTimeOffset now = DateTimeOffset.Now;
+DateTimeOffset utcNow = DateTimeOffset.UtcNow;
+
+<span class="comment">// Create with specific offset</span>
+DateTimeOffset custom = <span class="keyword">new</span> DateTimeOffset(<span class="number">2023</span>, <span class="number">12</span>, <span class="number">31</span>, <span class="number">23</span>, <span class="number">59</span>, <span class="number">59</span>, TimeSpan.FromHours(-<span class="number">5</span>));
+
+<span class="comment">// Get from DateTime</span>
+DateTimeOffset fromDateTime = <span class="keyword">new</span> DateTimeOffset(DateTime.Now);
+
+<span class="comment">// Access timezone information</span>
+TimeSpan offset = now.Offset;
+</code></pre>
+<h2 id="valuestopwatch-high-performance-option">ValueStopwatch (High-Performance Option)</h2>
+<p>For extremely performance-sensitive code, a struct-based stopwatch can reduce allocations:</p>
+<pre><code class="language-csharp">
+<span class="keyword">using</span> System.Runtime.CompilerServices;
+
+<span class="comment">// Lightweight stopwatch (struct-based to avoid allocations)</span>
+<span class="keyword">public</span> <span class="keyword">readonly</span> <span class="keyword">struct</span> ValueStopwatch
+{
+    <span class="keyword">private</span> <span class="keyword">readonly</span> <span class="keyword">long</span> _startTimestamp;
+    
+    <span class="keyword">public</span> <span class="keyword">static</span> ValueStopwatch StartNew() =&gt; <span class="keyword">new</span> ValueStopwatch(Stopwatch.GetTimestamp());
+    
+    <span class="keyword">private</span> ValueStopwatch(<span class="keyword">long</span> startTimestamp)
+    {
+        _startTimestamp = startTimestamp;
+    }
+    
+    <span class="keyword">public</span> TimeSpan GetElapsedTime()
+    {
+        <span class="keyword">long</span> end = Stopwatch.GetTimestamp();
+        <span class="keyword">long</span> elapsed = end - _startTimestamp;
+        <span class="keyword">return</span> TimeSpan.FromTicks(elapsed * TimeSpan.TicksPerSecond / Stopwatch.Frequency);
+    }
+}
+
+<span class="comment">// Usage</span>
+<span class="keyword">var</span> watch = ValueStopwatch.StartNew();
+DoSomeWork();
+TimeSpan elapsed = watch.GetElapsedTime();
+</code></pre>
+<h2 id="choosing-the-right-tool">Choosing the Right Tool</h2>
+<ul>
+<li><strong>DateTime</strong>: For calendar dates and times</li>
+<li><strong>DateTimeOffset</strong>: When timezone information matters</li>
+<li><strong>TimeSpan</strong>: For time intervals and calculations</li>
+<li><strong>Stopwatch</strong>: For precise code performance measurement</li>
+<li><strong>Environment.TickCount</strong>: For system uptime or simple elapsed time</li>
+</ul>
+<p>Each approach has its strengths and is designed for specific scenarios. For performance-critical applications, Stopwatch is usually the best choice for timing code execution.</p>
+<h2 id="observer-pattern-in-c">Observer Pattern in C#</h2>
+<p>The Observer pattern is a behavioral design pattern where an object (the subject) maintains a list of dependents (observers) and notifies them automatically of state changes. This pattern is fundamental for implementing distributed event handling systems.</p>
+<h3 id="implementation-using-event-handlers">Implementation Using Event Handlers</h3>
+<p>The most common way to implement the Observer pattern in C# is using events and delegates:</p>
+<pre><code class="language-csharp">
+<span class="keyword">public</span> <span class="keyword">class</span> StockMarket
+{
+    <span class="comment">// Event declaration using built-in EventHandler</span>
+    <span class="keyword">public</span> <span class="keyword">event</span> EventHandler&lt;StockChangeEventArgs&gt; StockPriceChanged;
+
+    <span class="keyword">private</span> <span class="keyword">decimal</span> currentPrice;
+    <span class="keyword">public</span> <span class="keyword">decimal</span> CurrentPrice
+    {
+        <span class="keyword">get</span> { <span class="keyword">return</span> currentPrice; }
+        <span class="keyword">set</span>
+        {
+            <span class="keyword">if</span> (currentPrice != value)
+            {
+                currentPrice = value;
+                <span class="comment">// Notify observers about the price change</span>
+                OnStockPriceChanged(<span class="keyword">new</span> StockChangeEventArgs(currentPrice));
+            }
+        }
+    }
+
+    <span class="comment">// Method to raise the event</span>
+    <span class="keyword">protected</span> <span class="keyword">virtual</span> <span class="keyword">void</span> OnStockPriceChanged(StockChangeEventArgs e)
+    {
+        StockPriceChanged?.Invoke(<span class="keyword">this</span>, e);
+    }
+}
+
+<span class="comment">// Custom event args</span>
+<span class="keyword">public</span> <span class="keyword">class</span> StockChangeEventArgs : EventArgs
+{
+    <span class="keyword">public</span> <span class="keyword">decimal</span> NewPrice { <span class="keyword">get</span>; }
+
+    <span class="keyword">public</span> StockChangeEventArgs(<span class="keyword">decimal</span> newPrice)
+    {
+        NewPrice = newPrice;
+    }
+}
+
+<span class="comment">// Observer</span>
+<span class="keyword">public</span> <span class="keyword">class</span> StockTrader
+{
+    <span class="keyword">public</span> <span class="keyword">string</span> Name { <span class="keyword">get</span>; }
+
+    <span class="keyword">public</span> StockTrader(<span class="keyword">string</span> name, StockMarket market)
+    {
+        Name = name;
+        <span class="comment">// Subscribe to the event</span>
+        market.StockPriceChanged += OnStockPriceChanged;
+    }
+
+    <span class="keyword">private</span> <span class="keyword">void</span> OnStockPriceChanged(<span class="keyword">object</span> sender, StockChangeEventArgs e)
+    {
+        Console.WriteLine($<span class="string">&quot;{Name} noticed stock price changed to {e.NewPrice:C}&quot;</span>);
+    }
+}
+
+<span class="comment">// Usage</span>
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> Main()
+{
+    <span class="keyword">var</span> market = <span class="keyword">new</span> StockMarket();
+    <span class="keyword">var</span> trader1 = <span class="keyword">new</span> StockTrader(<span class="string">&quot;Alice&quot;</span>, market);
+    <span class="keyword">var</span> trader2 = <span class="keyword">new</span> StockTrader(<span class="string">&quot;Bob&quot;</span>, market);
+
+    market.CurrentPrice = <span class="number">100</span>.00m; <span class="comment">// Both traders will be notified</span>
+    market.CurrentPrice = <span class="number">105</span>.75m; <span class="comment">// Both traders will be notified again</span>
+}
+</code></pre>
+<p>This implementation is clean and straightforward, leveraging C#'s built-in event system. The <code>StockMarket</code> acts as the subject, while <code>StockTrader</code> instances are observers.</p>
+<h3 id="implementation-using-reactive-extensions-rx">Implementation Using Reactive Extensions (Rx)</h3>
+<p>For more complex scenarios, Reactive Extensions provide a powerful way to implement the Observer pattern:</p>
+<pre><code class="language-csharp">
+<span class="keyword">using</span> System;
+<span class="keyword">using</span> System.Reactive.Subjects;
+
+<span class="keyword">public</span> <span class="keyword">class</span> StockMarketRx
+{
+    <span class="comment">// Subject acts as both an observable and an observer</span>
+    <span class="keyword">private</span> <span class="keyword">readonly</span> Subject&lt;<span class="keyword">decimal</span>&gt; priceSubject = <span class="keyword">new</span> Subject&lt;<span class="keyword">decimal</span>&gt;();
+    
+    <span class="comment">// Expose the observable interface to prevent direct calls to OnNext</span>
+    <span class="keyword">public</span> IObservable&lt;<span class="keyword">decimal</span>&gt; PriceChanges =&gt; priceSubject;
+
+    <span class="keyword">private</span> <span class="keyword">decimal</span> currentPrice;
+    <span class="keyword">public</span> <span class="keyword">decimal</span> CurrentPrice
+    {
+        <span class="keyword">get</span> { <span class="keyword">return</span> currentPrice; }
+        <span class="keyword">set</span>
+        {
+            <span class="keyword">if</span> (currentPrice != value)
+            {
+                currentPrice = value;
+                <span class="comment">// Publish new price to all subscribers</span>
+                priceSubject.OnNext(currentPrice);
+            }
+        }
+    }
+}
+
+<span class="keyword">public</span> <span class="keyword">class</span> StockTraderRx : IObserver&lt;<span class="keyword">decimal</span>&gt;
+{
+    <span class="keyword">public</span> <span class="keyword">string</span> Name { <span class="keyword">get</span>; }
+    <span class="keyword">private</span> IDisposable subscription;
+
+    <span class="keyword">public</span> StockTraderRx(<span class="keyword">string</span> name, StockMarketRx market)
+    {
+        Name = name;
+        <span class="comment">// Subscribe to price changes</span>
+        subscription = market.PriceChanges.Subscribe(<span class="keyword">this</span>);
+    }
+
+    <span class="keyword">public</span> <span class="keyword">void</span> OnCompleted()
+    {
+        Console.WriteLine($<span class="string">&quot;{Name}: Market closed for the day&quot;</span>);
+    }
+
+    <span class="keyword">public</span> <span class="keyword">void</span> OnError(Exception error)
+    {
+        Console.WriteLine($<span class="string">&quot;{Name}: Error occurred: {error.Message}&quot;</span>);
+    }
+
+    <span class="keyword">public</span> <span class="keyword">void</span> OnNext(<span class="keyword">decimal</span> price)
+    {
+        Console.WriteLine($<span class="string">&quot;{Name} noticed stock price changed to {price:C}&quot;</span>);
+    }
+
+    <span class="keyword">public</span> <span class="keyword">void</span> Unsubscribe()
+    {
+        subscription?.Dispose();
+    }
+}
+
+<span class="comment">// Usage</span>
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> RxExample()
+{
+    <span class="keyword">var</span> market = <span class="keyword">new</span> StockMarketRx();
+    <span class="keyword">var</span> trader1 = <span class="keyword">new</span> StockTraderRx(<span class="string">&quot;Alice&quot;</span>, market);
+    <span class="keyword">var</span> trader2 = <span class="keyword">new</span> StockTraderRx(<span class="string">&quot;Bob&quot;</span>, market);
+
+    market.CurrentPrice = <span class="number">100</span>.00m;
+    market.CurrentPrice = <span class="number">105</span>.75m;
+    
+    <span class="comment">// Unsubscribe one trader</span>
+    trader1.Unsubscribe();
+    
+    <span class="comment">// Only trader2 gets this update</span>
+    market.CurrentPrice = <span class="number">110</span>.50m;
+}
+</code></pre>
+<p>The Rx implementation provides additional benefits:</p>
+<ul>
+<li>Built-in support for error handling</li>
+<li>Explicit completion notification</li>
+<li>Easy subscription management with IDisposable</li>
+<li>Ability to transform and filter events using LINQ operators</li>
+</ul>
+<h3 id="which-approach-to-choose">Which Approach to Choose?</h3>
+<p><strong>Use C# Events when:</strong></p>
+<ul>
+<li>You need a simple, lightweight implementation</li>
+<li>Your application has straightforward publisher-subscriber relationships</li>
+<li>You want to leverage familiar C# language features</li>
+</ul>
+<p><strong>Use Reactive Extensions when:</strong></p>
+<ul>
+<li>You need advanced event processing capabilities (filtering, throttling, etc.)</li>
+<li>Your application deals with complex event streams</li>
+<li>You want better error handling and resource cleanup</li>
+<li>You need to compose multiple event sources together</li>
+</ul>
+<p>Both approaches effectively implement the Observer pattern, but Reactive Extensions scales better for complex scenarios while adding a small learning curve and dependency.</p>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

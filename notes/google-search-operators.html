@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Google Advanced Search Operators — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Google Advanced Search Operators" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/notes/google-search-operators" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Google Advanced Search Operators" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="A short reference to using advanced search operators in Google for more effective searching." />
+    <meta property="og:description" content="A short reference to using advanced search operators in Google for more effective searching." />
+    <meta name="twitter:description" content="A short reference to using advanced search operators in Google for more effective searching." />
+    <link rel="canonical" href="https://yaolinge.com/notes/google-search-operators" />
+    <meta property="article:published_time" content="2025-08-18" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>Google Advanced Search Operators</h1>
+        <div class="meta">
+            <time datetime="2025-08-18">18 August 2025</time>
+                <span class="tags"><span>#tools</span><span>#web</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <h2 id="basic-operators">1. Basic Operators</h2>
+<ul>
+<li><p><strong><code>site:</code></strong> – Search within a specific website or domain.<br />
+Example: <code>site:example.com &quot;search term&quot;</code></p>
+</li>
+<li><p><strong><code>inurl:</code></strong> – Search for pages with a specific word in the URL.<br />
+Example: <code>inurl:python &quot;tutorial&quot;</code></p>
+</li>
+<li><p><strong><code>intitle:</code></strong> – Search for pages with a specific word in the title.<br />
+Example: <code>intitle:machine learning</code></p>
+</li>
+<li><p><strong><code>intext:</code></strong> – Search for pages containing a specific word in the text body.<br />
+Example: <code>intext:cloud computing</code></p>
+</li>
+<li><p><strong><code>inanchor:</code></strong> – Search for pages with specific text in the anchor text (hyperlinks).<br />
+Example: <code>inanchor:&quot;best books&quot;</code></p>
+</li>
+</ul>
+<h2 id="excluding-terms">2. Excluding Terms</h2>
+<ul>
+<li><p><strong><code>-</code></strong> – Exclude a word from the search.<br />
+Example: <code>python tutorial -flask</code></p>
+</li>
+<li><p><strong><code>-site:</code></strong> – Exclude results from a specific site.<br />
+Example: <code>python tutorial -site:wikipedia.org</code></p>
+</li>
+<li><p><strong><code>OR</code></strong> – Search for either one term or another (must be in uppercase).<br />
+Example: <code>python OR java tutorial</code></p>
+</li>
+</ul>
+<h2 id="exact-phrases">3. Exact Phrases</h2>
+<ul>
+<li><strong><code>&quot;&quot;</code></strong> – Search for an exact phrase.<br />
+Example: <code>&quot;artificial intelligence in healthcare&quot;</code></li>
+</ul>
+<h2 id="wildcard-search">4. Wildcard Search</h2>
+<ul>
+<li><strong><code>*</code></strong> – Acts as a wildcard for any word or phrase.<br />
+Example: <code>&quot;best * in tech&quot;</code></li>
+</ul>
+<h2 id="date-range">5. Date Range</h2>
+<ul>
+<li><strong><code>..</code></strong> – Search for results within a specific date range.<br />
+Example: <code>machine learning 2019..2023</code></li>
+</ul>
+<h2 id="file-types">6. File Types</h2>
+<ul>
+<li><strong><code>filetype:</code></strong> – Search for specific file types.<br />
+Example: <code>filetype:pdf &quot;data science&quot;</code></li>
+</ul>
+<h2 id="related-sites">7. Related Sites</h2>
+<ul>
+<li><strong><code>related:</code></strong> – Find sites related to a specific URL.<br />
+Example: <code>related:youtube.com</code></li>
+</ul>
+<h2 id="cache">8. Cache</h2>
+<ul>
+<li><strong><code>cache:</code></strong> – View the cached version of a specific page.<br />
+Example: <code>cache:example.com</code></li>
+</ul>
+<h2 id="link-search">9. Link Search</h2>
+<ul>
+<li><strong><code>link:</code></strong> – Find pages that link to a specific URL.<br />
+Example: <code>link:example.com</code></li>
+</ul>
+<h2 id="search-within-titles-or-url">10. Search within Titles or URL</h2>
+<ul>
+<li><p><strong><code>allintitle:</code></strong> – Search for pages with multiple words in the title.<br />
+Example: <code>allintitle: &quot;python tutorial beginner&quot;</code></p>
+</li>
+<li><p><strong><code>allinurl:</code></strong> – Search for multiple words in the URL.<br />
+Example: <code>allinurl: &quot;cloud computing beginner&quot;</code></p>
+</li>
+</ul>
+<h2 id="number-ranges">11. Number Ranges</h2>
+<ul>
+<li><strong><code>..</code></strong> – Search for numbers within a range (e.g., prices, years).<br />
+Example: <code>laptop $300..$800</code></li>
+</ul>
+<h2 id="advanced-syntax">12. Advanced Syntax</h2>
+<ul>
+<li><strong><code>define:</code></strong> – Find the definition of a word.<br />
+Example: <code>define:AI</code></li>
+</ul>
+<h2 id="group-search">13. Group Search</h2>
+<ul>
+<li><strong><code>()</code></strong> – Use parentheses to group terms or conditions for more complex searches.<br />
+Example: <code>(python OR java) tutorial</code></li>
+</ul>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

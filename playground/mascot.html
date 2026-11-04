@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adaptive ocean sampling — Playground — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Adaptive ocean sampling — Yaolin Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/playground/mascot" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Adaptive ocean sampling — Yaolin Ge" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="An interactive port of the MASCOT adaptive sampling simulator: a Gaussian random field, expected integrated Bernoulli variance, and an AUV deciding where to measure next." />
+    <meta property="og:description" content="An interactive port of the MASCOT adaptive sampling simulator: a Gaussian random field, expected integrated Bernoulli variance, and an AUV deciding where to measure next." />
+    <meta name="twitter:description" content="An interactive port of the MASCOT adaptive sampling simulator: a Gaussian random field, expected integrated Bernoulli variance, and an AUV deciding where to measure next." />
+    <link rel="canonical" href="https://yaolinge.com/playground/mascot" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground" class="active" aria-current="page">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack">
+    <p class="meta"><a href="/playground">&larr; Playground</a></p>
+
+    <h1>Adaptive ocean sampling</h1>
+
+    <p class="lede">
+        A robot in a fjord cannot measure everywhere. It has a few hours of battery and
+        a question — where does the river plume end and the seawater begin — so every
+        leg it swims is a decision about what is worth knowing next.
+    </p>
+
+    <div id="mascot" class="mascot">
+        <div class="mascot-panels">
+            <figure class="mascot-panel">
+                <canvas></canvas>
+                <figcaption>Truth — the field the robot cannot see. The line is the real boundary.</figcaption>
+            </figure>
+            <figure class="mascot-panel">
+                <canvas></canvas>
+                <figcaption>Belief — the posterior mean, its boundary solid, the truth dashed, and the track so far.</figcaption>
+            </figure>
+            <figure class="mascot-panel">
+                <canvas></canvas>
+                <figcaption data-field-caption>Expected cost of not knowing — dark is where the robot most wants to go.</figcaption>
+            </figure>
+        </div>
+
+        <div class="mascot-controls">
+            <div class="mascot-buttons">
+                <button type="button" data-run>Run</button>
+                <button type="button" data-step>Step</button>
+                <button type="button" data-reset>Reset</button>
+                <button type="button" data-new>New ocean</button>
+            </div>
+
+            <label class="mascot-field">
+                <span>Strategy</span>
+                <select data-strategy>
+                    <option value="eibv">Adaptive — minimise EIBV</option>
+                    <option value="variance">Myopic — most uncertain cell</option>
+                    <option value="lawnmower">Lawnmower — fixed survey</option>
+                </select>
+            </label>
+
+            <label class="mascot-field">
+                <span>Third panel</span>
+                <select data-field>
+                    <option value="eibv">EIBV</option>
+                    <option value="sd">Standard deviation</option>
+                    <option value="p">P(above threshold)</option>
+                </select>
+            </label>
+
+            <label class="mascot-field">
+                <span>Correlation range <b data-range-value>0.55</b></span>
+                <input type="range" data-range min="0.2" max="1.2" step="0.05" value="0.55" />
+            </label>
+
+            <label class="mascot-field">
+                <span>Threshold <b data-threshold-value>0.50</b></span>
+                <input type="range" data-threshold min="0.2" max="0.9" step="0.01" value="0.5" />
+            </label>
+
+            <label class="mascot-field">
+                <span>Pace</span>
+                <input type="range" data-pace min="0" max="600" step="25" value="120" />
+            </label>
+        </div>
+
+        <dl class="mascot-stats">
+            <div><dt>Samples</dt><dd data-stat="samples">0</dd></div>
+            <div><dt>Misclassified</dt><dd data-stat="error">—</dd></div>
+            <div><dt>Integrated Bernoulli variance</dt><dd data-stat="ibv">—</dd></div>
+        </dl>
+
+        <div class="mascot-compare">
+            <button type="button" data-compare>Compare all three</button>
+            @* .citation rather than .meta: .meta is a flex row and would put a gap
+               either side of every inline <b>, breaking the sentence apart. *@
+            <p class="citation">
+                Runs every strategy over the same <b data-compare-oceans>12</b> oceans
+                with <b data-compare-budget>25</b> samples each, and averages. Takes a
+                few seconds.
+            </p>
+            <table data-compare-results hidden>
+                <thead>
+                    <tr><th>Strategy</th><th>Misclassified</th><th>IBV</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <section>
+        <h2>Try this first</h2>
+        <p>
+            Leave everything alone and press <b>Run</b>. Watch the misclassified figure
+            fall, and watch where the robot chooses to go — it works the boundary rather
+            than the map. Then set the strategy to <b>Lawnmower</b>, press <b>Reset</b>,
+            and run it again over the same ocean. The lawnmower covers the area evenly
+            and beautifully, and spends much of its battery confirming water that was
+            never in doubt.
+        </p>
+        <p>
+            On any single ocean, though, the lawnmower will sometimes win. The fields are
+            random and the strategies are close enough that one run settles nothing,
+            which is why <b>Compare all three</b> is there: it runs the same experiment
+            over a dozen oceans and averages, and you should trust that number and not
+            the one race you happened to watch.
+        </p>
+        <p>
+            Averaged over thirty oceans at a twenty-sample budget, the adaptive run
+            misclassifies about <b>14%</b> of the map against the lawnmower's <b>20%</b>
+            — roughly a third less error for the same battery. Give every strategy sixty
+            samples instead and the gap narrows to 8% against 10%, because by then
+            there is enough budget to cover the map by brute force and the cleverness
+            stops paying for itself. That is the honest shape of the result: adaptive
+            sampling is worth most exactly when you cannot afford to look everywhere.
+        </p>
+    </section>
+
+    <section>
+        <h2>Why not just sample where you're least certain?</h2>
+        <p>
+            That is the <b>Myopic</b> option, and it is the intuition almost everyone
+            starts with. It is a good strategy for a different question. Variance is
+            highest wherever you have not been, so a variance-chasing robot spreads out
+            to the corners, and it will happily spend a leg resolving a patch of open
+            water that is obviously, unambiguously seawater.
+        </p>
+        <p>
+            The question here is not "what is the salinity everywhere" but "which side
+            of the threshold is each point on". A cell whose mean sits far above the
+            threshold contributes almost nothing to that uncertainty even if its
+            variance is large — you already know the answer. A cell sitting right on the
+            threshold is a coin flip no matter how confident the estimate is.
+        </p>
+        <p>
+            Bernoulli variance <b>p(1 − p)</b> captures exactly this, where <b>p</b> is
+            the probability of being above the threshold. Integrate it over the map and
+            you get a single number for how much you do not know about the boundary.
+            That is the quantity in the third readout, and it is what the mission is
+            actually trying to reduce.
+        </p>
+    </section>
+
+    <section>
+        <h2>What the robot computes</h2>
+        <p>
+            The field is a Gaussian random field: every cell is a normal random
+            variable, and pairs of cells covary as
+            <b>Σᵢⱼ = σ²(1 + ηd)e<sup>−ηd</sup></b>, falling off with the distance
+            between them. That covariance is what makes one measurement inform a whole
+            neighbourhood, and the correlation-range slider sets how large a
+            neighbourhood that is. Drag it up and each sample teaches the robot more,
+            so fewer are needed.
+        </p>
+        <p>
+            Taking a measurement is a standard Gaussian update of the mean and
+            covariance. The interesting part is choosing where: before it commits to a
+            leg, the robot evaluates each candidate by asking what the integrated
+            Bernoulli variance <em>would</em> be afterwards — the expected integrated
+            Bernoulli variance, EIBV — and goes to the lowest. It never sees the
+            measurement it is reasoning about, only how much that measurement would be
+            expected to settle.
+        </p>
+        <p>
+            Each of those evaluations is a sum over the whole map of a bivariate normal
+            CDF. The original implementation shipped a precomputed table for it; here
+            it is evaluated directly by quadrature, which is why this page needs no
+            model file and no server.
+        </p>
+    </section>
+
+    <section>
+        <h2>This ran on a real robot</h2>
+        <p>
+            The planner behind this went to sea. The field trial below is an AUV running
+            it onboard in Trondheim fjord, choosing its own waypoints against a live
+            estimate of the plume rather than following a route decided on shore.
+        </p>
+
+        <figure class="embed embed-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/q91gCQDZFi0"
+                    title="MASCOT adaptive sampling field trial"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+        </figure>
+
+        <p class="citation">
+            The method is in
+            <a href="https://doi.org/10.1109/JOE.2023.3252641">3-D Adaptive AUV Sampling for Classification of Water Masses</a>
+            (IEEE JOE, 2023) and
+            <a href="https://doi.org/10.1016/j.ifacol.2022.10.419">Long-Horizon Informative Path Planning</a>
+            (IFAC CAMS, 2022). The original Python lives in
+            <a href="https://github.com/YaolinGe/phd">github.com/YaolinGe/phd</a>,
+            alongside the <a href="https://yaolinge.github.io/phd/">defence presentation</a>.
+        </p>
+    </section>
+</article>
+
+<style>
+    .mascot {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin: 2rem 0;
+    }
+
+    /* Three fields side by side inside a 68ch prose column leaves each about 135px,
+       which is too small to read a 20x20 grid. Prose keeps its measure; the figure
+       breaks out of it. The breakout only applies once the viewport is wide enough to
+       absorb it, so it can never push the page into a horizontal scroll. */
+    @media (min-width: 68rem) {
+        .mascot {
+            width: 52rem;
+            margin-inline: calc((100% - 52rem) / 2);
+        }
+    }
+
+    .mascot-panels {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .mascot-panel {
+        margin: 0;
+        min-width: 0;
+    }
+
+    .mascot-panel canvas {
+        display: block;
+        border: 1px solid var(--rule);
+        width: 100%;
+    }
+
+    .mascot-panel figcaption {
+        margin-top: 0.4rem;
+        font-size: 0.75rem;
+        line-height: 1.35;
+        color: var(--muted);
+    }
+
+    .mascot-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem 1.75rem;
+        align-items: flex-start;
+        padding-top: 0.5rem;
+    }
+
+    .mascot-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .mascot-buttons button {
+        font: inherit;
+        font-size: 0.875rem;
+        padding: 0.35rem 0.8rem;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--rule);
+        cursor: pointer;
+    }
+
+    .mascot-buttons button:hover {
+        border-color: var(--ink);
+    }
+
+    .mascot-buttons button[data-run] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+    }
+
+    .mascot-field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.8125rem;
+        color: var(--muted);
+        min-width: 11rem;
+    }
+
+    .mascot-field b {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .mascot-field select,
+    .mascot-field input[type="range"] {
+        font: inherit;
+        font-size: 0.875rem;
+        accent-color: var(--ink);
+        width: 100%;
+    }
+
+    .mascot-field select {
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--rule);
+        padding: 0.3rem 0.4rem;
+    }
+
+    .mascot-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 2.5rem;
+        margin: 0;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    .mascot-stats div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .mascot-stats dt {
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .mascot-stats dd {
+        margin: 0;
+        font-size: 1.125rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .mascot-compare {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    .mascot-compare button {
+        font: inherit;
+        font-size: 0.875rem;
+        padding: 0.35rem 0.8rem;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--ink);
+        cursor: pointer;
+    }
+
+    .mascot-compare button:disabled {
+        opacity: 0.6;
+        cursor: default;
+        border-color: var(--rule);
+    }
+
+    .mascot-compare table {
+        border-collapse: collapse;
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .mascot-compare th,
+    .mascot-compare td {
+        text-align: left;
+        padding: 0.35rem 1.5rem 0.35rem 0;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .mascot-compare th {
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 400;
+    }
+
+    .mascot-compare tr.is-best td {
+        font-weight: 600;
+    }
+
+    @media (max-width: 46rem) {
+        .mascot-panels {
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+    }
+</style>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+<script src="/js/mascot.js?v=b464f0e8b6" defer></script>
+
+</body>
+</html>

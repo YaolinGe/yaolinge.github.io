@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A fault detector the shop floor can trust — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="A fault detector the shop floor can trust" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/projects/streaming-anomaly-detector" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A fault detector the shop floor can trust" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="A causal streaming detector for cutting-insert faults, taken from a Python study to shipped C#. It caught every labelled fault without a single false alarm." />
+    <meta property="og:description" content="A causal streaming detector for cutting-insert faults, taken from a Python study to shipped C#. It caught every labelled fault without a single false alarm." />
+    <meta name="twitter:description" content="A causal streaming detector for cutting-insert faults, taken from a Python study to shipped C#. It caught every labelled fault without a single false alarm." />
+    <link rel="canonical" href="https://yaolinge.com/projects/streaming-anomaly-detector" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell wide">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects" class="active" aria-current="page">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell wide">
+<article class="item"><nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/projects">Projects</a> <span>/</span> <span>2026</span>
+</nav>
+<header class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">Sandvik Coromant &#183; production ML</p>
+        <h1 class="display">A fault detector the shop floor can trust</h1>
+        <p class="lede">A causal streaming detector for cutting-insert faults, taken from a Python study to shipped C#. It caught every labelled fault without a single false alarm.</p>
+    </div>
+    <figure class="hero-art"><svg class="art art-live" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="A load trace with a brief dip; the score below crosses a threshold, stays above it, and raises an alarm">
+  <text class="a-label" x="30" y="30">load</text>
+  <path class="a-ink a-draw" pathLength="1" d="M30 165.9 L31.5 164.6 L33 166.6 L34.5 163.5 L36 168.8 L37.5 164.3 L39 160.4 L40.5 162.9 L42 158.2 L43.5 162.4 L45 161.3 L46.5 162.9 L48.1 161.7 L49.6 160.5 L51.1 164.2 L52.6 167.8 L54.1 169.6 L55.6 169.5 L57.1 161.9 L58.6 162.5 L60.1 161.3 L61.6 162.3 L63.1 164.2 L64.6 163.1 L66.1 159.6 L67.6 158.8 L69.1 159.1 L70.6 157.9 L72.1 156 L73.6 158.4 L75.1 153.1 L76.6 148.9 L78.1 145 L79.6 142.9 L81.1 141.5 L82.6 140.8 L84.2 133.9 L85.7 129.6 L87.2 125.9 L88.7 122.9 L90.2 118.2 L91.7 114.5 L93.2 112.6 L94.7 110.8 L96.2 99.6 L97.7 99 L99.2 98.8 L100.7 95 L102.2 89.7 L103.7 86.4 L105.2 86 L106.7 81.9 L108.2 83.5 L109.7 77.3 L111.2 72.6 L112.7 67.6 L114.2 68.8 L115.7 57.8 L117.2 58.1 L118.7 57.8 L120.3 52.4 L121.8 52 L123.3 52.5 L124.8 57.4 L126.3 53.4 L127.8 53.8 L129.3 59.1 L130.8 59.5 L132.3 57.4 L133.8 55.1 L135.3 55.9 L136.8 54.2 L138.3 56.9 L139.8 57.2 L141.3 56.2 L142.8 59 L144.3 57 L145.8 53.1 L147.3 59.6 L148.8 54.3 L150.3 59 L151.8 58.3 L153.3 59.7 L154.8 64.1 L156.4 64.1 L157.9 64.1 L159.4 62.3 L160.9 62.5 L162.4 63.9 L163.9 64.9 L165.4 66.6 L166.9 69.2 L168.4 64.6 L169.9 62.1 L171.4 64.9 L172.9 66.5 L174.4 68.1 L175.9 64.7 L177.4 63.3 L178.9 65.8 L180.4 68.4 L181.9 72.1 L183.4 69 L184.9 67.4 L186.4 67.2 L187.9 65.9 L189.4 67.5 L190.9 66.9 L192.5 65.3 L194 66.7 L195.5 62.9 L197 63.8 L198.5 59.9 L200 60.9 L201.5 63.1 L203 59.1 L204.5 60.6 L206 58.3 L207.5 61.7 L209 58.9 L210.5 58 L212 56.9 L213.5 56.7 L215 58.6 L216.5 55.8 L218 56.3 L219.5 56.7 L221 56.8 L222.5 55.4 L224 58.5 L225.5 60.7 L227 60.2 L228.6 58.7 L230.1 59.2 L231.6 56.9 L233.1 58.8 L234.6 57.7 L236.1 61.7 L237.6 64.5 L239.1 64.1 L240.6 64.5 L242.1 62.1 L243.6 59.4 L245.1 66.6 L246.6 65.4 L248.1 65.4 L249.6 62.9 L251.1 64.9 L252.6 67.9 L254.1 69.5 L255.6 64.1 L257.1 62.1 L258.6 67 L260.1 66 L261.6 68.2 L263.1 64.7 L264.7 69.7 L266.2 68.9 L267.7 68.5 L269.2 67.9 L270.7 66.5 L272.2 66.4 L273.7 69.7 L275.2 68.1 L276.7 64 L278.2 62.7 L279.7 60.4 L281.2 60.5 L282.7 64.8 L284.2 62.7 L285.7 60.4 L287.2 60.9 L288.7 55 L290.2 55.5 L291.7 57.3 L293.2 59.6 L294.7 59.1 L296.2 56.3 L297.7 57.5 L299.2 60.8 L300.8 59.9 L302.3 60.9 L303.8 55.9 L305.3 54.2 L306.8 53.4 L308.3 55.8 L309.8 55.7 L311.3 53.6 L312.8 55.3 L314.3 56.1 L315.8 55.2 L317.3 58.7 L318.8 58.5 L320.3 56.3 L321.8 55.8 L323.3 57.3 L324.8 61.6 L326.3 62.4 L327.8 64.7 L329.3 62 L330.8 66.9 L332.3 65.5 L333.8 64.4 L335.3 67 L336.9 64.4 L338.4 63.6 L339.9 60.6 L341.4 65.4 L342.9 63.3 L344.4 65.4 L345.9 66.6 L347.4 66.3 L348.9 67.3 L350.4 66.7 L351.9 71.1 L353.4 67.1 L354.9 80.1 L356.4 89.9 L357.9 93.3 L359.4 96.6 L360.9 102.5 L362.4 105.2 L363.9 104.8 L365.4 106.9 L366.9 104.5 L368.4 99.7 L369.9 105.3 L371.4 105.5 L373 108.1 L374.5 106.5 L376 107.7 L377.5 100.2 L379 100 L380.5 94.1 L382 91.4 L383.5 85.6 L385 83.3 L386.5 77.4 L388 71.2 L389.5 55 L391 52.5 L392.5 58 L394 56.5 L395.5 54.2 L397 57.1 L398.5 56.9 L400 57 L401.5 57.2 L403 56.9 L404.5 61 L406 56.3 L407.5 62 L409.1 64.1 L410.6 65 L412.1 61.6 L413.6 65.4 L415.1 63.3 L416.6 67.6 L418.1 64.9 L419.6 64.8 L421.1 65.7 L422.6 63.5 L424.1 69.3 L425.6 66.3 L427.1 63.6 L428.6 64.8 L430.1 69.1 L431.6 62.5 L433.1 61.9 L434.6 61.7 L436.1 64.8 L437.6 63.5 L439.1 66.6 L440.6 66.4 L442.1 69.4 L443.6 65.7 L445.2 66.6 L446.7 65.5 L448.2 61.4 L449.7 64.3 L451.2 65.3 L452.7 59.3 L454.2 54.2 L455.7 57.8 L457.2 57.3 L458.7 62.4 L460.2 62.7 L461.7 57 L463.2 57.9 L464.7 59.8 L466.2 57.6 L467.7 58.6 L469.2 59.9 L470.7 60.6 L472.2 62.1 L473.7 61.3 L475.2 54 L476.7 55.7 L478.2 50.3 L479.7 54.6 L481.3 54.1 L482.8 58.3 L484.3 60.5 L485.8 60.2 L487.3 55.7 L488.8 57.5 L490.3 56.5 L491.8 56.8 L493.3 60.2 L494.8 63.2 L496.3 63.5 L497.8 72.4 L499.3 76.2 L500.8 79.2 L502.3 86.7 L503.8 86.8 L505.3 91.9 L506.8 95.3 L508.3 99.6 L509.8 104.5 L511.3 114 L512.8 113.7 L514.3 121.4 L515.8 123 L517.4 121.9 L518.9 126.6 L520.4 133.9 L521.9 138.7 L523.4 141.7 L524.9 142.5 L526.4 146.4 L527.9 153.8 L529.4 155.5 L530.9 160.7 L532.4 165.6 L533.9 167.8 L535.4 163.1 L536.9 161.1 L538.4 161.8 L539.9 161.2 L541.4 160.1 L542.9 159 L544.4 161.5 L545.9 163.6 L547.4 161.8 L548.9 164.4 L550.4 163.3 L551.9 159 L553.5 161.3 L555 158.9 L556.5 163.2 L558 160.7 L559.5 161.4 L561 165.7 L562.5 163.8 L564 167.2 L565.5 161 L567 158.8 L568.5 163 L570 159.9"/>
+  <path class="a-thin a-dash" d="M497.8 317.5 L499.3 312.5 L500.8 306.9 L502.3 300.4 L503.8 294.5 L505.3 287.5 L506.8 281.8 L508.3 276.2 L509.8 270 L511.3 263.4 L512.8 256.8 L514.3 249.5 L515.8 242.5 L517.4 237.1 L518.9 231.6 L520.4 226.7 L521.9 222 L523.4 222 L524.9 222 L526.4 222 L527.9 222 L529.4 222 L530.9 222 L532.4 222 L533.9 222 L535.4 222 L536.9 222 L538.4 222 L539.9 222 L541.4 222 L542.9 222 L544.4 222 L545.9 222 L547.4 222 L548.9 222 L550.4 222 L551.9 222 L553.5 222 L555 222 L556.5 222 L558 222 L559.5 222 L561 222 L562.5 222 L564 222 L565.5 222 L567 222 L568.5 222 L570 222"/>
+  <text class="a-label" x="525.9" y="214" text-anchor="end">gated out</text>
+  <text class="a-label" x="30" y="212">score</text>
+  <path class="a-mute" d="M30 318 L31.5 318 L33 318 L34.5 318 L36 318 L37.5 318 L39 318 L40.5 318 L42 318 L43.5 318 L45 318 L46.5 318 L48.1 318 L49.6 318 L51.1 318 L52.6 318 L54.1 318 L55.6 318 L57.1 318 L58.6 318 L60.1 318 L61.6 318 L63.1 318 L64.6 318 L66.1 318 L67.6 318 L69.1 318 L70.6 318 L72.1 318 L73.6 318 L75.1 318 L76.6 318 L78.1 318 L79.6 318 L81.1 318 L82.6 318 L84.2 318 L85.7 318 L87.2 318 L88.7 318 L90.2 318 L91.7 318 L93.2 318 L94.7 318 L96.2 318 L97.7 318 L99.2 318 L100.7 318 L102.2 318 L103.7 318 L105.2 318 L106.7 318 L108.2 318 L109.7 318 L111.2 318 L112.7 318 L114.2 318 L115.7 318 L117.2 318 L118.7 318 L120.3 318 L121.8 318 L123.3 318 L124.8 318 L126.3 318 L127.8 318 L129.3 318 L130.8 318 L132.3 318 L133.8 318 L135.3 318 L136.8 318 L138.3 318 L139.8 318 L141.3 318 L142.8 318 L144.3 318 L145.8 318 L147.3 318 L148.8 318 L150.3 318 L151.8 318 L153.3 318 L154.8 318 L156.4 318 L157.9 318 L159.4 318 L160.9 318 L162.4 318 L163.9 318 L165.4 318 L166.9 318 L168.4 318 L169.9 318 L171.4 318 L172.9 318 L174.4 318 L175.9 318 L177.4 318 L178.9 318 L180.4 318 L181.9 318 L183.4 316.9 L184.9 315 L186.4 313 L187.9 312.1 L189.4 311.5 L190.9 312.2 L192.5 312.6 L194 312.3 L195.5 312.8 L197 312.9 L198.5 314.3 L200 315.5 L201.5 315.8 L203 317.6 L204.5 318 L206 318 L207.5 318 L209 318 L210.5 318 L212 318 L213.5 318 L215 318 L216.5 318 L218 318 L219.5 318 L221 318 L222.5 318 L224 318 L225.5 318 L227 318 L228.6 318 L230.1 318 L231.6 318 L233.1 318 L234.6 318 L236.1 318 L237.6 318 L239.1 318 L240.6 318 L242.1 318 L243.6 317.5 L245.1 316.3 L246.6 316.1 L248.1 315.7 L249.6 316.2 L251.1 315.5 L252.6 313.3 L254.1 312.6 L255.6 312.9 L257.1 313.6 L258.6 312.6 L260.1 312.4 L261.6 312.4 L263.1 313.7 L264.7 312.2 L266.2 310.5 L267.7 310.2 L269.2 309.8 L270.7 310.2 L272.2 309.6 L273.7 309.6 L275.2 309.8 L276.7 310.9 L278.2 312.3 L279.7 313.7 L281.2 315.1 L282.7 316.4 L284.2 317.8 L285.7 318 L287.2 318 L288.7 318 L290.2 318 L291.7 318 L293.2 318 L294.7 318 L296.2 318 L297.7 318 L299.2 318 L300.8 318 L302.3 318 L303.8 318 L305.3 318 L306.8 318 L308.3 318 L309.8 318 L311.3 318 L312.8 318 L314.3 318 L315.8 318 L317.3 318 L318.8 318 L320.3 318 L321.8 318 L323.3 318 L324.8 318 L326.3 318 L327.8 318 L329.3 318 L330.8 316.7 L332.3 314.6 L333.8 313.9 L335.3 312.7 L336.9 312.8 L338.4 312.3 L339.9 313.9 L341.4 314 L342.9 314.1 L344.4 314.4 L345.9 313.9 L347.4 313.3 L348.9 311.6 L350.4 311.2 L351.9 309.2 L353.4 308.8 L354.9 305.5 L356.4 299.7 L357.9 293.3 L359.4 285.8 L360.9 278.1 L362.4 268.4 L363.9 262.3 L365.4 258.3 L366.9 255.9 L368.4 255.7 L369.9 255.7 L371.4 256.5 L373 256.3 L374.5 257.3 L376 257.2 L377.5 257.8 L379 260.3 L380.5 264.4 L382 270.1 L383.5 277 L385 284.9 L386.5 292.3 L388 301.4 L389.5 313.1 L391 318 L392.5 318 L394 318 L395.5 318 L397 318 L398.5 318 L400 318 L401.5 318 L403 318 L404.5 318 L406 318 L407.5 318 L409.1 318 L410.6 318 L412.1 318 L413.6 318 L415.1 318 L416.6 318 L418.1 318 L419.6 318 L421.1 318 L422.6 318 L424.1 318 L425.6 318 L427.1 318 L428.6 318 L430.1 318 L431.6 318 L433.1 318 L434.6 318 L436.1 318 L437.6 318 L439.1 318 L440.6 318 L442.1 318 L443.6 318 L445.2 318 L446.7 318 L448.2 318 L449.7 318 L451.2 318 L452.7 318 L454.2 318 L455.7 318 L457.2 318 L458.7 318 L460.2 318 L461.7 318 L463.2 318 L464.7 318 L466.2 318 L467.7 318 L469.2 318 L470.7 318 L472.2 318 L473.7 318 L475.2 318 L476.7 318 L478.2 318 L479.7 318 L481.3 318 L482.8 318 L484.3 318 L485.8 318 L487.3 318 L488.8 318 L490.3 318 L491.8 318 L493.3 318 L494.8 318 L496.3 318 L497.8 318 L499.3 318 L500.8 318 L502.3 318 L503.8 318 L505.3 318 L506.8 318 L508.3 318 L509.8 318 L511.3 318 L512.8 318 L514.3 318 L515.8 318 L517.4 318 L518.9 318 L520.4 318 L521.9 318 L523.4 318 L524.9 318 L526.4 318 L527.9 318 L529.4 318 L530.9 318 L532.4 318 L533.9 318 L535.4 318 L536.9 318 L538.4 318 L539.9 318 L541.4 318 L542.9 318 L544.4 318 L545.9 318 L547.4 318 L548.9 318 L550.4 318 L551.9 318 L553.5 318 L555 318 L556.5 318 L558 318 L559.5 318 L561 318 L562.5 318 L564 318 L565.5 318 L567 318 L568.5 318 L570 318"/>
+  <line class="a-sig a-dash" x1="30" y1="283.1" x2="570" y2="283.1"/>
+  <text class="a-label-sig" x="570" y="277.1" text-anchor="end">threshold</text>
+  <rect class="a-sigband" x="360.9" y="222" width="10.5" height="96"/>
+  <line class="a-sig" x1="371.4" y1="34" x2="371.4" y2="318"/>
+  <circle class="a-fill-sig a-pulse" cx="371.4" cy="105.5" r="5"/>
+  <text class="a-label-sig" x="379.4" y="52">alarm</text>
+  <line class="a-ink a-bold" x1="123.3" y1="340" x2="490.3" y2="340"/>
+  <line class="a-ink" x1="123.3" y1="335" x2="123.3" y2="345"/>
+  <line class="a-ink" x1="490.3" y1="335" x2="490.3" y2="345"/>
+  <text class="a-label" x="306.8" y="356" text-anchor="middle">in cut</text>
+</svg></figure>
+</header><ul class="stats"><li><span class="stat-value">11/11</span><span class="stat-label">labelled faults detected</span></li><li><span class="stat-value">0</span><span class="stat-label">false alarms, also under leave-one-cut-out</span></li><li><span class="stat-value">1.70&#215;</span><span class="stat-label">separation margin at the chosen threshold</span></li><li><span class="stat-value">None</span><span class="stat-label">per-tool calibration needed</span></li></ul><div class="item-body">
+    <div class="prose"><h2 id="the-problem">The problem</h2>
+<p>When a cutting insert fails mid-cut, the operator wants to know now, not in the report
+afterwards. Our earlier deep models (LSTM and VAE autoencoders) could see the faults, but
+they either raised false alarms or had to be calibrated for each tool, and nobody on a
+shop floor is going to calibrate a model before every job.</p>
+<h2 id="simpler-beat-deeper">Simpler beat deeper</h2>
+<p>The detector that shipped is three causal stages. Each one judges a sample only on data
+that has already arrived, so it behaves the same live as it did in the study:</p>
+<ol>
+<li><strong>Score.</strong> A unit-free comparison of recent load against the longer-run level. Because
+it is a ratio, it needs no calibration per tool or per material.</li>
+<li><strong>Cut gate.</strong> Hysteresis on whether the tool is actually in the cut. Every false alarm
+in the study happened as the tool left the material, and the gate removed all of them.</li>
+<li><strong>Persistence.</strong> The score has to stay above the threshold for a short window, chosen
+against the shortest real fault in the labelled data.</li>
+</ol>
+<h2 id="evaluation-that-decides">Evaluation that decides</h2>
+<p>The study was built to make decisions, not to produce a single accuracy number:</p>
+<ul>
+<li><strong>Thresholds were swept</strong>, and the chosen value sits in the middle of the
+zero-false-alarm plateau instead of on its edge.</li>
+<li><strong>Leave-one-cut-out validation</strong> still gave 11/11 detections and no false alarms.</li>
+<li><strong>Ablations were measured.</strong> Adding a second sensor channel <em>lowered</em> the separation
+margin from 1.70× to 1.39×, so it stayed out. More data was not better data.</li>
+</ul>
+<h2 id="shipping-it">Shipping it</h2>
+<p>The parameters are fixed constants, not user settings, so a tool in the field cannot drift
+away from the configuration that was tested. Unit tests pin the behaviour, and an
+<a href="/projects/ml-training-pipeline">Azure ML pipeline</a> reruns the selection and writes the
+winning constants straight into the C# code. In the product, the detector runs on live
+data next to the <a href="/projects/live-reference-comparison">reference comparison</a> and in the
+replay view.</p>
+</div>
+    <aside class="item-side"><h2 class="eyebrow">Skills</h2>
+<ul class="plain"><li><a href="/skills/anomaly-detection">Time-series ML &amp; anomaly detection</a></li><li><a href="/skills/ml-production">ML in production &amp; MLOps</a></li><li><a href="/skills/software-engineering">Software engineering</a></li></ul><h2 class="eyebrow">Stack</h2>
+<ul class="chips"><li>Python</li><li>C#</li><li>.NET</li><li>Azure ML</li><li>MLflow</li><li>xUnit</li></ul></aside>
+</div>
+<nav class="pager" aria-label="More projects">
+    <a href="/projects/ml-curriculum"><span class="eyebrow">&larr; Previous</span>Machine learning, from first principles to production</a>
+    <a href="/projects/ml-training-pipeline" class="pager-next"><span class="eyebrow">Next &rarr;</span>From labelled cuts to C# constants</a>
+</nav></article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell wide">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

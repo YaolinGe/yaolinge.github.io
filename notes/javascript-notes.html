@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Javascript — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Javascript" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/notes/javascript-notes" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Javascript" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="Notes on viewport sizing, user agent strings, and web workers" />
+    <meta property="og:description" content="Notes on viewport sizing, user agent strings, and web workers" />
+    <meta name="twitter:description" content="Notes on viewport sizing, user agent strings, and web workers" />
+    <link rel="canonical" href="https://yaolinge.com/notes/javascript-notes" />
+    <meta property="article:published_time" content="2025-07-28" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>Javascript</h1>
+        <div class="meta">
+            <time datetime="2025-07-28">28 July 2025</time>
+                <span class="tags"><span>#javascript</span><span>#web</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <h2 id="viewport">Viewport</h2>
+<p><code>screen.width</code> and <code>screen.height</code> return the width and height of the screen in pixels, including the taskbar and other UI elements. Zoom will change how each pixel is rendered and the screen width and height will change accordingly. If zoom is set to 100%, <code>screen.width</code> and <code>screen.height</code> will return the actual pixel dimensions of the screen. Otherwise, they will return the dimensions of the screen in CSS pixels, which may be different from the actual pixel dimensions due to zooming.</p>
+<h2 id="user-agent">User Agent</h2>
+<p>The User Agent (UA) string is a string that a web browser sends to a web server to identify itself and provide information about the browser and operating system. The UA string can be used to determine the capabilities of the browser, such as whether it supports certain features or how it should render a page.</p>
+<ul>
+<li><code>navigator.userAgent</code> returns the User Agent string of the browser.</li>
+</ul>
+<h2 id="web-worker">Web Worker</h2>
+<p>Web Workers allow you to run scripts in background threads, separate from the main execution thread of a web page. This enables you to perform tasks without blocking the user interface, improving performance and responsiveness.</p>
+<hr />
+<h1 id="reference">Reference</h1>
+<p><a href="https://www.quirksmode.org/mobile/viewports.html">Viewport</a></p>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open source licenses — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Open source licenses" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/notes/open-source-licenses" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Open source licenses" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="The common licenses and what they actually oblige you to do" />
+    <meta property="og:description" content="The common licenses and what they actually oblige you to do" />
+    <meta name="twitter:description" content="The common licenses and what they actually oblige you to do" />
+    <link rel="canonical" href="https://yaolinge.com/notes/open-source-licenses" />
+    <meta property="article:published_time" content="2026-04-28" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>Open source licenses</h1>
+        <div class="meta">
+            <time datetime="2026-04-28">28 April 2026</time>
+                <span class="tags"><span>#licensing</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <div class="table-scroll">
+<table>
+<thead>
+<tr>
+<th>License</th>
+<th>TL;DR</th>
+<th>Vibe</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MIT</td>
+<td>Do anything, keep the notice</td>
+<td>Ultra free</td>
+</tr>
+<tr>
+<td>Apache 2.0</td>
+<td>MIT plus patent protection</td>
+<td>Safe and modern</td>
+</tr>
+<tr>
+<td>GPL v3</td>
+<td>Share alike, must open changes</td>
+<td>Strict freedom</td>
+</tr>
+<tr>
+<td>LGPL</td>
+<td>Open libraries, apps can stay closed</td>
+<td>Balanced</td>
+</tr>
+<tr>
+<td>BSD</td>
+<td>MIT-style, even fewer words</td>
+<td>Minimal</td>
+</tr>
+<tr>
+<td>MPL 2.0</td>
+<td>Open modified files only</td>
+<td>Flexible copyleft</td>
+</tr>
+</tbody>
+</table>
+</div>
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

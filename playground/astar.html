@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A* pathfinding — Playground — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="A* pathfinding — Yaolin Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/playground/astar" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A* pathfinding — Yaolin Ge" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="An interactive A* visualisation: draw walls, drag the endpoints, and watch how much the heuristic changes what gets explored." />
+    <meta property="og:description" content="An interactive A* visualisation: draw walls, drag the endpoints, and watch how much the heuristic changes what gets explored." />
+    <meta name="twitter:description" content="An interactive A* visualisation: draw walls, drag the endpoints, and watch how much the heuristic changes what gets explored." />
+    <link rel="canonical" href="https://yaolinge.com/playground/astar" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground" class="active" aria-current="page">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack">
+    <p class="meta"><a href="/playground">&larr; Playground</a></p>
+
+    <h1>A* pathfinding</h1>
+
+    <p class="lede">
+        A* finds the shortest route between two points by being permanently curious
+        about the cheapest thing it has not tried yet — and slightly impatient, because
+        it also has a guess about how far is left to go.
+    </p>
+
+    <div id="astar" class="astar">
+        <div class="astar-board">
+            <canvas></canvas>
+        </div>
+
+        <div class="astar-controls">
+            <div class="astar-buttons">
+                <button type="button" data-run>Run</button>
+                <button type="button" data-step>Step</button>
+                <button type="button" data-reset>Reset</button>
+                <button type="button" data-maze>New maze</button>
+                <button type="button" data-clear>Clear walls</button>
+            </div>
+
+            <label class="astar-slider">
+                <span>
+                    Heuristic weight
+                    <b data-weight-value>1.0</b>
+                </span>
+                <input type="range" data-weight min="0" max="2.5" step="0.1" value="1" />
+                <em data-weight-label>A* — shortest path guaranteed</em>
+            </label>
+
+            <label class="astar-slider">
+                <span>Speed</span>
+                <input type="range" data-speed min="1" max="200" step="1" value="24" />
+            </label>
+
+            <label class="astar-check">
+                <input type="checkbox" data-diagonal />
+                Allow diagonal moves
+            </label>
+        </div>
+
+        <dl class="astar-stats">
+            <div><dt>Expanded</dt><dd data-stat="expanded">0</dd></div>
+            <div><dt>Frontier</dt><dd data-stat="frontier">0</dd></div>
+            <div><dt>Path steps</dt><dd data-stat="length">—</dd></div>
+            <div><dt>Path cost</dt><dd data-stat="cost">—</dd></div>
+        </dl>
+
+        <p class="meta astar-hint">
+            Drag on the grid to draw or erase walls. Drag either endpoint to move it.
+        </p>
+    </div>
+
+    <section>
+        <h2>What the algorithm is doing</h2>
+        <p>
+            Every cell the search has reached carries three numbers. <b>g</b> is what it
+            actually cost to get there from the start. <b>h</b> is the estimate of what
+            remains — here, the distance to the goal if the walls were not there. Their
+            sum, <b>f = g + h</b>, is the algorithm's best guess at the total cost of a
+            route through that cell.
+        </p>
+        <p>
+            A* keeps every reached-but-unexplored cell in a queue ordered by
+            <b>f</b>, and repeatedly expands the cheapest one. That is the whole
+            algorithm. The two shades on the grid are that queue made visible: the
+            outlined cells are the frontier it is choosing from, and the filled ones
+            are cells it has already committed to and will not revisit.
+        </p>
+        <p>
+            Because <b>h</b> never overestimates the true remaining distance — you
+            cannot get there faster than a straight line — the first time A* expands
+            the goal, no shorter route can still be hiding in the queue. That property
+            is called <em>admissibility</em>, and it is the reason the answer is not
+            merely good but provably shortest.
+        </p>
+    </section>
+
+    <section>
+        <h2>Why the weight slider is the interesting control</h2>
+        <p>
+            The queue is really ordered by <b>f = g + w·h</b>, where <b>w</b> is how far
+            the guess is trusted. Sliding it is the fastest way to feel what the
+            heuristic buys:
+        </p>
+        <ul>
+            <li>
+                <b>w = 0</b> throws the guess away. The cost so far is the only thing
+                that matters, so the search fans out in a disc in every direction —
+                this is exactly Dijkstra's algorithm. It finds the shortest path and
+                wastes a great deal of work proving it.
+            </li>
+            <li>
+                <b>w = 1</b> is A*. The explored region stretches into an ellipse
+                pointed at the goal. Still shortest, and typically a fraction of the
+                expansions.
+            </li>
+            <li>
+                <b>w &gt; 1</b> over-trusts the guess. The search drives at the goal and
+                usually gets there very fast, but it will now walk past a shortcut
+                without noticing — the path it returns is no longer guaranteed to be
+                the shortest one.
+            </li>
+        </ul>
+        <p>
+            Build a maze, then run it at 0, at 1, and at 2, and watch the
+            <b>expanded</b> counter against the <b>path cost</b>. That trade — search
+            effort against solution quality — is the entire design space, and it is why
+            the same algorithm shows up in route planners, in games, and in the
+            informative-path-planning work on the rest of this site.
+        </p>
+    </section>
+</article>
+
+<style>
+    .astar {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin: 2rem 0;
+    }
+
+    /* Full-bleed within the reading column: the grid is a figure, not prose, and a
+       68ch-wide maze is not worth looking at. */
+    .astar-board {
+        width: 100%;
+        line-height: 0;
+        border: 1px solid var(--rule);
+    }
+
+    .astar-board canvas {
+        display: block;
+        touch-action: none;
+        cursor: crosshair;
+    }
+
+    .astar-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        align-items: flex-start;
+    }
+
+    .astar-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .astar-buttons button {
+        font: inherit;
+        font-size: 0.875rem;
+        padding: 0.35rem 0.8rem;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--rule);
+        cursor: pointer;
+    }
+
+    .astar-buttons button:hover {
+        border-color: var(--ink);
+    }
+
+    .astar-buttons button[data-run] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+    }
+
+    .astar-slider {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+        min-width: 15rem;
+    }
+
+    .astar-slider b {
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .astar-slider em {
+        font-style: normal;
+        font-size: 0.8125rem;
+    }
+
+    .astar-slider input[type="range"] {
+        accent-color: var(--ink);
+        width: 100%;
+    }
+
+    .astar-check {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+
+    .astar-check input {
+        accent-color: var(--ink);
+    }
+
+    .astar-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 2.5rem;
+        margin: 0;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--rule);
+    }
+
+    .astar-stats div {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+    }
+
+    .astar-stats dt {
+        font-size: 0.75rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .astar-stats dd {
+        margin: 0;
+        font-size: 1.125rem;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .astar-hint {
+        margin: 0;
+    }
+</style>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+<script src="/js/astar.js?v=571e8c09b4" defer></script>
+
+</body>
+</html>

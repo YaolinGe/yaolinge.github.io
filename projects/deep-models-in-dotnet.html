@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep models inside a .NET product — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Deep models inside a .NET product" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/projects/deep-models-in-dotnet" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Deep models inside a .NET product" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="LSTM, autoencoder and VAE models trained in PyTorch, exported to ONNX and run on live sensor streams inside the product, with latency monitored against the budget." />
+    <meta property="og:description" content="LSTM, autoencoder and VAE models trained in PyTorch, exported to ONNX and run on live sensor streams inside the product, with latency monitored against the budget." />
+    <meta name="twitter:description" content="LSTM, autoencoder and VAE models trained in PyTorch, exported to ONNX and run on live sensor streams inside the product, with latency monitored against the budget." />
+    <link rel="canonical" href="https://yaolinge.com/projects/deep-models-in-dotnet" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell wide">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects" class="active" aria-current="page">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell wide">
+<article class="item"><nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/projects">Projects</a> <span>/</span> <span>2024</span>
+</nav>
+<header class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">Sandvik Coromant &#183; real-time inference</p>
+        <h1 class="display">Deep models inside a .NET product</h1>
+        <p class="lede">LSTM, autoencoder and VAE models trained in PyTorch, exported to ONNX and run on live sensor streams inside the product, with latency monitored against the budget.</p>
+    </div>
+    <figure class="hero-art"><svg class="art art-live" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="A neural network exported to ONNX runs inside a .NET runtime on a live stream; its latency histogram stays inside the budget">
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="105"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="135"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="165"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="195"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="225"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="255"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="105"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="135"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="165"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="195"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="225"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="255"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="105"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="135"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="165"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="195"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="225"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="255"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="105"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="135"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="165"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="195"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="225"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="255"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="255"/>
+  <line class="a-thin" x1="140" y1="105" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="105" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="105" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="135" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="135" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="135" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="165" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="165" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="165" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="195" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="195" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="195" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="225" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="225" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="225" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="255" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="255" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="255" x2="190" y2="210"/>
+  <circle class="a-fill-soft" cx="40" cy="135" r="6"/>
+  <circle class="a-ink" cx="40" cy="135" r="6"/>
+  <circle class="a-fill-soft" cx="40" cy="165" r="6"/>
+  <circle class="a-ink" cx="40" cy="165" r="6"/>
+  <circle class="a-fill-soft" cx="40" cy="195" r="6"/>
+  <circle class="a-ink" cx="40" cy="195" r="6"/>
+  <circle class="a-fill-soft" cx="40" cy="225" r="6"/>
+  <circle class="a-ink" cx="40" cy="225" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="105" r="6"/>
+  <circle class="a-ink" cx="90" cy="105" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="135" r="6"/>
+  <circle class="a-ink" cx="90" cy="135" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="165" r="6"/>
+  <circle class="a-ink" cx="90" cy="165" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="195" r="6"/>
+  <circle class="a-ink" cx="90" cy="195" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="225" r="6"/>
+  <circle class="a-ink" cx="90" cy="225" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="255" r="6"/>
+  <circle class="a-ink" cx="90" cy="255" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="105" r="6"/>
+  <circle class="a-ink" cx="140" cy="105" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="135" r="6"/>
+  <circle class="a-ink" cx="140" cy="135" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="165" r="6"/>
+  <circle class="a-ink" cx="140" cy="165" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="195" r="6"/>
+  <circle class="a-ink" cx="140" cy="195" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="225" r="6"/>
+  <circle class="a-ink" cx="140" cy="225" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="255" r="6"/>
+  <circle class="a-ink" cx="140" cy="255" r="6"/>
+  <circle class="a-fill-soft" cx="190" cy="150" r="6"/>
+  <circle class="a-ink" cx="190" cy="150" r="6"/>
+  <circle class="a-fill-soft" cx="190" cy="180" r="6"/>
+  <circle class="a-ink" cx="190" cy="180" r="6"/>
+  <circle class="a-fill-soft" cx="190" cy="210" r="6"/>
+  <circle class="a-ink" cx="190" cy="210" r="6"/>
+  <text class="a-label" x="115" y="300" text-anchor="middle">PyTorch</text>
+  <line class="a-sig a-bold" x1="214" y1="180" x2="262" y2="180"/><path class="a-sig a-bold" d="M255.7 183 L262 180 L255.7 177"/>
+  <text class="a-label-sig" x="238" y="166" text-anchor="middle">onnx</text>
+  <rect class="a-ink" x="270" y="130" width="100" height="100"/>
+  <line class="a-ink" x1="282" y1="122" x2="282" y2="130"/>
+  <line class="a-ink" x1="282" y1="230" x2="282" y2="238"/>
+  <line class="a-ink" x1="301" y1="122" x2="301" y2="130"/>
+  <line class="a-ink" x1="301" y1="230" x2="301" y2="238"/>
+  <line class="a-ink" x1="320" y1="122" x2="320" y2="130"/>
+  <line class="a-ink" x1="320" y1="230" x2="320" y2="238"/>
+  <line class="a-ink" x1="339" y1="122" x2="339" y2="130"/>
+  <line class="a-ink" x1="339" y1="230" x2="339" y2="238"/>
+  <line class="a-ink" x1="358" y1="122" x2="358" y2="130"/>
+  <line class="a-ink" x1="358" y1="230" x2="358" y2="238"/>
+  <text class="a-label-ink" x="320" y="176" text-anchor="middle">.NET</text>
+  <text class="a-label" x="320" y="194" text-anchor="middle">runtime</text>
+  <path class="a-mute" d="M150 333.5 L151 330.5 L152 333.5 L153 334.5 L154 336.8 L155 334.6 L156 337 L157 337.1 L158 337.1 L159 337.7 L160 338.2 L161 338.3 L162 336.8 L163 338.1 L164 335.7 L165 330.6 L166 335.9 L167 332.1 L168 330.2 L169 330.2 L170 328.6 L171 326.9 L172 324.2 L173 324.5 L174 320.9 L175 324.5 L176 319.7 L177 320.9 L178 321 L179 321.4 L180 321 L181 322.6 L182 317.2 L183 323.3 L184 324.4 L185 325.2 L186 329.6 L187 327.3 L188 330.1 L189 328.7 L190 333.6 L191 332.1 L192 333.4 L193 340.3 L194 338.7 L195 338.2 L196 338.9 L197 336.6 L198 337.1 L199 339 L200 334.6 L201 337.4 L202 333.4 L203 335 L204 331.8 L205 334.8 L206 332.2 L207 328.3 L208 324.8 L209 325 L210 324.8 L211 322.2 L212 323.1 L213 323.4 L214 321.2 L215 320.3 L216 322 L217 320.5 L218 322.6 L219 321.4 L220 325.2 L221 323.4 L222 323.4 L223 326.4 L224 326.8 L225 327.8 L226 330.5 L227 333.3 L228 330.3 L229 334.8 L230 335.8 L231 336.8 L232 339.1 L233 336.4 L234 339.7 L235 338.5 L236 338.8 L237 337.9 L238 337.1 L239 335.9 L240 336.3 L241 337.7 L242 334.7 L243 333 L244 331.1 L245 328 L246 328.2 L247 329 L248 322.6 L249 324.7 L250 324 L251 322.2 L252 322.4 L253 323 L254 324.2 L255 323.1 L256 324.1 L257 322.7 L258 324.4 L259 324.5 L260 325.9 L261 326.1 L262 329.3 L263 332 L264 331 L265 333.1 L266 335 L267 335.4 L268 337.9 L269 337.8 L270 336.4"/>
+  <line class="a-mute" x1="320" y1="330" x2="320" y2="246"/><path class="a-mute" d="M323 252.3 L320 246 L317 252.3"/>
+  <text class="a-label" x="150" y="352">live sensor stream</text>
+  <line class="a-mute" x1="370" y1="180" x2="404" y2="180"/><path class="a-mute" d="M397.7 183 L404 180 L397.7 177"/>
+  <rect class="a-fill-ink" x="412" y="250" width="9" height="10"/>
+  <rect class="a-fill-ink" x="424" y="234" width="9" height="26"/>
+  <rect class="a-fill-ink" x="436" y="202" width="9" height="58"/>
+  <rect class="a-fill-ink" x="448" y="168" width="9" height="92"/>
+  <rect class="a-fill-ink" x="460" y="186" width="9" height="74"/>
+  <rect class="a-fill-ink" x="472" y="216" width="9" height="44"/>
+  <rect class="a-fill-ink" x="484" y="238" width="9" height="22"/>
+  <rect class="a-fill-ink" x="496" y="248" width="9" height="12"/>
+  <rect class="a-fill-ink" x="508" y="254" width="9" height="6"/>
+  <rect class="a-fill-ink" x="520" y="257" width="9" height="3"/>
+  <line class="a-ink" x1="408" y1="260" x2="584" y2="260"/>
+  <line class="a-sig a-dash" x1="560" y1="84" x2="560" y2="266"/>
+  <text class="a-label-sig" x="556" y="76" text-anchor="end">budget</text>
+  <text class="a-label" x="412" y="282">inference latency</text>
+</svg></figure>
+</header><ul class="stats"><li><span class="stat-value">16 ms</span><span class="stat-label">end-to-end budget on edge hardware</span></li><li><span class="stat-value">3</span><span class="stat-label">model families taken to live inference</span></li></ul><div class="item-body">
+    <div class="prose"><h2 id="what-i-did">What I did</h2>
+<p>Trained LSTM, autoencoder and VAE anomaly models in PyTorch on accelerometer and strain
+streams, exported them to ONNX, and ran them with ONNX Runtime inside the .NET
+application on live data, with a dashboard watching inference time. Alongside it I built
+statistical-limit detection (confidence bands across several sensors, built from repeated
+reference recordings) and ran a proof of concept comparing classical and deep models on
+streamed data.</p>
+<h2 id="the-lesson">The lesson</h2>
+<p>The first live result was, in my own commit message, &quot;real-time inference works, but the
+result is wrong&quot;. The cause was preprocessing: tensor shapes and normalisation in C# that
+differed from training in Python. The lesson was to keep preprocessing identical on both
+sides, and the same thinking later led to the
+<a href="/projects/python-bridge">Python bridge</a>.</p>
+<p>These models were also the baseline that the simpler
+<a href="/projects/streaming-anomaly-detector">shipped detector</a> had to beat.</p>
+</div>
+    <aside class="item-side"><h2 class="eyebrow">Skills</h2>
+<ul class="plain"><li><a href="/skills/anomaly-detection">Time-series ML &amp; anomaly detection</a></li><li><a href="/skills/ml-production">ML in production &amp; MLOps</a></li></ul><h2 class="eyebrow">Stack</h2>
+<ul class="chips"><li>PyTorch</li><li>ONNX Runtime</li><li>C#</li><li>.NET</li><li>Python</li></ul></aside>
+</div>
+<nav class="pager" aria-label="More projects">
+    <a href="/projects/python-bridge"><span class="eyebrow">&larr; Previous</span>One parser for two languages</a>
+    <a href="/projects/mascot" class="pager-next"><span class="eyebrow">Next &rarr;</span>Teaching an underwater robot where to look</a>
+</nav></article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell wide">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- Monochrome geometric mark: minimalist Y -->
+  <rect width="64" height="64" fill="white"/>
+  <g fill="black" stroke="none">
+    <!-- Left stem of Y -->
+    <path d="M 20 8 L 28 28 L 24 28 L 16 8 Z" />
+    <!-- Right stem of Y -->
+    <path d="M 44 8 L 52 28 L 48 28 L 36 8 Z" />
+    <!-- Bottom stem of Y -->
+    <rect x="30" y="28" width="4" height="28" />
+  </g>
+</svg>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jekyll — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Jekyll" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/notes/jekyll-notes" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Jekyll" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="My Jekyll learning notes" />
+    <meta property="og:description" content="My Jekyll learning notes" />
+    <meta name="twitter:description" content="My Jekyll learning notes" />
+    <link rel="canonical" href="https://yaolinge.com/notes/jekyll-notes" />
+    <meta property="article:published_time" content="2023-03-13" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>Jekyll</h1>
+        <div class="meta">
+            <time datetime="2023-03-13">13 March 2023</time>
+                <span class="tags"><span>#web</span><span>#tools</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <h2 id="quick-start">Quick Start</h2>
+<ul>
+<li><code>jekyll new my-awesome-site</code> — Create a new Jekyll site.</li>
+<li><code>cd my-awesome-site</code> — Enter the new directory.</li>
+<li><code>bundle exec jekyll serve</code> — Build and serve the site locally.</li>
+</ul>
+<h2 id="notes-for-jekyll-blog-building">Notes for Jekyll Blog Building</h2>
+<ul>
+<li>:warning: Use <code>JEKYLL_ENV=production bundle exec jekyll build</code> to build for production, then copy <code>_site</code> contents to GitHub.</li>
+<li>:warning: Restart the server after modifying <code>_config.yml</code>.</li>
+<li>:warning: <code>baseurl=/Blog</code> should not end with a slash.</li>
+<li>:warning: In <code>navigation.yml</code>, use <code>link: /Blog/</code> (with trailing slash).</li>
+</ul>
+<h2 id="jekyll-commands">Jekyll Commands</h2>
+<ul>
+<li><code>bundle exec jekyll serve</code> — Start local server (development).</li>
+<li><code>JEKYLL_ENV=production bundle exec jekyll build</code> — Build for production.</li>
+<li><code>bundle exec jekyll serve --livereload</code> — Serve with live reload.</li>
+<li><code>bundle exec jekyll serve --draft</code> — Serve including draft posts.</li>
+</ul>
+<h2 id="jekyll-plugins">Jekyll Plugins</h2>
+<ul>
+<li>To change theme:
+<ul>
+<li>Search for <strong>jekyll-theme</strong> on <a href="https://rubygems.org/">rubygems.org</a>.</li>
+<li>Add to <code>Gemfile</code> (e.g., <code>gem &quot;jekyll-theme-hacker&quot;</code>) and run <code>bundle install</code>.</li>
+<li>Add <code>theme: jekyll-theme-hacker</code> to <code>_config.yml</code>.</li>
+<li>Run <code>bundle exec jekyll serve</code> to use the new theme.</li>
+</ul>
+</li>
+</ul>
+<h2 id="jekyll-layouts">Jekyll Layouts</h2>
+<ul>
+<li>To add a new layout: Create <code>post.html</code> in <code>_layouts</code> with the desired front matter.</li>
+</ul>
+<h2 id="jekyll-styling">Jekyll Styling</h2>
+<ul>
+<li>Use <code>&lt;br&gt;</code> for line breaks.</li>
+<li>Use <code>&lt;hr&gt;</code> for horizontal lines.</li>
+</ul>
+<h2 id="github-pages">GitHub Pages</h2>
+<ul>
+<li>Build locally: <code>JEKYLL_ENV=production bundle exec jekyll build</code>.</li>
+<li>Create branch: <code>git checkout -b gh-pages</code>.</li>
+<li>Copy <code>_site</code> contents to root of <code>gh-pages</code> branch.</li>
+<li>Push: <code>git push origin gh-pages</code>.</li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://maximorlov.com/deploying-to-github-pages-dont-forget-to-fix-your-links/">Explaining permalinks</a></li>
+</ul>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

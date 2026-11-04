@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checksum — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Checksum" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/notes/checksum" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Checksum" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="How checksums verify file integrity using hash functions" />
+    <meta property="og:description" content="How checksums verify file integrity using hash functions" />
+    <meta name="twitter:description" content="How checksums verify file integrity using hash functions" />
+    <link rel="canonical" href="https://yaolinge.com/notes/checksum" />
+    <meta property="article:published_time" content="2025-02-13" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>Checksum</h1>
+        <div class="meta">
+            <time datetime="2025-02-13">13 February 2025</time>
+                <span class="tags"><span>#systems</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <p>A <strong>checksum</strong> is a short, fixed-length value calculated from a file's contents using a hash function (such as MD5, SHA-1, or SHA-256). The main objective of a checksum is to verify data integrity—ensuring that a file has not been altered, corrupted, or tampered with during transfer or storage.</p>
+<h3 id="why-use-checksums">Why Use Checksums?</h3>
+<ul>
+<li><strong>Integrity Verification:</strong> Detect accidental or malicious changes to files.</li>
+<li><strong>File Comparison:</strong> Quickly check if two files are identical without comparing their entire contents.</li>
+<li><strong>Data Security:</strong> Ensure downloaded files are authentic and unmodified.</li>
+</ul>
+<h3 id="how-are-checksums-calculated">How Are Checksums Calculated?</h3>
+<p>A hash algorithm processes the file's data and produces a unique value (the checksum). Even a tiny change in the file will result in a completely different checksum. Renaming a file does not affect its checksum, as only the content matters.</p>
+<h3 id="example-calculate-a-checksum-in-powershell">Example: Calculate a Checksum in PowerShell</h3>
+<pre><code class="language-powershell">
+<span class="powershellCommand">Get-FileHash</span> <span class="powershellParameter">-Path</span> .\file.txt <span class="powershellParameter">-Algorithm</span> MD5
+</code></pre>
+<p>Replace <code>MD5</code> with <code>SHA256</code> or another algorithm as needed. The output is the checksum value, which you can compare with a known good value to verify file integrity.</p>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

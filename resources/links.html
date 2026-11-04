@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Links — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Links" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/resources/links" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Links" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="Things worth reading, kept in one place and added to over time" />
+    <meta property="og:description" content="Things worth reading, kept in one place and added to over time" />
+    <meta name="twitter:description" content="Things worth reading, kept in one place and added to over time" />
+    <link rel="canonical" href="https://yaolinge.com/resources/links" />
+    <meta property="article:published_time" content="2025-08-20" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>Links</h1>
+        <div class="meta">
+            <time datetime="2025-08-20">20 August 2025</time>
+                <span>updated 25 Nov 2025</span>
+                <span class="tags"><span>#reading</span><span>#tools</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <p>A running list. No dates, because it gets appended to rather than published.</p>
+<h2 id="computer-science">Computer science</h2>
+<ul>
+<li><a href="https://gpfault.net/posts/asm-tut-0.txt.html">How to learn Assembly</a></li>
+<li><a href="https://beej.us/guide/bglcs/html/split/">Beej's Guide to Learning Computer Science</a></li>
+<li><a href="https://www.oranlooney.com/post/history-of-computing-2/">A history of computing</a></li>
+<li><a href="https://sites.pitt.edu/%7Ejdnorton/Goodies/block_stacking/block_stacking.html">Block stacking</a> — how far can a stack of blocks overhang?</li>
+</ul>
+<h2 id="graphics-and-the-web">Graphics and the web</h2>
+<ul>
+<li><a href="https://webgl.brown37.net/toc.html">Learn WebGL</a></li>
+<li><a href="https://discoverthreejs.com/zh/book/introduction/prerequisites/">Discover three.js</a> — good notes, Chinese edition</li>
+</ul>
+<h2 id="security">Security</h2>
+<ul>
+<li><a href="https://s2gctf.ncr.ntnu.no/play/resources">NTNU capture the flag</a></li>
+</ul>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

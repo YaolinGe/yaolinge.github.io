@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C# Async — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="C# Async" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/blog/2025/02/csharp-async" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="C# Async" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="Overview of asynchronous programming, observer pattern, and delegates in C#. Learn objectives, methods, and practical applications for writing responsive, maintainable, and scalable code." />
+    <meta property="og:description" content="Overview of asynchronous programming, observer pattern, and delegates in C#. Learn objectives, methods, and practical applications for writing responsive, maintainable, and scalable code." />
+    <meta name="twitter:description" content="Overview of asynchronous programming, observer pattern, and delegates in C#. Learn objectives, methods, and practical applications for writing responsive, maintainable, and scalable code." />
+    <link rel="canonical" href="https://yaolinge.com/blog/2025/02/csharp-async" />
+    <meta property="article:published_time" content="2025-02-20" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>C# Async</h1>
+        <div class="meta">
+            <time datetime="2025-02-20">20 February 2025</time>
+                <span class="tags"><span>#csharp</span><span>#dotnet</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <h2 id="objectives">Objectives</h2>
+<ul>
+<li>Understand asynchronous programming, observer pattern, and delegates in C#.</li>
+<li>Learn how to implement cancellation, event-driven design, and flexible method invocation.</li>
+<li>Recognize scenarios where these techniques improve code responsiveness, modularity, and maintainability.</li>
+</ul>
+<h2 id="methods">Methods</h2>
+<ul>
+<li><strong>Asynchronous Programming</strong>: Use <code>async</code>/<code>await</code> and <code>CancellationToken</code> to perform non-blocking operations and support cooperative cancellation.</li>
+<li><strong>Observer Pattern</strong>: Implement subjects and observers to enable event-driven updates and decoupled communication between components.</li>
+<li><strong>Delegates</strong>: Define and use delegates for flexible method references, multicast invocation, and dynamic behavior.</li>
+</ul>
+<h2 id="why-it-is-useful-and-important">Why It Is Useful and Important</h2>
+<ul>
+<li><strong>Async Programming</strong>: Enhances application responsiveness by preventing UI or main thread blocking during long-running tasks. Cancellation support allows for graceful task termination.</li>
+<li><strong>Observer Pattern</strong>: Promotes loose coupling and scalability by allowing multiple observers to react to state changes without direct dependencies.</li>
+<li><strong>Delegates</strong>: Enable flexible, reusable, and type-safe method invocation, supporting event handling and callback mechanisms.</li>
+</ul>
+<h2 id="how-to-do-so">How to Do So</h2>
+<ul>
+<li>Use <code>CancellationTokenSource</code> and <code>CancellationToken</code> to manage and signal task cancellation.</li>
+<li>Implement the observer pattern by defining a subject (with attach/detach/notify methods) and observer interfaces.</li>
+<li>Declare delegates to encapsulate method references, combine them for multicast, and pass them as parameters for dynamic invocation.</li>
+</ul>
+<h2 id="when-to-use-them">When to Use Them</h2>
+<ul>
+<li><strong>Async Programming</strong>: For I/O-bound, long-running, or user-interruptible operations.</li>
+<li><strong>Observer Pattern</strong>: When multiple components need to react to changes in another component’s state.</li>
+<li><strong>Delegates</strong>: For event handling, callbacks, and scenarios requiring flexible method assignment.</li>
+</ul>
+<h2 id="cancellationtoken">CancellationToken</h2>
+<pre><code class="language-c#">
+<span class="keyword">using</span> System;
+<span class="keyword">using</span> System.Threading;
+<span class="keyword">using</span> System.Threading.Tasks;
+
+<span class="keyword">class</span> Program
+{
+    <span class="keyword">static</span> <span class="keyword">async</span> Task Main()
+    {
+        <span class="keyword">using</span> <span class="keyword">var</span> cts = <span class="keyword">new</span> CancellationTokenSource(); <span class="comment">// Create a token source</span>
+        CancellationToken token = cts.Token;
+
+        Task task = DoWorkAsync(token);
+
+        <span class="comment">// Listen for user input in a separate task</span>
+        _ = Task.Run(() =&gt;
+        {
+            <span class="keyword">while</span> (<span class="keyword">true</span>)
+            {
+                <span class="keyword">if</span> (Console.KeyAvailable)
+                {
+                    <span class="keyword">var</span> key = Console.ReadKey(<span class="keyword">true</span>).Key;
+                    Console.WriteLine($<span class="string">&quot;Key pressed: {key}&quot;</span>);
+                    <span class="keyword">if</span> (key == ConsoleKey.B)
+                    {
+                        cts.Cancel();
+                        <span class="keyword">break</span>;
+                    }
+                }
+            }
+        });
+
+        <span class="keyword">try</span>
+        {
+            <span class="keyword">await</span> task;
+        }
+        <span class="keyword">catch</span> (OperationCanceledException)
+        {
+            Console.WriteLine(<span class="string">&quot;Task was canceled.&quot;</span>);
+        }
+    }
+
+    <span class="keyword">static</span> <span class="keyword">async</span> Task DoWorkAsync(CancellationToken token)
+    {
+        <span class="keyword">while</span> (<span class="keyword">true</span>)
+        {
+            token.ThrowIfCancellationRequested(); <span class="comment">// Check for cancellation</span>
+            Console.WriteLine($<span class="string">&quot;Working... Local time: {DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}&quot;</span>);
+            <span class="keyword">await</span> Task.Delay(<span class="number">1000</span>);
+        }
+    }
+}
+</code></pre>
+<h2 id="observer-pattern">Observer pattern</h2>
+<p>In the below example, I use the observer pattern to notify multiple observers when the temperature changes. The <code>WeatherStation</code> class is the subject that maintains a list of observers. The <code>TemperatureDisplay</code> and <code>AnotherTemperatureDisplay</code> classes are concrete observers that display the temperature. The <code>WeatherStation</code> class notifies all observers when the temperature changes.
+The user can increase or decrease the temperature by pressing the up and down arrow keys, respectively. The user can exit the program by pressing the Esc key.</p>
+<pre><code class="language-c#">
+
+<span class="keyword">using</span> System;
+<span class="keyword">using</span> System.Collections.Generic;
+
+<span class="comment">// The Subject (WeatherStation)</span>
+<span class="keyword">public</span> <span class="keyword">class</span> WeatherStation
+{
+    <span class="keyword">private</span> List&lt;IObserver&gt; observers = <span class="keyword">new</span> List&lt;IObserver&gt;(); <span class="comment">// List of observers</span>
+    <span class="keyword">private</span> <span class="keyword">float</span> temperature;
+
+    <span class="comment">// Method to attach an observer</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> Attach(IObserver observer)
+    {
+        observers.Add(observer);
+    }
+
+    <span class="comment">// Method to detach an observer</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> Detach(IObserver observer)
+    {
+        observers.Remove(observer);
+    }
+
+    <span class="comment">// Method to notify all observers</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> Notify()
+    {
+        <span class="keyword">foreach</span> (<span class="keyword">var</span> observer <span class="keyword">in</span> observers)
+        {
+            observer.Update(temperature);  <span class="comment">// Notify observer with the new temperature</span>
+        }
+    }
+
+    <span class="comment">// Method to simulate temperature change</span>
+    <span class="keyword">public</span> <span class="keyword">void</span> SetTemperature(<span class="keyword">float</span> temperature)
+    {
+        <span class="keyword">this</span>.temperature = temperature;
+        Notify();  <span class="comment">// Notify observers about the state change</span>
+    }
+}
+
+<span class="comment">// The Observer Interface</span>
+<span class="keyword">public</span> <span class="keyword">interface</span> IObserver
+{
+    <span class="keyword">void</span> Update(<span class="keyword">float</span> temperature);
+}
+
+<span class="comment">// Concrete Observer - Display 1 (Temperature Display)</span>
+<span class="keyword">public</span> <span class="keyword">class</span> TemperatureDisplay : IObserver
+{
+    <span class="keyword">public</span> <span class="keyword">void</span> Update(<span class="keyword">float</span> temperature)
+    {
+        Console.WriteLine($<span class="string">&quot;Temperature Display: Current temperature is {temperature}&#176;C&quot;</span>);
+    }
+}
+
+<span class="comment">// Concrete Observer - Display 2 (Another Temperature Display)</span>
+<span class="keyword">public</span> <span class="keyword">class</span> AnotherTemperatureDisplay : IObserver
+{
+    <span class="keyword">public</span> <span class="keyword">void</span> Update(<span class="keyword">float</span> temperature)
+    {
+        Console.WriteLine($<span class="string">&quot;Another Temperature Display: Current temperature is {temperature}&#176;C&quot;</span>);
+    }
+}
+
+<span class="comment">// Client Code</span>
+<span class="keyword">class</span> Program
+{
+    <span class="keyword">static</span> <span class="keyword">void</span> Main()
+    {
+        <span class="comment">// Create subject (weather station)</span>
+        WeatherStation weatherStation = <span class="keyword">new</span> WeatherStation();
+
+        <span class="comment">// Create observers (displays)</span>
+        IObserver display1 = <span class="keyword">new</span> TemperatureDisplay();
+        IObserver display2 = <span class="keyword">new</span> AnotherTemperatureDisplay();
+
+        <span class="comment">// Attach observers to the subject</span>
+        weatherStation.Attach(display1);
+        weatherStation.Attach(display2);
+
+        <span class="keyword">float</span> baseTemperature = <span class="number">25</span>.0f;
+        weatherStation.SetTemperature(baseTemperature);
+
+        <span class="keyword">while</span> (<span class="keyword">true</span>)
+        {
+            <span class="keyword">if</span> (Console.KeyAvailable)
+            {
+                <span class="keyword">var</span> key = Console.ReadKey(<span class="keyword">true</span>).Key;
+                <span class="keyword">if</span> (key == ConsoleKey.UpArrow)
+                {
+                    baseTemperature += <span class="number">0</span>.5f;
+                    weatherStation.SetTemperature(baseTemperature);
+                }
+                <span class="keyword">else</span> <span class="keyword">if</span> (key == ConsoleKey.DownArrow)
+                {
+                    baseTemperature -= <span class="number">0</span>.5f;
+                    weatherStation.SetTemperature(baseTemperature);
+                }
+                <span class="keyword">else</span> <span class="keyword">if</span> (key == ConsoleKey.Escape)
+                {
+                    <span class="keyword">break</span>;
+                }
+            }
+        }
+    }
+}
+</code></pre>
+<h1 id="delegate">Delegate</h1>
+<pre><code class="language-c#">
+<span class="keyword">using</span> System;
+
+<span class="keyword">class</span> Program
+{
+    <span class="comment">// Delegate definition</span>
+    <span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> GreetDelegate(<span class="keyword">string</span> name);
+
+    <span class="comment">// Method that matches the delegate signature</span>
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> GreetInEnglish(<span class="keyword">string</span> name)
+    {
+        Console.WriteLine(<span class="string">&quot;Hello, &quot;</span> + name);
+    }
+
+    <span class="comment">// Another method with a similar signature</span>
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> GreetInSpanish(<span class="keyword">string</span> name)
+    {
+        Console.WriteLine(<span class="string">&quot;Hola, &quot;</span> + name);
+    }
+
+    <span class="keyword">static</span> <span class="keyword">void</span> Main()
+    {
+        <span class="comment">// Instantiate delegate and point it to GreetInEnglish method</span>
+        GreetDelegate greet = GreetInEnglish;
+        greet(<span class="string">&quot;Alice&quot;</span>); <span class="comment">// Calls GreetInEnglish</span>
+        
+        <span class="comment">// Pointing delegate to GreetInSpanish method</span>
+        greet = GreetInSpanish;
+        greet(<span class="string">&quot;Bob&quot;</span>); <span class="comment">// Calls GreetInSpanish</span>
+    }
+}
+</code></pre>
+<h3 id="example-ii-multicast">Example II, multicast</h3>
+<pre><code class="language-c#">
+<span class="keyword">using</span> System;
+
+<span class="keyword">class</span> Program
+{
+    <span class="comment">// Delegate definition</span>
+    <span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">void</span> NotifyDelegate();
+
+    <span class="comment">// Methods to be called by the delegate</span>
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> NotifyByEmail()
+    {
+        Console.WriteLine(<span class="string">&quot;Notification sent via email.&quot;</span>);
+    }
+
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> NotifyBySMS()
+    {
+        Console.WriteLine(<span class="string">&quot;Notification sent via SMS.&quot;</span>);
+    }
+
+    <span class="keyword">static</span> <span class="keyword">void</span> Main()
+    {
+        <span class="comment">// Create a multicast delegate by combining two methods</span>
+        NotifyDelegate notify = NotifyByEmail;
+        notify += NotifyBySMS;  <span class="comment">// Add another method to the delegate</span>
+
+        <span class="comment">// Calls both methods</span>
+        notify();
+    }
+}
+</code></pre>
+<h3 id="example-iii-dynamic-invocation">Example III, dynamic invocation</h3>
+<pre><code class="language-c#">
+<span class="keyword">using</span> System;
+
+<span class="keyword">class</span> Program
+{
+    <span class="comment">// Delegate definition</span>
+    <span class="keyword">public</span> <span class="keyword">delegate</span> <span class="keyword">int</span> Operation(<span class="keyword">int</span> a, <span class="keyword">int</span> b);
+
+    <span class="comment">// Methods to be passed to the delegate</span>
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">int</span> Add(<span class="keyword">int</span> a, <span class="keyword">int</span> b)
+    {
+        <span class="keyword">return</span> a + b;
+    }
+
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">int</span> Multiply(<span class="keyword">int</span> a, <span class="keyword">int</span> b)
+    {
+        <span class="keyword">return</span> a * b;
+    }
+
+    <span class="comment">// Method that accepts a delegate</span>
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> PerformOperation(<span class="keyword">int</span> a, <span class="keyword">int</span> b, Operation operation)
+    {
+        <span class="keyword">int</span> result = operation(a, b);
+        Console.WriteLine(<span class="string">&quot;Result: &quot;</span> + result);
+    }
+
+    <span class="keyword">static</span> <span class="keyword">void</span> Main()
+    {
+        <span class="comment">// Passing methods via delegate</span>
+        PerformOperation(<span class="number">5</span>, <span class="number">3</span>, Add);       <span class="comment">// Calls Add</span>
+        PerformOperation(<span class="number">5</span>, <span class="number">3</span>, Multiply);  <span class="comment">// Calls Multiply</span>
+    }
+}
+</code></pre>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

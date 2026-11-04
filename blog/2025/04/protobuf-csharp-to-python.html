@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Protobuf Serialization from C# to Python — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Protobuf Serialization from C# to Python" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/blog/2025/04/protobuf-csharp-to-python" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Protobuf Serialization from C# to Python" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="I will show you how to serialize a C# object to Protobuf and deserialize it in Python." />
+    <meta property="og:description" content="I will show you how to serialize a C# object to Protobuf and deserialize it in Python." />
+    <meta name="twitter:description" content="I will show you how to serialize a C# object to Protobuf and deserialize it in Python." />
+    <link rel="canonical" href="https://yaolinge.com/blog/2025/04/protobuf-csharp-to-python" />
+    <meta property="article:published_time" content="2025-04-29" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>Protobuf Serialization from C# to Python</h1>
+        <div class="meta">
+            <time datetime="2025-04-29">29 April 2025</time>
+                <span class="tags"><span>#csharp</span><span>#dotnet</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <p>In this example, I will show how to use <code>Protobuf-net</code> to serialize complex data structures in C# and then deserialize them in Python using <code>protobuf</code>.</p>
+<h2 id="data-object-structure">Data Object Structure</h2>
+<p>Below is a diagram representing a complex C# data object (<code>Person</code>) that contains all primitive data types, a nested object (<code>Address</code>), a list of objects (<code>PhoneNumber</code>), and a dictionary. This structure is suitable for Protobuf serialization.</p>
+<pre><code class="language-uml">@startuml
+class Person {
+    int Id
+    string Name
+    bool IsActive
+    double Salary
+    float Height
+    long Timestamp
+    byte Age
+    char Initial
+    Address Address
+    List&lt;PhoneNumber&gt; Phones
+    Dictionary&lt;string, string&gt; Tags
+    DateTime BirthDate
+    decimal Balance
+    short Score
+    uint Points
+    ushort Level
+    sbyte Rating
+}
+
+class Address {
+    string Street
+    string City
+    string Zip
+}
+
+class PhoneNumber {
+    string Type
+    string Number
+}
+
+Person &quot;1&quot; -- &quot;1&quot; Address : has
+Person &quot;1&quot; -- &quot;*&quot; PhoneNumber : phones
+@enduml
+</code></pre>
+<p><strong>Legend:</strong></p>
+<ul>
+<li><code>Person</code> contains all C# primitive types, a nested <code>Address</code>, a list of <code>PhoneNumber</code>, and a dictionary.</li>
+<li><code>Address</code> and <code>PhoneNumber</code> are referenced from <code>Person</code>.</li>
+<li>Arrows indicate object references and collections.</li>
+<li>This structure is ideal for demonstrating Protobuf serialization across languages.</li>
+</ul>
+<p>Below comes the sample code for the <code>Person</code> class and its nested classes as well as its serialization and deserialization methods.</p>
+<pre><code class="language-c#">
+<span class="keyword">using</span> System;
+<span class="keyword">using</span> System.IO;
+<span class="keyword">using</span> ProtoBuf; 
+<span class="keyword">using</span> System.Collections.Generic;
+
+[ProtoContract]
+<span class="keyword">public</span> <span class="keyword">class</span> Person
+{
+    [ProtoMember(<span class="number">1</span>)]
+    <span class="keyword">public</span> <span class="keyword">int</span> Id { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">2</span>)]
+    <span class="keyword">public</span> <span class="keyword">string</span> Name { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">3</span>)]
+    <span class="keyword">public</span> <span class="keyword">bool</span> IsActive { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">4</span>)]
+    <span class="keyword">public</span> <span class="keyword">double</span> Salary { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">5</span>)]
+    <span class="keyword">public</span> <span class="keyword">float</span> Height { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">6</span>)]
+    <span class="keyword">public</span> <span class="keyword">long</span> Timestamp { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">7</span>)]
+    <span class="keyword">public</span> <span class="keyword">byte</span> Age { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">8</span>)]
+    <span class="keyword">public</span> <span class="keyword">char</span> Initial { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">9</span>)]
+    <span class="keyword">public</span> Address Address { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">10</span>)]
+    <span class="keyword">public</span> List&lt;PhoneNumber&gt; Phones { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">11</span>)]
+    <span class="keyword">public</span> Dictionary&lt;<span class="keyword">string</span>, <span class="keyword">string</span>&gt; Tags { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">12</span>)]
+    <span class="keyword">public</span> DateTime BirthDate { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">13</span>)]
+    <span class="keyword">public</span> <span class="keyword">decimal</span> Balance { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">14</span>)]
+    <span class="keyword">public</span> <span class="keyword">short</span> Score { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">15</span>)]
+    <span class="keyword">public</span> <span class="keyword">uint</span> Points { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">16</span>)]
+    <span class="keyword">public</span> <span class="keyword">ushort</span> Level { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">17</span>)]
+    <span class="keyword">public</span> <span class="keyword">sbyte</span> Rating { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+[ProtoContract]
+<span class="keyword">public</span> <span class="keyword">class</span> Address
+{
+    [ProtoMember(<span class="number">1</span>)]
+    <span class="keyword">public</span> <span class="keyword">string</span> Street { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">2</span>)]
+    <span class="keyword">public</span> <span class="keyword">string</span> City { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">3</span>)]
+    <span class="keyword">public</span> <span class="keyword">string</span> Zip { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+[ProtoContract]
+<span class="keyword">public</span> <span class="keyword">class</span> PhoneNumber
+{
+    [ProtoMember(<span class="number">1</span>)]
+    <span class="keyword">public</span> <span class="keyword">string</span> Type { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+    [ProtoMember(<span class="number">2</span>)]
+    <span class="keyword">public</span> <span class="keyword">string</span> Number { <span class="keyword">get</span>; <span class="keyword">set</span>; }
+}
+
+<span class="keyword">public</span> <span class="keyword">class</span> Program
+{
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> Main(<span class="keyword">string</span>[] args)
+    {
+        <span class="comment">// Create a sample Person object</span>
+        <span class="keyword">var</span> person = <span class="keyword">new</span> Person
+        {
+            Id = <span class="number">1</span>,
+            Name = <span class="string">&quot;John Doe&quot;</span>,
+            IsActive = <span class="keyword">true</span>,
+            Salary = <span class="number">50000</span>.<span class="number">75</span>,
+            Height = <span class="number">5</span>.9f,
+            Timestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds(),
+            Age = <span class="number">30</span>,
+            Initial = <span class="string">&#39;J&#39;</span>,
+            Address = <span class="keyword">new</span> Address
+            {
+                Street = <span class="string">&quot;123 Main St&quot;</span>,
+                City = <span class="string">&quot;Anytown&quot;</span>,
+                Zip = <span class="string">&quot;12345&quot;</span>
+            },
+            Phones = <span class="keyword">new</span> List&lt;PhoneNumber&gt;
+            {
+                <span class="keyword">new</span> PhoneNumber { Type = <span class="string">&quot;Mobile&quot;</span>, Number = <span class="string">&quot;123-456-7890&quot;</span> },
+                <span class="keyword">new</span> PhoneNumber { Type = <span class="string">&quot;Home&quot;</span>, Number = <span class="string">&quot;098-765-4321&quot;</span> }
+            },
+            Tags = <span class="keyword">new</span> Dictionary&lt;<span class="keyword">string</span>, <span class="keyword">string</span>&gt;
+            {
+                { <span class="string">&quot;Occupation&quot;</span>, <span class="string">&quot;Engineer&quot;</span> },
+                { <span class="string">&quot;Hobby&quot;</span>, <span class="string">&quot;Photography&quot;</span> }
+            },
+            BirthDate = DateTime.Now.AddYears(-<span class="number">30</span>),
+            Balance = <span class="number">1000</span>.50m,
+            Score = <span class="number">95</span>,
+            Points = <span class="number">1000</span>,
+            Level = <span class="number">1</span>,
+            Rating = -<span class="number">1</span>
+        };
+
+        <span class="comment">// Serialize the Person object to a file</span>
+        <span class="keyword">using</span> (<span class="keyword">var</span> fileStream = File.Create(<span class="string">&quot;person.bin&quot;</span>))
+        {
+            Serializer.Serialize(fileStream, person);
+        }
+
+        <span class="comment">// Serialize using protobuf-net to a byte array and output to stdout</span>
+        <span class="keyword">byte</span>[] serializedData;
+        <span class="keyword">using</span> (<span class="keyword">var</span> memoryStream = <span class="keyword">new</span> MemoryStream())
+        {
+            Serializer.Serialize(memoryStream, person);
+            serializedData = memoryStream.ToArray();
+        }
+        <span class="keyword">using</span> (<span class="keyword">var</span> stdoutStream = Console.OpenStandardOutput())
+        {
+            stdoutStream.Write(serializedData, <span class="number">0</span>, serializedData.Length);
+        }
+        Console.WriteLine(<span class="string">&quot;Serialized data written to stdout.&quot;</span>);
+    }
+}
+</code></pre>
+<h2 id="python-deserialization">Python Deserialization</h2>
+<p>To deserialize the Protobuf data in Python, you need to have a proto message as well as the auto-generated Python classes. Below is the proto message definition and the Python code to deserialize the data.</p>
+<pre><code class="language-proto">syntax = &quot;proto3&quot;;
+message Address {
+    string Street = 1;
+    string City = 2;
+    string Zip = 3;
+}
+
+message PhoneNumber {
+    string Type = 1;
+    string Number = 2;
+}
+
+message Person {
+    int32 Id = 1;
+    string Name = 2;
+    bool IsActive = 3;
+    double Salary = 4;
+    float Height = 5;
+    int64 Timestamp = 6;
+    uint32 Age = 7;
+    string Initial = 8;
+    Address Address = 9;
+    repeated PhoneNumber Phones = 10;
+    map&lt;string, string&gt; Tags = 11;
+    int64 BirthDate = 12;
+    double Balance = 13;
+    int32 Score = 14;
+    uint32 Points = 15;
+    uint32 Level = 16;
+    int32 Rating = 17;
+}
+</code></pre>
+<p>To generate the Python classes from the proto file, use the following command:</p>
+<pre><code class="language-bash">protoc --python_out=. person.proto
+</code></pre>
+<p>I have encountered issues with the <code>protoc</code> command on Windows, so I recommend using the following command to specify the include path for the Protobuf library. Make sure to replace <code>%username%</code> with your actual username in the path.</p>
+<pre><code class="language-bash">protoc -I=&quot;C:/Users/%username%/AppData/Local/Microsoft/WinGet/Packages/Google.Protobuf_Microsoft.Winget.Source_8wekyb3d8bbwe/include&quot; -I=&quot;.&quot; --python_out=. person.proto
+</code></pre>
+<p>One sample generated Python class is as follows in <code>person_pb2.py</code>:</p>
+<pre><code class="language-python">
+<span class="comment"># -*- coding: utf-8 -*-</span>
+<span class="comment"># Generated by the protocol buffer compiler.  DO NOT EDIT!</span>
+<span class="comment"># source: test.proto</span>
+<span class="string">&quot;&quot;</span><span class="string">&quot;Generated protocol buffer code.&quot;</span><span class="string">&quot;&quot;</span>
+<span class="keyword">from</span> google<span class="number">.</span>protobuf<span class="number">.</span>internal <span class="keyword">import</span> builder <span class="keyword">as</span> _builder
+<span class="keyword">from</span> google<span class="number">.</span>protobuf <span class="keyword">import</span> descriptor <span class="keyword">as</span> _descriptor
+<span class="keyword">from</span> google<span class="number">.</span>protobuf <span class="keyword">import</span> descriptor_pool <span class="keyword">as</span> _descriptor_pool
+<span class="keyword">from</span> google<span class="number">.</span>protobuf <span class="keyword">import</span> symbol_database <span class="keyword">as</span> _symbol_database
+<span class="comment"># @@protoc_insertion_point(imports)</span>
+
+_sym_db = _symbol_database<span class="number">.</span>Default()
+
+DESCRIPTOR = _descriptor_pool<span class="number">.</span>Default().AddSerializedFile(b<span class="string">&#39;\n\ntest.proto\&quot;4\n\x07\x41\x64\x64ress\x12\x0e\n\x06Street\x18\x01 \x01(\t\x12\x0c\n\x04\x43ity\x18\x02 \x01(\t\x12\x0b\n\x03Zip\x18\x03 \x01(\t\&quot;+\n\x0bPhoneNumber\x12\x0c\n\x04Type\x18\x01 \x01(\t\x12\x0e\n\x06Number\x18\x02 \x01(\t\&quot;\xee\x02\n\x06Person\x12\n\n\x02Id\x18\x01 \x01(\x05\x12\x0c\n\x04Name\x18\x02 \x01(\t\x12\x10\n\x08IsActive\x18\x03 \x01(\x08\x12\x0e\n\x06Salary\x18\x04 \x01(\x01\x12\x0e\n\x06Height\x18\x05 \x01(\x02\x12\x11\n\tTimestamp\x18\x06 \x01(\x03\x12\x0b\n\x03\x41ge\x18\x07 \x01(\r\x12\x0f\n\x07Initial\x18\x08 \x01(\t\x12\x19\n\x07\x41\x64\x64ress\x18\t \x01(\x0b\x32\x08.Address\x12\x1c\n\x06Phones\x18\n \x03(\x0b\x32\x0c.PhoneNumber\x12\x1f\n\x04Tags\x18\x0b \x03(\x0b\x32\x11.Person.TagsEntry\x12\x11\n\tBirthDate\x18\x0c \x01(\x03\x12\x0f\n\x07\x42\x61lance\x18\r \x01(\x01\x12\r\n\x05Score\x18\x0e \x01(\x05\x12\x0e\n\x06Points\x18\x0f \x01(\r\x12\r\n\x05Level\x18\x10 \x01(\r\x12\x0e\n\x06Rating\x18\x11 \x01(\x05\x1a+\n\tTagsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\t:\x02\x38\x01\x62\x06proto3&#39;</span>)
+
+_builder<span class="number">.</span>BuildMessageAndEnumDescriptors(DESCRIPTOR, <span>globals</span>())
+_builder<span class="number">.</span>BuildTopDescriptorsAndMessages(DESCRIPTOR, <span class="string">&#39;test_pb2&#39;</span>, <span>globals</span>())
+<span class="keyword">if</span> _descriptor<span class="number">.</span>_USE_C_DESCRIPTORS == <span class="keyword">False</span>:
+
+  DESCRIPTOR<span class="number">.</span>_options = <span class="keyword">None</span>
+  _PERSON_TAGSENTRY<span class="number">.</span>_options = <span class="keyword">None</span>
+  _PERSON_TAGSENTRY<span class="number">.</span>_serialized_options = b<span class="string">&#39;8\001&#39;</span>
+  _ADDRESS<span class="number">.</span>_serialized_start=<span class="number">14</span>
+  _ADDRESS<span class="number">.</span>_serialized_end=<span class="number">66</span>
+  _PHONENUMBER<span class="number">.</span>_serialized_start=<span class="number">68</span>
+  _PHONENUMBER<span class="number">.</span>_serialized_end=<span class="number">111</span>
+  _PERSON<span class="number">.</span>_serialized_start=<span class="number">114</span>
+  _PERSON<span class="number">.</span>_serialized_end=<span class="number">480</span>
+  _PERSON_TAGSENTRY<span class="number">.</span>_serialized_start=<span class="number">437</span>
+  _PERSON_TAGSENTRY<span class="number">.</span>_serialized_end=<span class="number">480</span>
+<span class="comment"># @@protoc_insertion_point(module_scope)</span>
+</code></pre>
+<p>Then you can use the following Python code to deserialize the data:</p>
+<pre><code class="language-python">
+<span class="keyword">import</span> person_pb2
+<span class="keyword">import</span> sys
+<span class="keyword">import</span> io
+<span class="keyword">import</span> os
+<span class="keyword">import</span> struct
+<span class="keyword">import</span> datetime
+<span class="keyword">import</span> time
+<span class="keyword">import</span> json
+
+<span class="keyword">def</span> deserialize_person(serialized_data):
+    person = person_pb2<span class="number">.</span>Person()
+    person<span class="number">.</span>ParseFromString(serialized_data)
+    <span class="keyword">return</span> person
+
+<span class="keyword">def</span> convert_to_dict(person):
+    person_dict = {
+        <span class="string">&quot;Id&quot;</span>: person<span class="number">.</span><span>Id</span>,
+        <span class="string">&quot;Name&quot;</span>: person<span class="number">.</span>Name,
+        <span class="string">&quot;IsActive&quot;</span>: person<span class="number">.</span>IsActive,
+        <span class="string">&quot;Salary&quot;</span>: person<span class="number">.</span>Salary,
+        <span class="string">&quot;Height&quot;</span>: person<span class="number">.</span>Height,
+        <span class="string">&quot;Timestamp&quot;</span>: datetime<span class="number">.</span>datetime<span class="number">.</span>fromtimestamp(person<span class="number">.</span>Timestamp).strftime(<span class="string">&#39;%Y-%m-%d %H:%M:%S&#39;</span>),
+        <span class="string">&quot;Age&quot;</span>: person<span class="number">.</span>Age,
+        <span class="string">&quot;Initial&quot;</span>: person<span class="number">.</span>Initial,
+        <span class="string">&quot;Address&quot;</span>: {
+            <span class="string">&quot;Street&quot;</span>: person<span class="number">.</span>Address<span class="number">.</span>Street,
+            <span class="string">&quot;City&quot;</span>: person<span class="number">.</span>Address<span class="number">.</span>City,
+            <span class="string">&quot;Zip&quot;</span>: person<span class="number">.</span>Address<span class="number">.</span><span>Zip</span>
+        },
+        <span class="string">&quot;Phones&quot;</span>: [{<span class="string">&quot;Type&quot;</span>: phone<span class="number">.</span><span>Type</span>, <span class="string">&quot;Number&quot;</span>: phone<span class="number">.</span>Number} <span class="keyword">for</span> phone <span class="keyword">in</span> person<span class="number">.</span>Phones],
+        <span class="string">&quot;Tags&quot;</span>: {key: value <span class="keyword">for</span> key, value <span class="keyword">in</span> person<span class="number">.</span>Tags<span class="number">.</span>items()},
+        <span class="string">&quot;BirthDate&quot;</span>: datetime<span class="number">.</span>datetime<span class="number">.</span>fromtimestamp(person<span class="number">.</span>BirthDate).strftime(<span class="string">&#39;%Y-%m-%d %H:%M:%S&#39;</span>),
+        <span class="string">&quot;Balance&quot;</span>: person<span class="number">.</span>Balance,
+        <span class="string">&quot;Score&quot;</span>: person<span class="number">.</span>Score,
+        <span class="string">&quot;Points&quot;</span>: person<span class="number">.</span>Points,
+        <span class="string">&quot;Level&quot;</span>: person<span class="number">.</span>Level,
+        <span class="string">&quot;Rating&quot;</span>: person<span class="number">.</span>Rating
+    }
+    <span class="keyword">return</span> json<span class="number">.</span>dumps(person_dict, indent=<span class="number">4</span>)
+
+<span class="keyword">def</span> main():
+    <span class="comment"># Read serialized data from stdin</span>
+    serialized_data = sys<span class="number">.</span>stdin<span class="number">.</span>buffer<span class="number">.</span>read()
+    
+    <span class="comment"># Deserialize the data</span>
+    person = deserialize_person(serialized_data)
+    
+    <span class="comment"># Convert to dictionary and print</span>
+    person_dict = convert_to_dict(person)
+    <span>print</span>(person_dict)
+</code></pre>
+<h2 id="conclusion">Conclusion</h2>
+<p>By following the steps above, you can seamlessly serialize complex C# objects using Protobuf-net and deserialize them in Python with the official protobuf library. This approach ensures efficient, cross-platform data exchange between .NET and Python applications. If you encounter issues with field types or serialization, double-check your <code>.proto</code> definitions and make sure they match your C# class structure. Protobuf is a powerful tool for building robust, language-agnostic APIs and data pipelines.</p>
+<p>Happy coding! 🚀</p>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

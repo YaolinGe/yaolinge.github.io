@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time-series ML &amp; anomaly detection — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Time-series ML &amp; anomaly detection" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/skills/anomaly-detection" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Time-series ML &amp; anomaly detection" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="Finding the moment something goes wrong in multi-sensor streams, and proving the detector is right before anyone relies on it." />
+    <meta property="og:description" content="Finding the moment something goes wrong in multi-sensor streams, and proving the detector is right before anyone relies on it." />
+    <meta name="twitter:description" content="Finding the moment something goes wrong in multi-sensor streams, and proving the detector is right before anyone relies on it." />
+    <link rel="canonical" href="https://yaolinge.com/skills/anomaly-detection" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell wide">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills" class="active" aria-current="page">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell wide">
+<article class="item"><nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/skills">Skills</a>
+</nav>
+<header class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">Deep &#183; daily work since 2023</p>
+        <h1 class="display">Time-series ML &amp; anomaly detection</h1>
+        <p class="lede">Finding the moment something goes wrong in multi-sensor streams, and proving the detector is right before anyone relies on it.</p>
+    </div>
+    <figure class="hero-art"><svg class="art art-live" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="A bell curve of normal behaviour, a threshold, and one point far beyond it">
+  <rect class="a-fill-soft" x="60" y="300" width="10" height="0"/>
+  <rect class="a-fill-soft" x="73" y="300" width="10" height="0"/>
+  <rect class="a-fill-soft" x="86" y="297.9" width="10" height="2.1"/>
+  <rect class="a-fill-soft" x="99" y="297.9" width="10" height="2.1"/>
+  <rect class="a-fill-soft" x="112" y="297.9" width="10" height="2.1"/>
+  <rect class="a-fill-soft" x="125" y="281.1" width="10" height="18.9"/>
+  <rect class="a-fill-soft" x="138" y="281.1" width="10" height="18.9"/>
+  <rect class="a-fill-soft" x="151" y="272.7" width="10" height="27.3"/>
+  <rect class="a-fill-soft" x="164" y="274.8" width="10" height="25.2"/>
+  <rect class="a-fill-soft" x="177" y="211.8" width="10" height="88.2"/>
+  <rect class="a-fill-soft" x="190" y="211.8" width="10" height="88.2"/>
+  <rect class="a-fill-soft" x="203" y="174" width="10" height="126"/>
+  <rect class="a-fill-soft" x="216" y="136.2" width="10" height="163.8"/>
+  <rect class="a-fill-soft" x="229" y="100.5" width="10" height="199.5"/>
+  <rect class="a-fill-soft" x="242" y="132" width="10" height="168"/>
+  <rect class="a-fill-soft" x="255" y="90" width="10" height="210"/>
+  <rect class="a-fill-soft" x="268" y="111" width="10" height="189"/>
+  <rect class="a-fill-soft" x="281" y="134.1" width="10" height="165.9"/>
+  <rect class="a-fill-soft" x="294" y="201.3" width="10" height="98.7"/>
+  <rect class="a-fill-soft" x="307" y="201.3" width="10" height="98.7"/>
+  <rect class="a-fill-soft" x="320" y="247.5" width="10" height="52.5"/>
+  <rect class="a-fill-soft" x="333" y="234.9" width="10" height="65.1"/>
+  <rect class="a-fill-soft" x="346" y="262.2" width="10" height="37.8"/>
+  <rect class="a-fill-soft" x="359" y="279" width="10" height="21"/>
+  <rect class="a-fill-soft" x="372" y="293.7" width="10" height="6.3"/>
+  <rect class="a-fill-soft" x="385" y="289.5" width="10" height="10.5"/>
+  <rect class="a-fill-soft" x="398" y="300" width="10" height="0"/>
+  <rect class="a-fill-soft" x="411" y="295.8" width="10" height="4.2"/>
+  <rect class="a-fill-soft" x="424" y="300" width="10" height="0"/>
+  <rect class="a-fill-soft" x="437" y="300" width="10" height="0"/>
+  <path class="a-ink a-bold a-draw" pathLength="1" d="M60 299.8 L63.2 299.8 L66.5 299.7 L69.8 299.6 L73 299.5 L76.2 299.4 L79.5 299.3 L82.8 299.1 L86 298.9 L89.2 298.7 L92.5 298.4 L95.8 298.1 L99 297.7 L102.2 297.2 L105.5 296.6 L108.8 296 L112 295.2 L115.2 294.3 L118.5 293.3 L121.8 292.1 L125 290.8 L128.2 289.2 L131.5 287.5 L134.8 285.5 L138 283.3 L141.2 280.8 L144.5 278 L147.8 275 L151 271.6 L154.2 267.9 L157.5 263.8 L160.8 259.4 L164 254.6 L167.2 249.4 L170.5 243.9 L173.8 238 L177 231.8 L180.2 225.3 L183.5 218.4 L186.8 211.3 L190 203.9 L193.2 196.2 L196.5 188.5 L199.8 180.6 L203 172.6 L206.2 164.7 L209.5 156.8 L212.8 149 L216 141.5 L219.2 134.2 L222.5 127.3 L225.8 120.7 L229 114.7 L232.2 109.2 L235.5 104.3 L238.8 100 L242 96.5 L245.2 93.7 L248.5 91.6 L251.8 90.4 L255 90 L258.2 90.4 L261.5 91.6 L264.8 93.7 L268 96.5 L271.2 100 L274.5 104.3 L277.8 109.2 L281 114.7 L284.2 120.7 L287.5 127.3 L290.8 134.2 L294 141.5 L297.2 149 L300.5 156.8 L303.8 164.7 L307 172.6 L310.2 180.6 L313.5 188.5 L316.8 196.2 L320 203.9 L323.2 211.3 L326.5 218.4 L329.8 225.3 L333 231.8 L336.2 238 L339.5 243.9 L342.8 249.4 L346 254.6 L349.2 259.4 L352.5 263.8 L355.8 267.9 L359 271.6 L362.2 275 L365.5 278 L368.8 280.8 L372 283.3 L375.2 285.5 L378.5 287.5 L381.8 289.2 L385 290.8 L388.2 292.1 L391.5 293.3 L394.8 294.3 L398 295.2 L401.2 296 L404.5 296.6 L407.8 297.2 L411 297.7 L414.2 298.1 L417.5 298.4 L420.8 298.7 L424 298.9 L427.2 299.1 L430.5 299.3 L433.8 299.4 L437 299.5 L440.2 299.6 L443.5 299.7 L446.8 299.8 L450 299.8"/>
+  <line class="a-ink" x1="40" y1="300" x2="570" y2="300"/>
+  <line class="a-sig a-dash" x1="405.8" y1="60" x2="405.8" y2="300"/>
+  <text class="a-label-sig" x="411.8" y="74">threshold</text>
+  <line class="a-sig" x1="520" y1="300" x2="520" y2="240"/>
+  <circle class="a-fill-sig a-pulse" cx="520" cy="232" r="7"/>
+  <text class="a-label-sig" x="520" y="210" text-anchor="middle">anomaly</text>
+  <text class="a-label" x="60" y="330">normal behaviour</text>
+</svg></figure>
+</header><section class="tools" aria-label="Tools">
+    <ul><li>
+    <span class="tool-name">Streaming anomaly detection</span>
+    <span class="tool-level">Production</span>
+    <span class="tool-where">Causal detectors, statistical limits, live and recorded data</span>
+</li><li>
+    <span class="tool-name">PyTorch &#183; LSTM, autoencoders, VAE</span>
+    <span class="tool-level">Applied</span>
+    <span class="tool-where">Anomaly models 2024–25, ONNX export</span>
+</li><li>
+    <span class="tool-name">scikit-learn &#183; k-means, Isolation Forest</span>
+    <span class="tool-level">Applied</span>
+    <span class="tool-where">Outlier detection in the comparison tool</span>
+</li><li>
+    <span class="tool-name">Evaluation design</span>
+    <span class="tool-level">Deep</span>
+    <span class="tool-where">Threshold sweeps, leave-one-out validation, ablations</span>
+</li><li>
+    <span class="tool-name">DSP &#183; FFT, filters, spectrograms</span>
+    <span class="tool-level">Applied</span>
+    <span class="tool-where">Signal studies and performance pages</span>
+</li><li>
+    <span class="tool-name">Statistics &#183; Kalman filters, Gaussian processes</span>
+    <span class="tool-level">Deep</span>
+    <span class="tool-where">Statistical limits, PhD</span>
+</li></ul>
+</section><div class="item-body item-body-single">
+    <div class="prose"><p>Most of my industrial work is time series: load, vibration and strain from sensorized
+cutting tools, sampled fast and full of things that look like faults but aren't. The skill
+is less about the model and more about the evaluation around it: leave-one-out validation
+that matches how the detector will be used, thresholds chosen where the result is stable,
+and ablations that are allowed to say &quot;no, more data made it worse&quot;.</p>
+<p>I am comfortable with deep models and have shipped them, and I am equally comfortable
+choosing a three-line rule when the evidence says it is better.</p>
+</div>
+</div>
+<section class="stack">
+    <div class="section-head"><h2 class="section-title">Where it shows up</h2></div>
+    <ul class="cards"><li>
+    <a class="card" href="/projects/streaming-anomaly-detector">
+        <span class="card-art"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+  <text class="a-label" x="30" y="30">load</text>
+  <path class="a-ink a-draw" pathLength="1" d="M30 165.9 L31.5 164.6 L33 166.6 L34.5 163.5 L36 168.8 L37.5 164.3 L39 160.4 L40.5 162.9 L42 158.2 L43.5 162.4 L45 161.3 L46.5 162.9 L48.1 161.7 L49.6 160.5 L51.1 164.2 L52.6 167.8 L54.1 169.6 L55.6 169.5 L57.1 161.9 L58.6 162.5 L60.1 161.3 L61.6 162.3 L63.1 164.2 L64.6 163.1 L66.1 159.6 L67.6 158.8 L69.1 159.1 L70.6 157.9 L72.1 156 L73.6 158.4 L75.1 153.1 L76.6 148.9 L78.1 145 L79.6 142.9 L81.1 141.5 L82.6 140.8 L84.2 133.9 L85.7 129.6 L87.2 125.9 L88.7 122.9 L90.2 118.2 L91.7 114.5 L93.2 112.6 L94.7 110.8 L96.2 99.6 L97.7 99 L99.2 98.8 L100.7 95 L102.2 89.7 L103.7 86.4 L105.2 86 L106.7 81.9 L108.2 83.5 L109.7 77.3 L111.2 72.6 L112.7 67.6 L114.2 68.8 L115.7 57.8 L117.2 58.1 L118.7 57.8 L120.3 52.4 L121.8 52 L123.3 52.5 L124.8 57.4 L126.3 53.4 L127.8 53.8 L129.3 59.1 L130.8 59.5 L132.3 57.4 L133.8 55.1 L135.3 55.9 L136.8 54.2 L138.3 56.9 L139.8 57.2 L141.3 56.2 L142.8 59 L144.3 57 L145.8 53.1 L147.3 59.6 L148.8 54.3 L150.3 59 L151.8 58.3 L153.3 59.7 L154.8 64.1 L156.4 64.1 L157.9 64.1 L159.4 62.3 L160.9 62.5 L162.4 63.9 L163.9 64.9 L165.4 66.6 L166.9 69.2 L168.4 64.6 L169.9 62.1 L171.4 64.9 L172.9 66.5 L174.4 68.1 L175.9 64.7 L177.4 63.3 L178.9 65.8 L180.4 68.4 L181.9 72.1 L183.4 69 L184.9 67.4 L186.4 67.2 L187.9 65.9 L189.4 67.5 L190.9 66.9 L192.5 65.3 L194 66.7 L195.5 62.9 L197 63.8 L198.5 59.9 L200 60.9 L201.5 63.1 L203 59.1 L204.5 60.6 L206 58.3 L207.5 61.7 L209 58.9 L210.5 58 L212 56.9 L213.5 56.7 L215 58.6 L216.5 55.8 L218 56.3 L219.5 56.7 L221 56.8 L222.5 55.4 L224 58.5 L225.5 60.7 L227 60.2 L228.6 58.7 L230.1 59.2 L231.6 56.9 L233.1 58.8 L234.6 57.7 L236.1 61.7 L237.6 64.5 L239.1 64.1 L240.6 64.5 L242.1 62.1 L243.6 59.4 L245.1 66.6 L246.6 65.4 L248.1 65.4 L249.6 62.9 L251.1 64.9 L252.6 67.9 L254.1 69.5 L255.6 64.1 L257.1 62.1 L258.6 67 L260.1 66 L261.6 68.2 L263.1 64.7 L264.7 69.7 L266.2 68.9 L267.7 68.5 L269.2 67.9 L270.7 66.5 L272.2 66.4 L273.7 69.7 L275.2 68.1 L276.7 64 L278.2 62.7 L279.7 60.4 L281.2 60.5 L282.7 64.8 L284.2 62.7 L285.7 60.4 L287.2 60.9 L288.7 55 L290.2 55.5 L291.7 57.3 L293.2 59.6 L294.7 59.1 L296.2 56.3 L297.7 57.5 L299.2 60.8 L300.8 59.9 L302.3 60.9 L303.8 55.9 L305.3 54.2 L306.8 53.4 L308.3 55.8 L309.8 55.7 L311.3 53.6 L312.8 55.3 L314.3 56.1 L315.8 55.2 L317.3 58.7 L318.8 58.5 L320.3 56.3 L321.8 55.8 L323.3 57.3 L324.8 61.6 L326.3 62.4 L327.8 64.7 L329.3 62 L330.8 66.9 L332.3 65.5 L333.8 64.4 L335.3 67 L336.9 64.4 L338.4 63.6 L339.9 60.6 L341.4 65.4 L342.9 63.3 L344.4 65.4 L345.9 66.6 L347.4 66.3 L348.9 67.3 L350.4 66.7 L351.9 71.1 L353.4 67.1 L354.9 80.1 L356.4 89.9 L357.9 93.3 L359.4 96.6 L360.9 102.5 L362.4 105.2 L363.9 104.8 L365.4 106.9 L366.9 104.5 L368.4 99.7 L369.9 105.3 L371.4 105.5 L373 108.1 L374.5 106.5 L376 107.7 L377.5 100.2 L379 100 L380.5 94.1 L382 91.4 L383.5 85.6 L385 83.3 L386.5 77.4 L388 71.2 L389.5 55 L391 52.5 L392.5 58 L394 56.5 L395.5 54.2 L397 57.1 L398.5 56.9 L400 57 L401.5 57.2 L403 56.9 L404.5 61 L406 56.3 L407.5 62 L409.1 64.1 L410.6 65 L412.1 61.6 L413.6 65.4 L415.1 63.3 L416.6 67.6 L418.1 64.9 L419.6 64.8 L421.1 65.7 L422.6 63.5 L424.1 69.3 L425.6 66.3 L427.1 63.6 L428.6 64.8 L430.1 69.1 L431.6 62.5 L433.1 61.9 L434.6 61.7 L436.1 64.8 L437.6 63.5 L439.1 66.6 L440.6 66.4 L442.1 69.4 L443.6 65.7 L445.2 66.6 L446.7 65.5 L448.2 61.4 L449.7 64.3 L451.2 65.3 L452.7 59.3 L454.2 54.2 L455.7 57.8 L457.2 57.3 L458.7 62.4 L460.2 62.7 L461.7 57 L463.2 57.9 L464.7 59.8 L466.2 57.6 L467.7 58.6 L469.2 59.9 L470.7 60.6 L472.2 62.1 L473.7 61.3 L475.2 54 L476.7 55.7 L478.2 50.3 L479.7 54.6 L481.3 54.1 L482.8 58.3 L484.3 60.5 L485.8 60.2 L487.3 55.7 L488.8 57.5 L490.3 56.5 L491.8 56.8 L493.3 60.2 L494.8 63.2 L496.3 63.5 L497.8 72.4 L499.3 76.2 L500.8 79.2 L502.3 86.7 L503.8 86.8 L505.3 91.9 L506.8 95.3 L508.3 99.6 L509.8 104.5 L511.3 114 L512.8 113.7 L514.3 121.4 L515.8 123 L517.4 121.9 L518.9 126.6 L520.4 133.9 L521.9 138.7 L523.4 141.7 L524.9 142.5 L526.4 146.4 L527.9 153.8 L529.4 155.5 L530.9 160.7 L532.4 165.6 L533.9 167.8 L535.4 163.1 L536.9 161.1 L538.4 161.8 L539.9 161.2 L541.4 160.1 L542.9 159 L544.4 161.5 L545.9 163.6 L547.4 161.8 L548.9 164.4 L550.4 163.3 L551.9 159 L553.5 161.3 L555 158.9 L556.5 163.2 L558 160.7 L559.5 161.4 L561 165.7 L562.5 163.8 L564 167.2 L565.5 161 L567 158.8 L568.5 163 L570 159.9"/>
+  <path class="a-thin a-dash" d="M497.8 317.5 L499.3 312.5 L500.8 306.9 L502.3 300.4 L503.8 294.5 L505.3 287.5 L506.8 281.8 L508.3 276.2 L509.8 270 L511.3 263.4 L512.8 256.8 L514.3 249.5 L515.8 242.5 L517.4 237.1 L518.9 231.6 L520.4 226.7 L521.9 222 L523.4 222 L524.9 222 L526.4 222 L527.9 222 L529.4 222 L530.9 222 L532.4 222 L533.9 222 L535.4 222 L536.9 222 L538.4 222 L539.9 222 L541.4 222 L542.9 222 L544.4 222 L545.9 222 L547.4 222 L548.9 222 L550.4 222 L551.9 222 L553.5 222 L555 222 L556.5 222 L558 222 L559.5 222 L561 222 L562.5 222 L564 222 L565.5 222 L567 222 L568.5 222 L570 222"/>
+  <text class="a-label" x="525.9" y="214" text-anchor="end">gated out</text>
+  <text class="a-label" x="30" y="212">score</text>
+  <path class="a-mute" d="M30 318 L31.5 318 L33 318 L34.5 318 L36 318 L37.5 318 L39 318 L40.5 318 L42 318 L43.5 318 L45 318 L46.5 318 L48.1 318 L49.6 318 L51.1 318 L52.6 318 L54.1 318 L55.6 318 L57.1 318 L58.6 318 L60.1 318 L61.6 318 L63.1 318 L64.6 318 L66.1 318 L67.6 318 L69.1 318 L70.6 318 L72.1 318 L73.6 318 L75.1 318 L76.6 318 L78.1 318 L79.6 318 L81.1 318 L82.6 318 L84.2 318 L85.7 318 L87.2 318 L88.7 318 L90.2 318 L91.7 318 L93.2 318 L94.7 318 L96.2 318 L97.7 318 L99.2 318 L100.7 318 L102.2 318 L103.7 318 L105.2 318 L106.7 318 L108.2 318 L109.7 318 L111.2 318 L112.7 318 L114.2 318 L115.7 318 L117.2 318 L118.7 318 L120.3 318 L121.8 318 L123.3 318 L124.8 318 L126.3 318 L127.8 318 L129.3 318 L130.8 318 L132.3 318 L133.8 318 L135.3 318 L136.8 318 L138.3 318 L139.8 318 L141.3 318 L142.8 318 L144.3 318 L145.8 318 L147.3 318 L148.8 318 L150.3 318 L151.8 318 L153.3 318 L154.8 318 L156.4 318 L157.9 318 L159.4 318 L160.9 318 L162.4 318 L163.9 318 L165.4 318 L166.9 318 L168.4 318 L169.9 318 L171.4 318 L172.9 318 L174.4 318 L175.9 318 L177.4 318 L178.9 318 L180.4 318 L181.9 318 L183.4 316.9 L184.9 315 L186.4 313 L187.9 312.1 L189.4 311.5 L190.9 312.2 L192.5 312.6 L194 312.3 L195.5 312.8 L197 312.9 L198.5 314.3 L200 315.5 L201.5 315.8 L203 317.6 L204.5 318 L206 318 L207.5 318 L209 318 L210.5 318 L212 318 L213.5 318 L215 318 L216.5 318 L218 318 L219.5 318 L221 318 L222.5 318 L224 318 L225.5 318 L227 318 L228.6 318 L230.1 318 L231.6 318 L233.1 318 L234.6 318 L236.1 318 L237.6 318 L239.1 318 L240.6 318 L242.1 318 L243.6 317.5 L245.1 316.3 L246.6 316.1 L248.1 315.7 L249.6 316.2 L251.1 315.5 L252.6 313.3 L254.1 312.6 L255.6 312.9 L257.1 313.6 L258.6 312.6 L260.1 312.4 L261.6 312.4 L263.1 313.7 L264.7 312.2 L266.2 310.5 L267.7 310.2 L269.2 309.8 L270.7 310.2 L272.2 309.6 L273.7 309.6 L275.2 309.8 L276.7 310.9 L278.2 312.3 L279.7 313.7 L281.2 315.1 L282.7 316.4 L284.2 317.8 L285.7 318 L287.2 318 L288.7 318 L290.2 318 L291.7 318 L293.2 318 L294.7 318 L296.2 318 L297.7 318 L299.2 318 L300.8 318 L302.3 318 L303.8 318 L305.3 318 L306.8 318 L308.3 318 L309.8 318 L311.3 318 L312.8 318 L314.3 318 L315.8 318 L317.3 318 L318.8 318 L320.3 318 L321.8 318 L323.3 318 L324.8 318 L326.3 318 L327.8 318 L329.3 318 L330.8 316.7 L332.3 314.6 L333.8 313.9 L335.3 312.7 L336.9 312.8 L338.4 312.3 L339.9 313.9 L341.4 314 L342.9 314.1 L344.4 314.4 L345.9 313.9 L347.4 313.3 L348.9 311.6 L350.4 311.2 L351.9 309.2 L353.4 308.8 L354.9 305.5 L356.4 299.7 L357.9 293.3 L359.4 285.8 L360.9 278.1 L362.4 268.4 L363.9 262.3 L365.4 258.3 L366.9 255.9 L368.4 255.7 L369.9 255.7 L371.4 256.5 L373 256.3 L374.5 257.3 L376 257.2 L377.5 257.8 L379 260.3 L380.5 264.4 L382 270.1 L383.5 277 L385 284.9 L386.5 292.3 L388 301.4 L389.5 313.1 L391 318 L392.5 318 L394 318 L395.5 318 L397 318 L398.5 318 L400 318 L401.5 318 L403 318 L404.5 318 L406 318 L407.5 318 L409.1 318 L410.6 318 L412.1 318 L413.6 318 L415.1 318 L416.6 318 L418.1 318 L419.6 318 L421.1 318 L422.6 318 L424.1 318 L425.6 318 L427.1 318 L428.6 318 L430.1 318 L431.6 318 L433.1 318 L434.6 318 L436.1 318 L437.6 318 L439.1 318 L440.6 318 L442.1 318 L443.6 318 L445.2 318 L446.7 318 L448.2 318 L449.7 318 L451.2 318 L452.7 318 L454.2 318 L455.7 318 L457.2 318 L458.7 318 L460.2 318 L461.7 318 L463.2 318 L464.7 318 L466.2 318 L467.7 318 L469.2 318 L470.7 318 L472.2 318 L473.7 318 L475.2 318 L476.7 318 L478.2 318 L479.7 318 L481.3 318 L482.8 318 L484.3 318 L485.8 318 L487.3 318 L488.8 318 L490.3 318 L491.8 318 L493.3 318 L494.8 318 L496.3 318 L497.8 318 L499.3 318 L500.8 318 L502.3 318 L503.8 318 L505.3 318 L506.8 318 L508.3 318 L509.8 318 L511.3 318 L512.8 318 L514.3 318 L515.8 318 L517.4 318 L518.9 318 L520.4 318 L521.9 318 L523.4 318 L524.9 318 L526.4 318 L527.9 318 L529.4 318 L530.9 318 L532.4 318 L533.9 318 L535.4 318 L536.9 318 L538.4 318 L539.9 318 L541.4 318 L542.9 318 L544.4 318 L545.9 318 L547.4 318 L548.9 318 L550.4 318 L551.9 318 L553.5 318 L555 318 L556.5 318 L558 318 L559.5 318 L561 318 L562.5 318 L564 318 L565.5 318 L567 318 L568.5 318 L570 318"/>
+  <line class="a-sig a-dash" x1="30" y1="283.1" x2="570" y2="283.1"/>
+  <text class="a-label-sig" x="570" y="277.1" text-anchor="end">threshold</text>
+  <rect class="a-sigband" x="360.9" y="222" width="10.5" height="96"/>
+  <line class="a-sig" x1="371.4" y1="34" x2="371.4" y2="318"/>
+  <circle class="a-fill-sig a-pulse" cx="371.4" cy="105.5" r="5"/>
+  <text class="a-label-sig" x="379.4" y="52">alarm</text>
+  <line class="a-ink a-bold" x1="123.3" y1="340" x2="490.3" y2="340"/>
+  <line class="a-ink" x1="123.3" y1="335" x2="123.3" y2="345"/>
+  <line class="a-ink" x1="490.3" y1="335" x2="490.3" y2="345"/>
+  <text class="a-label" x="306.8" y="356" text-anchor="middle">in cut</text>
+</svg></span>
+        <span class="card-text">
+            <span class="eyebrow">2026</span>
+            <span class="card-title">A fault detector the shop floor can trust</span>
+            <span class="card-desc">A causal streaming detector for cutting-insert faults, taken from a Python study to shipped C#. It caught every labelled fault without a single false alarm.</span>
+        </span>
+    </a>
+</li><li>
+    <a class="card" href="/projects/live-reference-comparison">
+        <span class="card-art"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+  <path class="a-band" d="M24 184 L26.3 181.7 L28.6 179.4 L30.9 177.1 L33.2 174.8 L35.5 172.5 L37.9 170.3 L40.2 168 L42.5 165.8 L44.8 163.6 L47.1 161.5 L49.4 159.4 L51.7 157.3 L54 155.2 L56.3 153.2 L58.6 151.3 L61 149.4 L63.3 147.5 L65.6 145.7 L67.9 143.9 L70.2 142.2 L72.5 140.6 L74.8 139 L77.1 137.4 L79.4 136 L81.7 134.6 L84.1 133.2 L86.4 131.9 L88.7 130.7 L91 129.6 L93.3 128.5 L95.6 127.5 L97.9 126.6 L100.2 125.7 L102.5 124.9 L104.8 124.2 L107.1 123.6 L109.5 123 L111.8 122.5 L114.1 122 L116.4 121.7 L118.7 121.4 L121 121.2 L123.3 121 L125.6 120.9 L127.9 120.9 L130.2 120.9 L132.6 121 L134.9 121.2 L137.2 121.4 L139.5 121.7 L141.8 122 L144.1 122.4 L146.4 122.9 L148.7 123.4 L151 123.9 L153.3 124.5 L155.6 125.2 L158 125.8 L160.3 126.6 L162.6 127.3 L164.9 128.1 L167.2 128.9 L169.5 129.8 L171.8 130.6 L174.1 131.5 L176.4 132.4 L178.7 133.4 L181.1 134.3 L183.4 135.3 L185.7 136.2 L188 137.2 L190.3 138.2 L192.6 139.1 L194.9 140.1 L197.2 141.1 L199.5 142 L201.8 143 L204.2 143.9 L206.5 144.8 L208.8 145.7 L211.1 146.6 L213.4 147.4 L215.7 148.2 L218 149 L220.3 149.8 L222.6 150.5 L224.9 151.2 L227.2 151.8 L229.6 152.5 L231.9 153 L234.2 153.6 L236.5 154 L238.8 154.5 L241.1 154.9 L243.4 155.2 L245.7 155.5 L248 155.8 L250.3 156 L252.7 156.1 L255 156.2 L257.3 156.2 L259.6 156.2 L261.9 156.2 L264.2 156 L266.5 155.9 L268.8 155.6 L271.1 155.4 L273.4 155 L275.7 154.7 L278.1 154.2 L280.4 153.7 L282.7 153.2 L285 152.7 L287.3 152 L289.6 151.4 L291.9 150.7 L294.2 149.9 L296.5 149.1 L298.8 148.3 L301.2 147.4 L303.5 146.6 L305.8 145.6 L308.1 144.7 L310.4 143.7 L312.7 142.7 L315 141.7 L317.3 140.6 L319.6 139.5 L321.9 138.5 L324.3 137.4 L326.6 136.3 L328.9 135.1 L331.2 134 L333.5 132.9 L335.8 131.8 L338.1 130.7 L340.4 129.6 L342.7 128.5 L345 127.4 L347.3 126.4 L349.7 125.3 L352 124.3 L354.3 123.3 L356.6 122.3 L358.9 121.4 L361.2 120.5 L363.5 119.6 L365.8 118.8 L368.1 118 L370.4 117.2 L372.8 116.5 L375.1 115.9 L377.4 115.2 L379.7 114.7 L382 114.2 L384.3 113.7 L386.6 113.3 L388.9 113 L391.2 112.7 L393.5 112.5 L395.8 112.3 L398.2 112.2 L400.5 112.2 L402.8 112.3 L405.1 112.4 L407.4 112.5 L409.7 112.8 L412 113.1 L414.3 113.5 L416.6 113.9 L418.9 114.4 L421.3 115 L423.6 115.7 L425.9 116.4 L428.2 117.2 L430.5 118 L432.8 119 L435.1 120 L437.4 121 L439.7 122.1 L442 123.3 L444.4 124.6 L446.7 125.9 L449 127.2 L451.3 128.6 L453.6 130.1 L455.9 131.6 L458.2 133.2 L460.5 134.8 L462.8 136.5 L465.1 138.2 L467.4 139.9 L469.8 141.7 L472.1 143.5 L474.4 145.4 L476.7 147.3 L479 149.2 L481.3 151.1 L483.6 153.1 L485.9 155.1 L488.2 157 L490.5 159.1 L492.9 161.1 L495.2 163.1 L497.5 165.1 L499.8 167.1 L502.1 169.2 L504.4 171.2 L506.7 173.2 L509 175.2 L511.3 177.2 L513.6 179.1 L515.9 181.1 L518.3 183 L520.6 184.9 L522.9 186.8 L525.2 188.6 L527.5 190.4 L529.8 192.2 L532.1 193.9 L534.4 195.6 L536.7 197.2 L539 198.8 L541.4 200.4 L543.7 201.9 L546 203.3 L548.3 204.7 L550.6 206.1 L552.9 207.3 L555.2 208.6 L557.5 209.7 L559.8 210.8 L562.1 211.9 L564.5 212.8 L566.8 213.7 L569.1 214.6 L571.4 215.4 L573.7 216.1 L576 216.7 L576 248.7 L573.7 248.1 L571.4 247.4 L569.1 246.6 L566.8 245.7 L564.5 244.8 L562.1 243.9 L559.8 242.8 L557.5 241.7 L555.2 240.6 L552.9 239.3 L550.6 238.1 L548.3 236.7 L546 235.3 L543.7 233.9 L541.4 232.4 L539 230.8 L536.7 229.2 L534.4 227.6 L532.1 225.9 L529.8 224.2 L527.5 222.4 L525.2 220.6 L522.9 218.8 L520.6 216.9 L518.3 215 L515.9 213.1 L513.6 211.1 L511.3 209.2 L509 207.2 L506.7 205.2 L504.4 203.2 L502.1 201.2 L499.8 199.1 L497.5 197.1 L495.2 195.1 L492.9 193.1 L490.5 191.1 L488.2 189 L485.9 187.1 L483.6 185.1 L481.3 183.1 L479 181.2 L476.7 179.3 L474.4 177.4 L472.1 175.5 L469.8 173.7 L467.4 171.9 L465.1 170.2 L462.8 168.5 L460.5 166.8 L458.2 165.2 L455.9 163.6 L453.6 162.1 L451.3 160.6 L449 159.2 L446.7 157.9 L444.4 156.6 L442 155.3 L439.7 154.1 L437.4 153 L435.1 152 L432.8 151 L430.5 150 L428.2 149.2 L425.9 148.4 L423.6 147.7 L421.3 147 L418.9 146.4 L416.6 145.9 L414.3 145.5 L412 145.1 L409.7 144.8 L407.4 144.5 L405.1 144.4 L402.8 144.3 L400.5 144.2 L398.2 144.2 L395.8 144.3 L393.5 144.5 L391.2 144.7 L388.9 145 L386.6 145.3 L384.3 145.7 L382 146.2 L379.7 146.7 L377.4 147.2 L375.1 147.9 L372.8 148.5 L370.4 149.2 L368.1 150 L365.8 150.8 L363.5 151.6 L361.2 152.5 L358.9 153.4 L356.6 154.3 L354.3 155.3 L352 156.3 L349.7 157.3 L347.3 158.4 L345 159.4 L342.7 160.5 L340.4 161.6 L338.1 162.7 L335.8 163.8 L333.5 164.9 L331.2 166 L328.9 167.1 L326.6 168.3 L324.3 169.4 L321.9 170.5 L319.6 171.5 L317.3 172.6 L315 173.7 L312.7 174.7 L310.4 175.7 L308.1 176.7 L305.8 177.6 L303.5 178.6 L301.2 179.4 L298.8 180.3 L296.5 181.1 L294.2 181.9 L291.9 182.7 L289.6 183.4 L287.3 184 L285 184.7 L282.7 185.2 L280.4 185.7 L278.1 186.2 L275.7 186.7 L273.4 187 L271.1 187.4 L268.8 187.6 L266.5 187.9 L264.2 188 L261.9 188.2 L259.6 188.2 L257.3 188.2 L255 188.2 L252.7 188.1 L250.3 188 L248 187.8 L245.7 187.5 L243.4 187.2 L241.1 186.9 L238.8 186.5 L236.5 186 L234.2 185.6 L231.9 185 L229.6 184.5 L227.2 183.8 L224.9 183.2 L222.6 182.5 L220.3 181.8 L218 181 L215.7 180.2 L213.4 179.4 L211.1 178.6 L208.8 177.7 L206.5 176.8 L204.2 175.9 L201.8 175 L199.5 174 L197.2 173.1 L194.9 172.1 L192.6 171.1 L190.3 170.2 L188 169.2 L185.7 168.2 L183.4 167.3 L181.1 166.3 L178.7 165.4 L176.4 164.4 L174.1 163.5 L171.8 162.6 L169.5 161.8 L167.2 160.9 L164.9 160.1 L162.6 159.3 L160.3 158.6 L158 157.8 L155.6 157.2 L153.3 156.5 L151 155.9 L148.7 155.4 L146.4 154.9 L144.1 154.4 L141.8 154 L139.5 153.7 L137.2 153.4 L134.9 153.2 L132.6 153 L130.2 152.9 L127.9 152.9 L125.6 152.9 L123.3 153 L121 153.2 L118.7 153.4 L116.4 153.7 L114.1 154 L111.8 154.5 L109.5 155 L107.1 155.6 L104.8 156.2 L102.5 156.9 L100.2 157.7 L97.9 158.6 L95.6 159.5 L93.3 160.5 L91 161.6 L88.7 162.7 L86.4 163.9 L84.1 165.2 L81.7 166.6 L79.4 168 L77.1 169.4 L74.8 171 L72.5 172.6 L70.2 174.2 L67.9 175.9 L65.6 177.7 L63.3 179.5 L61 181.4 L58.6 183.3 L56.3 185.2 L54 187.2 L51.7 189.3 L49.4 191.4 L47.1 193.5 L44.8 195.6 L42.5 197.8 L40.2 200 L37.9 202.3 L35.5 204.5 L33.2 206.8 L30.9 209.1 L28.6 211.4 L26.3 213.7 L24 216 Z"/>
+  <path class="a-mute a-dash" d="M24 200 L26.3 197.7 L28.6 195.4 L30.9 193.1 L33.2 190.8 L35.5 188.5 L37.9 186.3 L40.2 184 L42.5 181.8 L44.8 179.6 L47.1 177.5 L49.4 175.4 L51.7 173.3 L54 171.2 L56.3 169.2 L58.6 167.3 L61 165.4 L63.3 163.5 L65.6 161.7 L67.9 159.9 L70.2 158.2 L72.5 156.6 L74.8 155 L77.1 153.4 L79.4 152 L81.7 150.6 L84.1 149.2 L86.4 147.9 L88.7 146.7 L91 145.6 L93.3 144.5 L95.6 143.5 L97.9 142.6 L100.2 141.7 L102.5 140.9 L104.8 140.2 L107.1 139.6 L109.5 139 L111.8 138.5 L114.1 138 L116.4 137.7 L118.7 137.4 L121 137.2 L123.3 137 L125.6 136.9 L127.9 136.9 L130.2 136.9 L132.6 137 L134.9 137.2 L137.2 137.4 L139.5 137.7 L141.8 138 L144.1 138.4 L146.4 138.9 L148.7 139.4 L151 139.9 L153.3 140.5 L155.6 141.2 L158 141.8 L160.3 142.6 L162.6 143.3 L164.9 144.1 L167.2 144.9 L169.5 145.8 L171.8 146.6 L174.1 147.5 L176.4 148.4 L178.7 149.4 L181.1 150.3 L183.4 151.3 L185.7 152.2 L188 153.2 L190.3 154.2 L192.6 155.1 L194.9 156.1 L197.2 157.1 L199.5 158 L201.8 159 L204.2 159.9 L206.5 160.8 L208.8 161.7 L211.1 162.6 L213.4 163.4 L215.7 164.2 L218 165 L220.3 165.8 L222.6 166.5 L224.9 167.2 L227.2 167.8 L229.6 168.5 L231.9 169 L234.2 169.6 L236.5 170 L238.8 170.5 L241.1 170.9 L243.4 171.2 L245.7 171.5 L248 171.8 L250.3 172 L252.7 172.1 L255 172.2 L257.3 172.2 L259.6 172.2 L261.9 172.2 L264.2 172 L266.5 171.9 L268.8 171.6 L271.1 171.4 L273.4 171 L275.7 170.7 L278.1 170.2 L280.4 169.7 L282.7 169.2 L285 168.7 L287.3 168 L289.6 167.4 L291.9 166.7 L294.2 165.9 L296.5 165.1 L298.8 164.3 L301.2 163.4 L303.5 162.6 L305.8 161.6 L308.1 160.7 L310.4 159.7 L312.7 158.7 L315 157.7 L317.3 156.6 L319.6 155.5 L321.9 154.5 L324.3 153.4 L326.6 152.3 L328.9 151.1 L331.2 150 L333.5 148.9 L335.8 147.8 L338.1 146.7 L340.4 145.6 L342.7 144.5 L345 143.4 L347.3 142.4 L349.7 141.3 L352 140.3 L354.3 139.3 L356.6 138.3 L358.9 137.4 L361.2 136.5 L363.5 135.6 L365.8 134.8 L368.1 134 L370.4 133.2 L372.8 132.5 L375.1 131.9 L377.4 131.2 L379.7 130.7 L382 130.2 L384.3 129.7 L386.6 129.3 L388.9 129 L391.2 128.7 L393.5 128.5 L395.8 128.3 L398.2 128.2 L400.5 128.2 L402.8 128.3 L405.1 128.4 L407.4 128.5 L409.7 128.8 L412 129.1 L414.3 129.5 L416.6 129.9 L418.9 130.4 L421.3 131 L423.6 131.7 L425.9 132.4 L428.2 133.2 L430.5 134 L432.8 135 L435.1 136 L437.4 137 L439.7 138.1 L442 139.3 L444.4 140.6 L446.7 141.9 L449 143.2 L451.3 144.6 L453.6 146.1 L455.9 147.6 L458.2 149.2 L460.5 150.8 L462.8 152.5 L465.1 154.2 L467.4 155.9 L469.8 157.7 L472.1 159.5 L474.4 161.4 L476.7 163.3 L479 165.2 L481.3 167.1 L483.6 169.1 L485.9 171.1 L488.2 173 L490.5 175.1 L492.9 177.1 L495.2 179.1 L497.5 181.1 L499.8 183.1 L502.1 185.2 L504.4 187.2 L506.7 189.2 L509 191.2 L511.3 193.2 L513.6 195.1 L515.9 197.1 L518.3 199 L520.6 200.9 L522.9 202.8 L525.2 204.6 L527.5 206.4 L529.8 208.2 L532.1 209.9 L534.4 211.6 L536.7 213.2 L539 214.8 L541.4 216.4 L543.7 217.9 L546 219.3 L548.3 220.7 L550.6 222.1 L552.9 223.3 L555.2 224.6 L557.5 225.7 L559.8 226.8 L562.1 227.9 L564.5 228.8 L566.8 229.7 L569.1 230.6 L571.4 231.4 L573.7 232.1 L576 232.7"/>
+  <path class="a-ink a-bold a-draw" pathLength="1" d="M24 197.4 L26.3 193 L28.6 192.8 L30.9 185.9 L33.2 184.3 L35.5 178.1 L37.9 179.8 L40.2 179 L42.5 180.5 L44.8 177.4 L47.1 176.5 L49.4 173.9 L51.7 170.4 L54 169.1 L56.3 164.7 L58.6 162.6 L61 162.9 L63.3 161.6 L65.6 159.1 L67.9 162.6 L70.2 160.6 L72.5 157.3 L74.8 155.9 L77.1 153.1 L79.4 150.8 L81.7 148.8 L84.1 152.2 L86.4 150.5 L88.7 149.3 L91 149.3 L93.3 152.1 L95.6 149.5 L97.9 146.3 L100.2 150.3 L102.5 145 L104.8 142.9 L107.1 143.3 L109.5 147.2 L111.8 143.3 L114.1 136.8 L116.4 138.1 L118.7 136.6 L121 135.6 L123.3 136.7 L125.6 137.2 L127.9 137.7 L130.2 136.7 L132.6 139.7 L134.9 142.8 L137.2 142.2 L139.5 140.8 L141.8 142.3 L144.1 143.1 L146.4 140.6 L148.7 139.8 L151 142.6 L153.3 142.6 L155.6 142.2 L158 143.2 L160.3 143.6 L162.6 144.2 L164.9 140.6 L167.2 145.8 L169.5 146.9 L171.8 145.7 L174.1 148.9 L176.4 150.3 L178.7 151 L181.1 154 L183.4 159.4 L185.7 160.3 L188 163.6 L190.3 167.7 L192.6 164.4 L194.9 162.8 L197.2 164.5 L199.5 160.6 L201.8 160.6 L204.2 164.1 L206.5 166.7 L208.8 167.9 L211.1 163.7 L213.4 169.6 L215.7 170.7 L218 172.2 L220.3 172.9 L222.6 168.8 L224.9 166 L227.2 164.2 L229.6 169.6 L231.9 168.1 L234.2 168.3 L236.5 168.4 L238.8 170.4 L241.1 172 L243.4 173 L245.7 170.5 L248 164.4 L250.3 166.6 L252.7 168.9 L255 173.3 L257.3 174.5 L259.6 174.8 L261.9 177.7 L264.2 176.3 L266.5 176.8 L268.8 177.7 L271.1 181.6 L273.4 189.1 L275.7 192.6 L278.1 196.2 L280.4 196.9 L282.7 197 L285 194.7 L287.3 192.4 L289.6 184.8 L291.9 180.2 L294.2 175.3 L296.5 175.2 L298.8 174.1 L301.2 173.9 L303.5 174.2 L305.8 170.2 L308.1 169.7 L310.4 171 L312.7 167.8 L315 167.4 L317.3 164.2 L319.6 158.3 L321.9 156.9 L324.3 153.5 L326.6 152.5 L328.9 150.3 L331.2 150 L333.5 144.2 L335.8 148.4 L338.1 150.2 L340.4 147.8 L342.7 144.3 L345 143.3 L347.3 143.7 L349.7 143.4 L352 143 L354.3 137.2 L356.6 134.1 L358.9 136.7 L361.2 136.5 L363.5 132.2 L365.8 130 L368.1 126.7 L370.4 124.8 L372.8 128 L375.1 127.5 L377.4 130 L379.7 130.1 L382 126.3 L384.3 125 L386.6 130.4"/>
+  <line class="a-sig" x1="388.3" y1="40" x2="388.3" y2="330"/>
+  <circle class="a-fill-sig a-pulse" cx="388.3" cy="130.4" r="5"/>
+  <text class="a-label-sig" x="396.3" y="52">now</text>
+  <circle class="a-sig" cx="282.7" cy="197" r="9"/>
+  <path class="a-ink a-bold" d="M521.2 60 L522.8 60.1 L524.3 60.3 L525.9 60.6 L527.4 60.9 L528.9 61.3 L530.4 61.8"/>
+  <path class="a-ink a-bold" d="M532.6 62.8 L534 63.5 L535.3 64.2 L536.7 65.1 L537.9 66 L539.2 66.9 L540.3 68"/>
+  <path class="a-ink a-bold" d="M542 69.7 L543.1 70.8 L544 72.1 L544.9 73.3 L545.8 74.7 L546.5 76 L547.2 77.4"/>
+  <path class="a-ink a-bold" d="M548.2 79.6 L548.7 81.1 L549.1 82.6 L549.4 84.1 L549.7 85.7 L549.9 87.2 L550 88.8"/>
+  <path class="a-ink a-bold" d="M550 91.2 L549.9 92.8 L549.7 94.3 L549.4 95.9 L549.1 97.4 L548.7 98.9 L548.2 100.4"/>
+  <path class="a-ink a-bold" d="M547.2 102.6 L546.5 104 L545.8 105.3 L544.9 106.7 L544 107.9 L543.1 109.2 L542 110.3"/>
+  <path class="a-ink a-bold" d="M540.3 112 L539.2 113.1 L537.9 114 L536.7 114.9 L535.3 115.8 L534 116.5 L532.6 117.2"/>
+  <path class="a-ink a-bold" d="M530.4 118.2 L528.9 118.7 L527.4 119.1 L525.9 119.4 L524.3 119.7 L522.8 119.9 L521.2 120"/>
+  <path class="a-ink a-bold" d="M518.8 120 L517.2 119.9 L515.7 119.7 L514.1 119.4 L512.6 119.1 L511.1 118.7 L509.6 118.2"/>
+  <path class="a-ink a-bold" d="M507.4 117.2 L506 116.5 L504.7 115.8 L503.3 114.9 L502.1 114 L500.8 113.1 L499.7 112"/>
+  <path class="a-sig a-bold" d="M498 110.3 L496.9 109.2 L496 107.9 L495.1 106.7 L494.2 105.3 L493.5 104 L492.8 102.6"/>
+  <path class="a-thin a-bold" d="M491.8 100.4 L491.3 98.9 L490.9 97.4 L490.6 95.9 L490.3 94.3 L490.1 92.8 L490 91.2"/>
+  <path class="a-thin a-bold" d="M490 88.8 L490.1 87.2 L490.3 85.7 L490.6 84.1 L490.9 82.6 L491.3 81.1 L491.8 79.6"/>
+  <path class="a-thin a-bold" d="M492.8 77.4 L493.5 76 L494.2 74.7 L495.1 73.3 L496 72.1 L496.9 70.8 L498 69.7"/>
+  <path class="a-thin a-bold" d="M499.7 68 L500.8 66.9 L502.1 66 L503.3 65.1 L504.7 64.2 L506 63.5 L507.4 62.8"/>
+  <path class="a-thin a-bold" d="M509.6 61.8 L511.1 61.3 L512.6 60.9 L514.1 60.6 L515.7 60.3 L517.2 60.1 L518.8 60"/>
+  <text class="a-label" x="520" y="140" text-anchor="middle">ring buffer</text>
+  <text class="a-label" x="24" y="26">live vs reference</text>
+  <text class="a-label" x="576" y="346" text-anchor="end">reference continues</text>
+</svg></span>
+        <span class="card-text">
+            <span class="eyebrow">2025–26</span>
+            <span class="card-title">Comparing a cut with a good one, while it happens</span>
+            <span class="card-desc">A live view that streams machining data against a known-good reference curve, so an operator sees a deviation during the cut instead of in the report afterwards.</span>
+        </span>
+    </a>
+</li><li>
+    <a class="card" href="/projects/deep-models-in-dotnet">
+        <span class="card-art"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="105"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="135"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="165"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="195"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="225"/>
+  <line class="a-thin" x1="40" y1="135" x2="90" y2="255"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="105"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="135"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="165"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="195"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="225"/>
+  <line class="a-thin" x1="40" y1="165" x2="90" y2="255"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="105"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="135"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="165"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="195"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="225"/>
+  <line class="a-thin" x1="40" y1="195" x2="90" y2="255"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="105"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="135"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="165"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="195"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="225"/>
+  <line class="a-thin" x1="40" y1="225" x2="90" y2="255"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="105" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="135" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="165" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="195" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="225" x2="140" y2="255"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="105"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="135"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="165"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="195"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="225"/>
+  <line class="a-thin" x1="90" y1="255" x2="140" y2="255"/>
+  <line class="a-thin" x1="140" y1="105" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="105" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="105" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="135" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="135" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="135" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="165" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="165" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="165" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="195" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="195" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="195" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="225" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="225" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="225" x2="190" y2="210"/>
+  <line class="a-thin" x1="140" y1="255" x2="190" y2="150"/>
+  <line class="a-thin" x1="140" y1="255" x2="190" y2="180"/>
+  <line class="a-thin" x1="140" y1="255" x2="190" y2="210"/>
+  <circle class="a-fill-soft" cx="40" cy="135" r="6"/>
+  <circle class="a-ink" cx="40" cy="135" r="6"/>
+  <circle class="a-fill-soft" cx="40" cy="165" r="6"/>
+  <circle class="a-ink" cx="40" cy="165" r="6"/>
+  <circle class="a-fill-soft" cx="40" cy="195" r="6"/>
+  <circle class="a-ink" cx="40" cy="195" r="6"/>
+  <circle class="a-fill-soft" cx="40" cy="225" r="6"/>
+  <circle class="a-ink" cx="40" cy="225" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="105" r="6"/>
+  <circle class="a-ink" cx="90" cy="105" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="135" r="6"/>
+  <circle class="a-ink" cx="90" cy="135" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="165" r="6"/>
+  <circle class="a-ink" cx="90" cy="165" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="195" r="6"/>
+  <circle class="a-ink" cx="90" cy="195" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="225" r="6"/>
+  <circle class="a-ink" cx="90" cy="225" r="6"/>
+  <circle class="a-fill-soft" cx="90" cy="255" r="6"/>
+  <circle class="a-ink" cx="90" cy="255" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="105" r="6"/>
+  <circle class="a-ink" cx="140" cy="105" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="135" r="6"/>
+  <circle class="a-ink" cx="140" cy="135" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="165" r="6"/>
+  <circle class="a-ink" cx="140" cy="165" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="195" r="6"/>
+  <circle class="a-ink" cx="140" cy="195" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="225" r="6"/>
+  <circle class="a-ink" cx="140" cy="225" r="6"/>
+  <circle class="a-fill-soft" cx="140" cy="255" r="6"/>
+  <circle class="a-ink" cx="140" cy="255" r="6"/>
+  <circle class="a-fill-soft" cx="190" cy="150" r="6"/>
+  <circle class="a-ink" cx="190" cy="150" r="6"/>
+  <circle class="a-fill-soft" cx="190" cy="180" r="6"/>
+  <circle class="a-ink" cx="190" cy="180" r="6"/>
+  <circle class="a-fill-soft" cx="190" cy="210" r="6"/>
+  <circle class="a-ink" cx="190" cy="210" r="6"/>
+  <text class="a-label" x="115" y="300" text-anchor="middle">PyTorch</text>
+  <line class="a-sig a-bold" x1="214" y1="180" x2="262" y2="180"/><path class="a-sig a-bold" d="M255.7 183 L262 180 L255.7 177"/>
+  <text class="a-label-sig" x="238" y="166" text-anchor="middle">onnx</text>
+  <rect class="a-ink" x="270" y="130" width="100" height="100"/>
+  <line class="a-ink" x1="282" y1="122" x2="282" y2="130"/>
+  <line class="a-ink" x1="282" y1="230" x2="282" y2="238"/>
+  <line class="a-ink" x1="301" y1="122" x2="301" y2="130"/>
+  <line class="a-ink" x1="301" y1="230" x2="301" y2="238"/>
+  <line class="a-ink" x1="320" y1="122" x2="320" y2="130"/>
+  <line class="a-ink" x1="320" y1="230" x2="320" y2="238"/>
+  <line class="a-ink" x1="339" y1="122" x2="339" y2="130"/>
+  <line class="a-ink" x1="339" y1="230" x2="339" y2="238"/>
+  <line class="a-ink" x1="358" y1="122" x2="358" y2="130"/>
+  <line class="a-ink" x1="358" y1="230" x2="358" y2="238"/>
+  <text class="a-label-ink" x="320" y="176" text-anchor="middle">.NET</text>
+  <text class="a-label" x="320" y="194" text-anchor="middle">runtime</text>
+  <path class="a-mute" d="M150 333.5 L151 330.5 L152 333.5 L153 334.5 L154 336.8 L155 334.6 L156 337 L157 337.1 L158 337.1 L159 337.7 L160 338.2 L161 338.3 L162 336.8 L163 338.1 L164 335.7 L165 330.6 L166 335.9 L167 332.1 L168 330.2 L169 330.2 L170 328.6 L171 326.9 L172 324.2 L173 324.5 L174 320.9 L175 324.5 L176 319.7 L177 320.9 L178 321 L179 321.4 L180 321 L181 322.6 L182 317.2 L183 323.3 L184 324.4 L185 325.2 L186 329.6 L187 327.3 L188 330.1 L189 328.7 L190 333.6 L191 332.1 L192 333.4 L193 340.3 L194 338.7 L195 338.2 L196 338.9 L197 336.6 L198 337.1 L199 339 L200 334.6 L201 337.4 L202 333.4 L203 335 L204 331.8 L205 334.8 L206 332.2 L207 328.3 L208 324.8 L209 325 L210 324.8 L211 322.2 L212 323.1 L213 323.4 L214 321.2 L215 320.3 L216 322 L217 320.5 L218 322.6 L219 321.4 L220 325.2 L221 323.4 L222 323.4 L223 326.4 L224 326.8 L225 327.8 L226 330.5 L227 333.3 L228 330.3 L229 334.8 L230 335.8 L231 336.8 L232 339.1 L233 336.4 L234 339.7 L235 338.5 L236 338.8 L237 337.9 L238 337.1 L239 335.9 L240 336.3 L241 337.7 L242 334.7 L243 333 L244 331.1 L245 328 L246 328.2 L247 329 L248 322.6 L249 324.7 L250 324 L251 322.2 L252 322.4 L253 323 L254 324.2 L255 323.1 L256 324.1 L257 322.7 L258 324.4 L259 324.5 L260 325.9 L261 326.1 L262 329.3 L263 332 L264 331 L265 333.1 L266 335 L267 335.4 L268 337.9 L269 337.8 L270 336.4"/>
+  <line class="a-mute" x1="320" y1="330" x2="320" y2="246"/><path class="a-mute" d="M323 252.3 L320 246 L317 252.3"/>
+  <text class="a-label" x="150" y="352">live sensor stream</text>
+  <line class="a-mute" x1="370" y1="180" x2="404" y2="180"/><path class="a-mute" d="M397.7 183 L404 180 L397.7 177"/>
+  <rect class="a-fill-ink" x="412" y="250" width="9" height="10"/>
+  <rect class="a-fill-ink" x="424" y="234" width="9" height="26"/>
+  <rect class="a-fill-ink" x="436" y="202" width="9" height="58"/>
+  <rect class="a-fill-ink" x="448" y="168" width="9" height="92"/>
+  <rect class="a-fill-ink" x="460" y="186" width="9" height="74"/>
+  <rect class="a-fill-ink" x="472" y="216" width="9" height="44"/>
+  <rect class="a-fill-ink" x="484" y="238" width="9" height="22"/>
+  <rect class="a-fill-ink" x="496" y="248" width="9" height="12"/>
+  <rect class="a-fill-ink" x="508" y="254" width="9" height="6"/>
+  <rect class="a-fill-ink" x="520" y="257" width="9" height="3"/>
+  <line class="a-ink" x1="408" y1="260" x2="584" y2="260"/>
+  <line class="a-sig a-dash" x1="560" y1="84" x2="560" y2="266"/>
+  <text class="a-label-sig" x="556" y="76" text-anchor="end">budget</text>
+  <text class="a-label" x="412" y="282">inference latency</text>
+</svg></span>
+        <span class="card-text">
+            <span class="eyebrow">2024</span>
+            <span class="card-title">Deep models inside a .NET product</span>
+            <span class="card-desc">LSTM, autoencoder and VAE models trained in PyTorch, exported to ONNX and run on live sensor streams inside the product, with latency monitored against the budget.</span>
+        </span>
+    </a>
+</li><li>
+    <a class="card" href="/projects/ml-curriculum">
+        <span class="card-art"><svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" aria-hidden="true" focusable="false">
+  <path class="a-thin" d="M50 222.5 L60.2 212.1 L70.4 201.7 L80.6 191.2 L90.8 180.9 L101 170.8 L111.2 161 L121.4 151.6 L131.6 142.7 L141.8 134.3 L152 126.5 L162.2 119.5 L172.4 113.2 L182.7 107.6 L192.9 102.9 L203.1 99.1 L213.3 96.2 L223.5 94.2 L233.7 93.1 L243.9 92.9 L254.1 93.6 L264.3 95.2 L274.5 97.7 L284.7 100.9 L294.9 105 L305.1 109.8 L315.3 115.2 L325.5 121.3 L335.7 128 L345.9 135.1 L356.1 142.6 L366.3 150.4 L376.5 158.5 L386.7 166.8 L396.9 175.1 L407.1 183.5 L417.3 191.8 L427.6 199.9 L437.8 207.8 L448 215.5 L458.2 222.7 L468.4 229.6 L478.6 236 L488.8 241.8 L499 247.1 L509.2 251.7 L519.4 255.7 L529.6 259 L539.8 261.7 L550 263.6"/>
+  <circle class="a-fill-sig" cx="50" cy="222.5" r="6"/>
+  <circle class="a-fill-ink" cx="60.2" cy="212.1" r="4.2"/>
+  <circle class="a-fill-ink" cx="70.4" cy="201.7" r="4.2"/>
+  <circle class="a-fill-ink" cx="80.6" cy="191.2" r="4.2"/>
+  <circle class="a-fill-ink" cx="90.8" cy="180.9" r="4.2"/>
+  <circle class="a-fill-ink" cx="101" cy="170.8" r="4.2"/>
+  <circle class="a-fill-ink" cx="111.2" cy="161" r="4.2"/>
+  <circle class="a-fill-ink" cx="121.4" cy="151.6" r="4.2"/>
+  <line class="a-thin" x1="50" y1="232.5" x2="50" y2="268.5"/>
+  <text class="a-label" x="50" y="284.5" text-anchor="middle">numpy &amp; autograd</text>
+  <circle class="a-fill-sig" cx="131.6" cy="142.7" r="6"/>
+  <circle class="a-fill-ink" cx="141.8" cy="134.3" r="4.2"/>
+  <circle class="a-fill-ink" cx="152" cy="126.5" r="4.2"/>
+  <circle class="a-fill-ink" cx="162.2" cy="119.5" r="4.2"/>
+  <circle class="a-fill-ink" cx="172.4" cy="113.2" r="4.2"/>
+  <circle class="a-fill-ink" cx="182.7" cy="107.6" r="4.2"/>
+  <circle class="a-fill-ink" cx="192.9" cy="102.9" r="4.2"/>
+  <circle class="a-fill-ink" cx="203.1" cy="99.1" r="4.2"/>
+  <circle class="a-fill-ink" cx="213.3" cy="96.2" r="4.2"/>
+  <line class="a-thin" x1="131.6" y1="132.7" x2="131.6" y2="96.7"/>
+  <text class="a-label" x="131.6" y="88.7" text-anchor="middle">supervised</text>
+  <circle class="a-fill-sig" cx="223.5" cy="94.2" r="6"/>
+  <circle class="a-fill-ink" cx="233.7" cy="93.1" r="4.2"/>
+  <circle class="a-fill-ink" cx="243.9" cy="92.9" r="4.2"/>
+  <circle class="a-fill-ink" cx="254.1" cy="93.6" r="4.2"/>
+  <circle class="a-fill-ink" cx="264.3" cy="95.2" r="4.2"/>
+  <circle class="a-fill-ink" cx="274.5" cy="97.7" r="4.2"/>
+  <circle class="a-fill-ink" cx="284.7" cy="100.9" r="4.2"/>
+  <line class="a-thin" x1="223.5" y1="104.2" x2="223.5" y2="140.2"/>
+  <text class="a-label" x="223.5" y="156.2" text-anchor="middle">unsupervised</text>
+  <circle class="a-fill-sig" cx="294.9" cy="105" r="6"/>
+  <circle class="a-fill-ink" cx="305.1" cy="109.8" r="4.2"/>
+  <circle class="a-fill-ink" cx="315.3" cy="115.2" r="4.2"/>
+  <circle class="a-fill-ink" cx="325.5" cy="121.3" r="4.2"/>
+  <circle class="a-fill-ink" cx="335.7" cy="128" r="4.2"/>
+  <circle class="a-fill-ink" cx="345.9" cy="135.1" r="4.2"/>
+  <circle class="a-fill-ink" cx="356.1" cy="142.6" r="4.2"/>
+  <line class="a-thin" x1="294.9" y1="95" x2="294.9" y2="59"/>
+  <text class="a-label" x="294.9" y="51" text-anchor="middle">reinforcement</text>
+  <circle class="a-fill-sig" cx="366.3" cy="150.4" r="6"/>
+  <circle class="a-fill-ink" cx="376.5" cy="158.5" r="4.2"/>
+  <circle class="a-fill-ink" cx="386.7" cy="166.8" r="4.2"/>
+  <circle class="a-fill-ink" cx="396.9" cy="175.1" r="4.2"/>
+  <circle class="a-fill-ink" cx="407.1" cy="183.5" r="4.2"/>
+  <circle class="a-fill-ink" cx="417.3" cy="191.8" r="4.2"/>
+  <circle class="a-fill-ink" cx="427.6" cy="199.9" r="4.2"/>
+  <circle class="a-fill-ink" cx="437.8" cy="207.8" r="4.2"/>
+  <circle class="a-fill-ink" cx="448" cy="215.5" r="4.2"/>
+  <circle class="a-fill-ink" cx="458.2" cy="222.7" r="4.2"/>
+  <circle class="a-fill-ink" cx="468.4" cy="229.6" r="4.2"/>
+  <line class="a-thin" x1="366.3" y1="160.4" x2="366.3" y2="196.4"/>
+  <text class="a-label" x="366.3" y="212.4" text-anchor="middle">genai</text>
+  <circle class="a-fill-sig" cx="478.6" cy="236" r="6"/>
+  <circle class="a-fill-ink" cx="488.8" cy="241.8" r="4.2"/>
+  <circle class="a-fill-ink" cx="499" cy="247.1" r="4.2"/>
+  <circle class="a-fill-ink" cx="509.2" cy="251.7" r="4.2"/>
+  <circle class="a-fill-ink" cx="519.4" cy="255.7" r="4.2"/>
+  <circle class="a-fill-ink" cx="529.6" cy="259" r="4.2"/>
+  <circle class="a-fill-ink" cx="539.8" cy="261.7" r="4.2"/>
+  <circle class="a-fill-ink" cx="550" cy="263.6" r="4.2"/>
+  <line class="a-thin" x1="478.6" y1="226" x2="478.6" y2="190"/>
+  <text class="a-label" x="478.6" y="182" text-anchor="middle">mlops</text>
+  <text class="a-label" x="50" y="344">lesson 1</text>
+  <text class="a-label" x="550" y="344" text-anchor="end">lesson 50</text>
+</svg></span>
+        <span class="card-text">
+            <span class="eyebrow">2026</span>
+            <span class="card-title">Machine learning, from first principles to production</span>
+            <span class="card-desc">A curriculum of about fifty lessons written for colleagues, from autograd built by hand to GPT, LoRA, RAG and MLOps, alongside a Python course I wrote and taught.</span>
+        </span>
+    </a>
+</li></ul>
+</section></article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell wide">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

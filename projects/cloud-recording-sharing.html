@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sharing recordings without sharing the keys — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Sharing recordings without sharing the keys" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/projects/cloud-recording-sharing" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sharing recordings without sharing the keys" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="Central, audited storage for sensor recordings on Azure: Blob Storage and a document database behind least-privilege roles, managed identity and automated delivery." />
+    <meta property="og:description" content="Central, audited storage for sensor recordings on Azure: Blob Storage and a document database behind least-privilege roles, managed identity and automated delivery." />
+    <meta name="twitter:description" content="Central, audited storage for sensor recordings on Azure: Blob Storage and a document database behind least-privilege roles, managed identity and automated delivery." />
+    <link rel="canonical" href="https://yaolinge.com/projects/cloud-recording-sharing" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell wide">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects" class="active" aria-current="page">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell wide">
+<article class="item"><nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/projects">Projects</a> <span>/</span> <span>2025–26</span>
+</nav>
+<header class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">Sandvik Coromant &#183; Azure</p>
+        <h1 class="display">Sharing recordings without sharing the keys</h1>
+        <p class="lede">Central, audited storage for sensor recordings on Azure: Blob Storage and a document database behind least-privilege roles, managed identity and automated delivery.</p>
+    </div>
+    <figure class="hero-art"><svg class="art art-live" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Workstations upload recordings to a locked cloud store; role keys and an audit log on the right">
+  <rect class="a-ink" x="30" y="60" width="70" height="46"/>
+  <line class="a-ink" x1="52" y1="106" x2="78" y2="106"/>
+  <line class="a-ink" x1="65" y1="106" x2="65" y2="116"/>
+  <line class="a-ink" x1="46" y1="116" x2="84" y2="116"/>
+  <path class="a-ink" d="M49 69 L56 69 L65 78 L65 91 L49 91 Z"/>
+  <path class="a-ink" d="M56 69 L56 78 L65 78"/>
+  <line class="a-thin" x1="56" y1="86" x2="58" y2="86"/>
+  <line class="a-thin" x1="56" y1="93" x2="58" y2="93"/>
+  <line class="a-thin" x1="56" y1="100" x2="58" y2="100"/>
+  <line class="a-mute" x1="108" y1="83" x2="230" y2="152"/><path class="a-mute" d="M223 151.5 L230 152 L226 146.2"/>
+  <rect class="a-ink" x="30" y="150" width="70" height="46"/>
+  <line class="a-ink" x1="52" y1="196" x2="78" y2="196"/>
+  <line class="a-ink" x1="65" y1="196" x2="65" y2="206"/>
+  <line class="a-ink" x1="46" y1="206" x2="84" y2="206"/>
+  <path class="a-ink" d="M49 159 L56 159 L65 168 L65 181 L49 181 Z"/>
+  <path class="a-ink" d="M56 159 L56 168 L65 168"/>
+  <line class="a-thin" x1="56" y1="176" x2="58" y2="176"/>
+  <line class="a-thin" x1="56" y1="183" x2="58" y2="183"/>
+  <line class="a-thin" x1="56" y1="190" x2="58" y2="190"/>
+  <line class="a-mute" x1="108" y1="173" x2="230" y2="170"/><path class="a-mute" d="M223.8 173.2 L230 170 L223.6 167.1"/>
+  <rect class="a-ink" x="30" y="240" width="70" height="46"/>
+  <line class="a-ink" x1="52" y1="286" x2="78" y2="286"/>
+  <line class="a-ink" x1="65" y1="286" x2="65" y2="296"/>
+  <line class="a-ink" x1="46" y1="296" x2="84" y2="296"/>
+  <path class="a-ink" d="M49 249 L56 249 L65 258 L65 271 L49 271 Z"/>
+  <path class="a-ink" d="M56 249 L56 258 L65 258"/>
+  <line class="a-thin" x1="56" y1="266" x2="58" y2="266"/>
+  <line class="a-thin" x1="56" y1="273" x2="58" y2="273"/>
+  <line class="a-thin" x1="56" y1="280" x2="58" y2="280"/>
+  <line class="a-mute" x1="108" y1="263" x2="230" y2="188"/><path class="a-mute" d="M226.2 193.9 L230 188 L223 188.7"/>
+  <text class="a-label" x="65" y="330" text-anchor="middle">workstations</text>
+  <path class="a-ink" d="M333 105 L332.6 106 L331.4 107.1 L329.3 108.1 L326.6 109 L323.1 109.9 L318.9 110.7 L314.2 111.3 L309 111.9 L303.4 112.4 L297.4 112.7 L291.3 112.9 L285 113 L278.7 112.9 L272.6 112.7 L266.6 112.4 L261 111.9 L255.8 111.3 L251.1 110.7 L246.9 109.9 L243.4 109 L240.7 108.1 L238.6 107.1 L237.4 106 L237 105 L237.4 104 L238.6 102.9 L240.7 101.9 L243.4 101 L246.9 100.1 L251.1 99.3 L255.8 98.7 L261 98.1 L266.6 97.6 L272.6 97.3 L278.7 97.1 L285 97 L291.3 97.1 L297.4 97.3 L303.4 97.6 L309 98.1 L314.2 98.7 L318.9 99.3 L323.1 100.1 L326.6 101 L329.3 101.9 L331.4 102.9 L332.6 104 L333 105 Z"/>
+  <line class="a-ink" x1="237" y1="105" x2="237" y2="225"/>
+  <line class="a-ink" x1="333" y1="105" x2="333" y2="225"/>
+  <path class="a-ink" d="M333 225 L332.6 226 L331.4 227.1 L329.3 228.1 L326.6 229 L323.1 229.9 L318.9 230.7 L314.2 231.3 L309 231.9 L303.4 232.4 L297.4 232.7 L291.3 232.9 L285 233 L278.7 232.9 L272.6 232.7 L266.6 232.4 L261 231.9 L255.8 231.3 L251.1 230.7 L246.9 229.9 L243.4 229 L240.7 228.1 L238.6 227.1 L237.4 226 L237 225"/>
+  <path class="a-thin" d="M333 165 L332.6 166 L331.4 167.1 L329.3 168.1 L326.6 169 L323.1 169.9 L318.9 170.7 L314.2 171.3 L309 171.9 L303.4 172.4 L297.4 172.7 L291.3 172.9 L285 173 L278.7 172.9 L272.6 172.7 L266.6 172.4 L261 171.9 L255.8 171.3 L251.1 170.7 L246.9 169.9 L243.4 169 L240.7 168.1 L238.6 167.1 L237.4 166 L237 165"/>
+  <text class="a-label" x="285" y="268" text-anchor="middle">blob + document db</text>
+  <rect class="a-fill-sig" x="272" y="160" width="26" height="21"/>
+  <path class="a-sig a-bold" d="M277 160 L277 153 L293 153 L292.7 150.9 L291.9 149 L290.7 147.3 L289 146.1 L287.1 145.3 L285 145 L282.9 145.3 L281 146.1 L279.3 147.3 L278.1 149 L277.3 150.9 L277 153 L293 160"/>
+  <line class="a-mute" x1="340" y1="170" x2="420" y2="102"/><path class="a-mute" d="M417.2 108.4 L420 102 L413.2 103.8"/>
+  <circle class="a-ink" cx="437" cy="102" r="9"/>
+  <path class="a-ink" d="M446 102 L478 102 L478 109 L472 109 L472 102"/>
+  <text class="a-label" x="492" y="107">admin</text>
+  <line class="a-mute" x1="340" y1="170" x2="420" y2="172"/><path class="a-mute" d="M413.6 174.9 L420 172 L413.8 168.8"/>
+  <circle class="a-ink" cx="437" cy="172" r="9"/>
+  <path class="a-ink" d="M446 172 L478 172 L478 179 L472 179 L472 172"/>
+  <text class="a-label" x="492" y="177">analyst</text>
+  <line class="a-mute" x1="340" y1="170" x2="420" y2="242"/><path class="a-mute" d="M413.3 240 L420 242 L417.4 235.5"/>
+  <circle class="a-ink" cx="437" cy="242" r="9"/>
+  <path class="a-ink" d="M446 242 L478 242 L478 249 L472 249 L472 242"/>
+  <text class="a-label" x="492" y="247">reader</text>
+  <text class="a-label" x="420" y="46">least-privilege roles</text>
+  <line class="a-sig" x1="380" y1="300" x2="392" y2="300"/>
+  <line class="a-thin" x1="400" y1="300" x2="550" y2="300"/>
+  <line class="a-mute" x1="380" y1="312" x2="392" y2="312"/>
+  <line class="a-thin" x1="400" y1="312" x2="525" y2="312"/>
+  <line class="a-mute" x1="380" y1="324" x2="392" y2="324"/>
+  <line class="a-thin" x1="400" y1="324" x2="500" y2="324"/>
+  <line class="a-mute" x1="380" y1="336" x2="392" y2="336"/>
+  <line class="a-thin" x1="400" y1="336" x2="475" y2="336"/>
+  <text class="a-label" x="380" y="290">audit log</text>
+</svg></figure>
+</header><ul class="stats"><li><span class="stat-value">3</span><span class="stat-label">custom least-privilege data roles</span></li></ul><div class="item-body">
+    <div class="prose"><h2 id="the-problem">The problem</h2>
+<p>Recordings lived on individual PCs. Teams could not share them, and nobody could say who
+had changed what.</p>
+<h2 id="what-i-built">What I built</h2>
+<ul>
+<li><strong>Storage:</strong> Blob Storage for the recordings and a document database for their metadata,
+with conflict and overwrite resolution between the cloud copy and each local database,
+and an idempotent sync from remote to local.</li>
+<li><strong>Audit log and activity monitor</strong>, so every change has an author and a time.</li>
+<li><strong>Least privilege by design:</strong> three custom data-plane roles instead of one broad key,
+and a self-service tool for assigning them.</li>
+<li><strong>Identity:</strong> Entra ID sign-in with MSAL, and managed identity for the service itself,
+instead of stored credentials.</li>
+<li><strong>Delivery:</strong> PowerShell and az CLI provisioning, App Service with Easy Auth, Azure
+DevOps CI/CD, and cost and capacity monitoring through the Azure APIs.</li>
+</ul>
+<h2 id="a-bug-worth-remembering">A bug worth remembering</h2>
+<p>The audit query returned the <em>oldest</em> 200 events rather than the newest, so the
+activity view quietly showed history instead of what had just happened. Since fixing it,
+&quot;which end of the list does this page come from?&quot; is one of my standard review questions.</p>
+</div>
+    <aside class="item-side"><h2 class="eyebrow">Skills</h2>
+<ul class="plain"><li><a href="/skills/cloud">Azure cloud &amp; DevOps</a></li><li><a href="/skills/software-engineering">Software engineering</a></li></ul><h2 class="eyebrow">Stack</h2>
+<ul class="chips"><li>Azure Blob Storage</li><li>Cosmos DB</li><li>Entra ID</li><li>MSAL</li><li>PowerShell</li><li>Azure DevOps</li></ul></aside>
+</div>
+<nav class="pager" aria-label="More projects">
+    <a href="/projects/live-reference-comparison"><span class="eyebrow">&larr; Previous</span>Comparing a cut with a good one, while it happens</a>
+    <a href="/projects/python-bridge" class="pager-next"><span class="eyebrow">Next &rarr;</span>One parser for two languages</a>
+</nav></article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell wide">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Now — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Now — Yaolin Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/now" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Now — Yaolin Ge" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="What Yaolin Ge is working on now: production fault detection and visual analytics at Sandvik Coromant, open research questions, and publications." />
+    <meta property="og:description" content="What Yaolin Ge is working on now: production fault detection and visual analytics at Sandvik Coromant, open research questions, and publications." />
+    <meta name="twitter:description" content="What Yaolin Ge is working on now: production fault detection and visual analytics at Sandvik Coromant, open research questions, and publications." />
+    <link rel="canonical" href="https://yaolinge.com/now" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now" class="active" aria-current="page">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack">
+    <h1>Now</h1>
+    <p class="meta">Last updated November 2026.</p>
+
+    <section>
+        <h2>Currently</h2>
+        <p>
+            Machine learning and software engineer at Sandvik Coromant in Trondheim, on
+            sensorized cutting tools. This autumn that has meant shipping a
+            <a href="/projects/streaming-anomaly-detector">streaming fault detector</a> that
+            caught every labelled insert fault without a false alarm. A deliberately simple
+            rule beat our deep models. The
+            <a href="/projects/ml-training-pipeline">Azure ML pipeline</a> behind it retrains
+            and re-selects it whenever new labelled data arrives.
+        </p>
+        <p>
+            Most of the rest is on either side of the model:
+            <a href="/projects/gpu-time-series-renderer">WebGL2 visual analytics</a> for
+            multi-hour recordings, a <a href="/projects/live-reference-comparison">live
+            comparison against a reference cut</a>, and the C#/.NET, TypeScript and Azure
+            plumbing that turns a notebook result into something a product team can ship.
+            I am also teaching colleagues, through
+            <a href="/projects/ml-curriculum">an ML curriculum</a> that runs from autograd to
+            MLOps.
+        </p>
+        <p>
+            Before this, a PhD at NTNU with Jo Eidsvik on adaptive sampling for
+            autonomous underwater vehicles: Gaussian random fields over the ocean,
+            value-of-information criteria for deciding where to sample next, and
+            long-horizon path planning that has to respect obstacles and a battery. It
+            ended with a planner running onboard during a fjord trial, which is a
+            different kind of nervous from waiting on a test suite.
+        </p>
+    </section>
+
+    <section>
+        <h2>Thinking about</h2>
+        <p>
+            The seam between those two jobs is where I would like to spend more time.
+            Adaptive sampling in the literature usually assumes the information
+            criterion is free to evaluate; in production nothing is free. Concretely,
+            the questions I find myself returning to:
+        </p>
+        <ul>
+            <li>
+                What happens to a value-of-information criterion when it must be
+                computed inside a hard latency budget — and does the resulting decision
+                survive the approximation?
+            </li>
+            <li>
+                Informative path planning where the information term itself is a learned
+                surrogate, and the reality gap belongs to the <em>information</em>, not
+                just the dynamics or the perception.
+            </li>
+            <li>
+                Sequential change-point detection and value of information as the same
+                problem in different notation — when to acquire, where, and at what cost.
+            </li>
+        </ul>
+        <p>
+            Always glad to talk to people working on any of that, in academia or
+            industry.
+        </p>
+    </section>
+
+    <section id="publications">
+        <h2>Publications</h2>
+        <ul class="entry-list">
+            <li class="entry">
+                <span class="entry-title">RRT*-enhanced long-horizon path planning for AUV adaptive sampling using a cost valley</span>
+                <p class="entry-desc">Ge, Y., Eidsvik, J., &amp; Olaisen, A. J. H.</p>
+                <span class="citation"><em>Knowledge-Based Systems</em>, 2025</span>
+            </li>
+            <li class="entry">
+                <span class="entry-title">Using expected improvement of gradients for robotic exploration of ocean salinity fronts</span>
+                <p class="entry-desc">Olaisen, A. J. H., Ge, Y., &amp; Eidsvik, J.</p>
+                <span class="citation"><em>Environmetrics</em>, 2025</span>
+            </li>
+            <li class="entry">
+                <span class="entry-title">Efficient 3D real-time adaptive AUV sampling of a river plume front</span>
+                <p class="entry-desc">Berild, M. O., Ge, Y., Eidsvik, J., Fuglstad, G.-A., &amp; Ellingsen, I.</p>
+                <span class="citation"><em>Frontiers in Marine Science</em> 10, 2024</span>
+            </li>
+            <li class="entry">
+                <span class="entry-title">3-D Adaptive AUV Sampling for Classification of Water Masses</span>
+                <p class="entry-desc">Ge, Y., Eidsvik, J., &amp; Mo-Bjørkelund, T.</p>
+                <span class="citation">
+                    <em>IEEE Journal of Oceanic Engineering</em> 48(3), 2023
+                    &middot; <a href="https://doi.org/10.1109/JOE.2023.3252641">doi</a>
+                    &middot; <a href="/assets/pdf/3d_adaptive.pdf">pdf</a>
+                </span>
+            </li>
+            <li class="entry">
+                <span class="entry-title">Long-Horizon Informative Path Planning with Obstacles and Time Constraints</span>
+                <p class="entry-desc">Ge, Y., Olaisen, A. J. H., Eidsvik, J., Jain, R. P., &amp; Johansen, T. A.</p>
+                <span class="citation">
+                    <em>IFAC-PapersOnLine</em> 55(31), CAMS 2022
+                    &middot; <a href="https://doi.org/10.1016/j.ifacol.2022.10.419">doi</a>
+                    &middot; <a href="/assets/pdf/rrt_long_horizon.pdf">pdf</a>
+                </span>
+            </li>
+        </ul>
+        <p class="citation">
+            Earlier work on information-driven sampling is in the
+            <a href="/assets/pdf/InfoGain.pdf">information-gain note (pdf)</a>.
+        </p>
+    </section>
+
+    <section>
+        <h2>Elsewhere</h2>
+        <ul>
+            <li><a href="/assets/pdf/CV_Yaolin.pdf">CV (pdf)</a></li>
+            <li><a href="https://github.com/YaolinGe" rel="me">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/yaolinge/" rel="me">LinkedIn</a></li>
+            <li><a href="mailto:geyaolin@gmail.com">geyaolin@gmail.com</a></li>
+        </ul>
+    </section>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>

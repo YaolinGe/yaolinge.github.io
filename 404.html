@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Not found — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="Not found — Yaolin Ge" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yaolinge.com/404" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Not found — Yaolin Ge" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="robots" content="noindex, nofollow" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack">
+    <h1>Not found</h1>
+    <p class="lede">There's nothing at this address. It may have moved, or never existed.</p>
+
+    <form class="search" method="get" action="/writing">
+        <label class="visually-hidden" for="nf-q">Search</label>
+        <input type="search" id="nf-q" name="q" placeholder="Search…" autofocus />
+        <button type="submit">Search</button>
+    </form>
+
+    <p><a href="/writing">Browse all writing &rarr;</a></p>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+<script>
+    (function () {
+        var map = {"/index.html":"/","/about.html":"/","/posts.html":"/writing","/projects.html":"/projects","/blogs/2023-03-13-jekyll-note.html":"/notes/jekyll-notes","/blogs/2023-04-10-topptur.html":"/blog/2023/04/topptur","/blogs/2024-12-04-rejection-from-meta.html":"/blog/2024/12/rejection-from-meta","/blogs/2024-12-11-pca.html":"/notes/principal-component-analysis","/blogs/2024-12-17-svm.html":"/blog/2024/12/support-vector-machines","/blogs/2025-01-24-entropy.html":"/blog/2025/01/entropy","/blogs/2025-02-13-checksum.html":"/notes/checksum","/blogs/2025-02-20-async.html":"/blog/2025/02/csharp-async","/blogs/2025-03-05-pixels.html":"/notes/pixels","/blogs/2025-03-11-model-view-controller-and-unicode.html":"/blog/2025/03/mvc-and-unicode","/blogs/2025-03-12-ctf.html":"/resources/links","/blogs/2025-03-13-task.html":"/blog/2025/03/task-and-async-in-csharp","/blogs/2025-04-24-csharp.html":"/notes/csharp-notes","/blogs/2025-04-24-dion-career-presentation.html":"/blog/2025/04/dion-career-talk","/blogs/2025-04-29-protobuf.html":"/blog/2025/04/protobuf-csharp-to-python","/blogs/2025-06-01-regex.html":"/blog/2025/06/regex-reference","/blogs/2025-07-25-cssapp.html":"/notes/csapp-notes","/blogs/2025-07-27-d3.html":"/notes/d3-notes","/blogs/2025-07-27-intercommunication.html":"/notes/machine-to-machine","/blogs/2025-07-28-css.html":"/blog/2025/07/css-tricks","/blogs/2025-07-28-javascript.html":"/notes/javascript-notes","/blogs/2025-07-31-svg.html":"/notes/svg","/blogs/2025-08-04-c.html":"/notes/running-c-programs","/blogs/2025-08-04-unicode.html":"/notes/unicode","/blogs/2025-08-16-unix.html":"/blog/2025/08/art-of-unix-programming","/blogs/2025-08-18-search.html":"/notes/google-search-operators","/blogs/2025-08-20-interesting.html":"/resources/links","/blogs/2025-08-29-usefulcommands.html":"/resources/useful-commands","/blogs/2025-09-26-thressjs.html":"/resources/links","/blogs/2025-09-26-toread.html":"/resources/reading-list","/blogs/2025-11-25-computergraphics.html":"/resources/links","/blogs/2026-01-30-shanghai.html":"/blog/2026/01/shanghai-2026","/blogs/2026-04-28-licenses.html":"/notes/open-source-licenses","/blogs/2026-05-17-hpc.html":"/blog/2026/05/amdahls-law","/blogs/2026-05-22-lawofsoftwaredesign.html":"/resources/links","/blogs/2026-06-14-design-data-intensive-applications.html":"/notes/ddia-notes"};
+        var path = location.pathname.toLowerCase().replace(/\/+$/, "");
+        var to = map[path];
+        if (!to && location.pathname.length > 1 && /\/$/.test(location.pathname)) {
+            to = location.pathname.replace(/\/+$/, "") + ".html";
+        }
+        if (to) location.replace(to + location.search + location.hash);
+    })();
+</script>
+</body>
+</html>

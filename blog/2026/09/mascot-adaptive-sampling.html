@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MASCOT — teaching an underwater robot where to look — Yaolin Ge</title>
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/fonts.css?v=38bbcd3af7" />
+    <link rel="stylesheet" href="/css/site.css?v=5b3b6d87ab" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="alternate" type="application/atom+xml" title="Yaolin Ge" href="/feed.xml" />
+    <meta property="og:title" content="MASCOT — teaching an underwater robot where to look" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://yaolinge.com/blog/2026/09/mascot-adaptive-sampling" />
+    <meta property="og:site_name" content="Yaolin Ge" />
+    <meta property="og:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MASCOT — teaching an underwater robot where to look" />
+    <meta name="twitter:image" content="https://yaolinge.com/og-default.png" />
+    <meta name="description" content="Adaptive sampling for AUVs, from the Gaussian random field to a planner running onboard in Trondheim fjord" />
+    <meta property="og:description" content="Adaptive sampling for AUVs, from the Gaussian random field to a planner running onboard in Trondheim fjord" />
+    <meta name="twitter:description" content="Adaptive sampling for AUVs, from the Gaussian random field to a planner running onboard in Trondheim fjord" />
+    <link rel="canonical" href="https://yaolinge.com/blog/2026/09/mascot-adaptive-sampling" />
+    <meta property="article:published_time" content="2026-09-02" />
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem("theme");
+                if (t) document.documentElement.setAttribute("data-theme", t);
+            } catch (e) { /* private browsing */ }
+        })();
+    </script>
+</head>
+<body>
+<header class="site-header">
+    <div class="shell">
+        <a class="wordmark" href="/">Yaolin Ge</a>
+        <nav class="site-nav" aria-label="Primary">
+            <a href="/projects">Projects</a>
+            <a href="/skills">Skills</a>
+            <a href="/writing">Writing</a>
+            <a href="/playground">Playground</a>
+            <a href="/now">Now</a>
+        </nav>
+    </div>
+</header>
+
+<main class="shell">
+<article class="stack" lang="en">
+    <header>
+        <h1>MASCOT — teaching an underwater robot where to look</h1>
+        <div class="meta">
+            <time datetime="2026-09-02">2 September 2026</time>
+                <span class="tags"><span>#project</span><span>#robotics</span><span>#ml</span></span>
+        </div>
+    </header>
+
+    <div class="prose">
+        <p>An autonomous underwater vehicle has a few hours of battery and a fjord that is
+several kilometres across. It cannot measure everywhere. So the question my PhD kept
+returning to was not how to model the ocean, but a smaller and more awkward one: given
+what the robot believes right now, where should it go next?</p>
+<p><strong><a href="/playground/mascot">Run the simulator →</a></strong> — the adaptive sampling system from
+this work, ported to run in your browser.</p>
+<h2 id="the-problem-underneath">The problem underneath</h2>
+<p>The specific task was finding where a river plume meets seawater — the boundary between
+two water masses. That boundary is not a line on a map; it moves with tide and wind and
+is only defined statistically, as the place where salinity crosses a threshold.</p>
+<p>The obvious approach is a lawnmower survey: fly a regular grid, measure everywhere,
+build a map. It is what most oceanographic missions do, and it is a reasonable thing to
+do when you have no idea what you are looking at. But it spends the same amount of
+battery on water that is obviously river and water that is obviously sea as it does on
+the boundary between them, which is the only part anyone asked about.</p>
+<p>The alternative is to let the robot decide, in flight, using what it has already
+measured. That is adaptive sampling, and the difficulty is not the mechanism but the
+criterion — what exactly should it be greedy about?</p>
+<h2 id="why-go-where-youre-least-certain-is-the-wrong-answer">Why &quot;go where you're least certain&quot; is the wrong answer</h2>
+<p>Variance is the intuitive criterion and it is subtly wrong for this problem. Variance is
+highest wherever the robot has not been, so a variance-chasing vehicle spreads out to
+the corners of the domain and will happily spend a leg resolving a patch of open water
+that is unambiguously seawater.</p>
+<p>The mission is not to know the salinity everywhere. It is to know, for each point, which
+side of the threshold it falls on. A cell whose estimate sits far above the threshold
+contributes almost nothing to that uncertainty even when its variance is large — the
+answer is not in doubt. A cell sitting right on the threshold is a coin flip however
+confident the estimate.</p>
+<p>Bernoulli variance <code>p(1-p)</code> captures exactly that, where <code>p</code> is the probability of being
+above the threshold. Integrated over the map, it is a single number for how much you do
+not know about the boundary. The planner picks the next waypoint by asking which
+candidate would be expected to reduce it most — the expected integrated Bernoulli
+variance, EIBV. Crucially, it never sees the measurement it is reasoning about, only how
+much that measurement would be expected to settle.</p>
+<p>Averaged over thirty simulated fjords at a twenty-sample budget, this misclassifies
+about 14% of the map against a lawnmower's 20%. Give both sixty samples and the gap
+narrows to 8% against 10% — with enough battery you can cover the map by brute force and
+the cleverness stops paying for itself. Adaptive sampling is worth most exactly when you
+cannot afford to look everywhere, which is the situation every real mission is in.</p>
+<h2 id="getting-it-into-the-water">Getting it into the water</h2>
+<p>Simulation results are cheap. The part that took longest was making the planner survive
+contact with a real vehicle: a bounded compute budget on the onboard computer, obstacles
+and a coastline the path had to respect, a time limit that made a greedy one-step
+lookahead insufficient, and the ordinary indignities of salt water and boat schedules.</p>
+<p>The long-horizon planner that came out of that used RRT* over a cost field combining the
+information criterion with distance and obstacle penalties, so the vehicle could commit
+to a route rather than repeatedly re-deciding at every waypoint.</p>
+<p>It ran onboard in Trondheim fjord, choosing its own waypoints against a live estimate of
+the plume rather than following a route decided on shore.</p>
+<div class="embed embed-video">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/q91gCQDZFi0"
+    title="YouTube video"
+    loading="lazy"
+    referrerpolicy="no-referrer"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen></iframe>
+</div>
+<h2 id="papers-and-code">Papers and code</h2>
+<ul>
+<li><strong><a href="https://doi.org/10.1109/JOE.2023.3252641">3-D Adaptive AUV Sampling for Classification of Water Masses</a></strong> — <em>IEEE Journal of Oceanic Engineering</em>, 2023. The method and the field results. <a href="/assets/pdf/3d_adaptive.pdf">pdf</a></li>
+<li><strong><a href="https://doi.org/10.1016/j.ifacol.2022.10.419">Long-Horizon Informative Path Planning with Obstacles and Time Constraints</a></strong> — <em>IFAC-PapersOnLine</em>, CAMS 2022. The planner. <a href="/assets/pdf/rrt_long_horizon.pdf">pdf</a></li>
+<li><strong><a href="https://github.com/YaolinGe/phd">github.com/YaolinGe/phd</a></strong> — the original Python, and the <a href="https://yaolinge.github.io/phd/">defence presentation</a>.</li>
+</ul>
+<h2 id="what-i-would-do-differently">What I would do differently</h2>
+<p>The information criterion was treated as free to evaluate, because in simulation it very
+nearly is. On the vehicle it was not: EIBV over a candidate set is a sum of bivariate
+normal CDFs over the whole grid, and that cost is what forced the horizon to stay short.</p>
+<p>I now spend my days on anomaly detection with a sixteen-millisecond budget, and the same
+question has followed me across the change of field — what happens to a
+value-of-information criterion when it has to be computed inside a hard latency budget,
+and does the decision survive the approximation? I still do not have a satisfying
+answer.</p>
+
+    </div>
+</article>
+</main>
+
+<footer class="site-footer">
+    <div class="shell">
+        <span>&copy; 2026 Yaolin Ge</span>
+        <span>
+            <a href="/feed.xml">RSS</a>
+            &middot;
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark theme">Theme</button>
+        </span>
+    </div>
+</footer>
+<script>
+    (function () {
+        var btn = document.getElementById("theme-toggle");
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            var root = document.documentElement;
+            var current = root.getAttribute("data-theme");
+            if (!current) {
+                current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try { localStorage.setItem("theme", next); } catch (e) { /* private browsing */ }
+        });
+    })();
+</script>
+
+</body>
+</html>
