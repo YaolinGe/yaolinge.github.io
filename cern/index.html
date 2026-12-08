@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Yaolin Ge · Real-time data, from sensor to decision · CERN SY-BI interview</title>
+<meta name="description" content="Seven-minute interactive presentation for the CERN SY-BI Software Engineer interview.">
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{
+  --accent:#00539C; --accent-2:#2F7CC0; --accent-soft:#E8F0F8;
+  --ink:#1A1A1A; --muted:#4A4A4A; --faint:#7A8591; --rule:#D5DEE8; --paper:#FFFFFF; --card:#F5F8FB;
+  --alarm:#C0392B; --ok:#1E7F4F;
+  --sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:20px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.slide{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:56px 64px 48px;position:relative;border-bottom:1px solid var(--rule)}
+.inner{max-width:1160px;width:100%;margin:0 auto}
+.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+h1{font-size:54px;line-height:1.06;margin:0 0 18px;color:var(--accent);letter-spacing:-.01em;font-weight:700}
+h2{font-size:40px;line-height:1.12;margin:0 0 6px;font-weight:700;letter-spacing:-.005em}
+.lede{font-size:23px;color:var(--muted);margin:0 0 22px;max-width:900px}
+.rule{height:3px;width:56px;background:var(--accent);margin:0 0 18px}
+.pg{position:absolute;right:64px;bottom:20px;font-size:12px;color:var(--faint);letter-spacing:.06em}
+.brand{position:absolute;left:64px;bottom:20px;font-size:12px;color:var(--faint);letter-spacing:.06em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:16px 18px}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--accent)}
+.card p{margin:0;font-size:17px;color:var(--muted)}
+.small{font-size:16.5px;color:var(--muted)}
+.tiny{font-size:14px;color:var(--faint)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.chip{border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:14.5px;font-weight:600}
+code,.mono{font-family:var(--mono);font-size:.88em}
+pre{font-family:var(--mono);font-size:12.6px;line-height:1.45;background:#0F1E2E;color:#DCE6F0;border-radius:8px;padding:14px 16px;margin:0;overflow:auto}
+pre .c{color:#7F95AB}pre .k{color:#7CC4FF}pre .s{color:#F2C879}
+button,.btn{font:600 14px var(--sans);border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:6px;padding:7px 13px;cursor:pointer}
+button.primary{background:var(--accent);color:#fff}
+button[aria-pressed=true]{background:var(--accent);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+label{font-size:14px;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);vertical-align:middle;width:110px}
+
+/* title */
+.title-grid{display:grid;grid-template-columns:1fr 210px;gap:48px;align-items:end}
+.qr{width:150px;height:150px;display:block}
+.qr-cap{font-size:12px;color:var(--faint);margin-top:6px}
+.who{font-size:22px;margin:0 0 4px;font-weight:700}
+.who-sub{font-size:17px;color:var(--muted);margin:0 0 26px}
+
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:20px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:var(--rule)}
+.tl .st{position:relative;padding-top:30px;cursor:pointer}
+.tl .st:before{content:"";position:absolute;top:4px;left:0;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.tl .st.on:before{background:var(--accent)}
+.tl .yr{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.tl .nm{font-size:19px;font-weight:700;margin:2px 0 4px;line-height:1.25}
+.tl .ds{font-size:17px;color:var(--muted);line-height:1.4}
+.thread{margin-top:34px;border-left:3px solid var(--accent);padding:6px 0 6px 18px;font-size:24px;max-width:900px;color:var(--ink)}
+
+/* pipeline mapping */
+.pipe{display:grid;grid-template-columns:150px repeat(5,1fr);gap:8px;align-items:stretch;margin-top:8px}
+.pipe .lab{font-weight:700;font-size:15px;display:flex;align-items:center;color:var(--accent)}
+.pipe .box{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font-size:16.5px;position:relative;min-height:62px}
+.pipe .box b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.pipe .cern .box{background:var(--accent-soft);border-color:#B9CFE6}
+.pipe .row{display:contents}
+.pipe .box.hl{outline:2px solid var(--accent)}
+.arrowrow{grid-column:2 / span 5;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center;color:var(--accent);font-size:20px;line-height:1}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 16px}
+.stat{border-top:3px solid var(--accent);padding-top:8px}
+.stat .v{font-size:38px;font-weight:700;color:var(--accent);line-height:1}
+.stat .l{font-size:15px;color:var(--muted);margin-top:4px}
+.stages{display:flex;gap:8px;align-items:center;margin:4px 0 12px;font-size:15px}
+.stages span.s{background:var(--accent);color:#fff;border-radius:5px;padding:5px 11px;font-weight:600}
+.stages span.a{color:var(--accent);font-weight:700}
+
+/* detector demo */
+.demo{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:#fff}
+.demo canvas{width:100%;display:block}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.meter div{background:var(--card);border-radius:6px;padding:6px 9px}
+.meter b{display:block;font-size:19px;color:var(--accent)}
+.meter span{font-size:12px;color:var(--faint)}
+.lessons{margin:0;padding:0;list-style:none}
+.lessons li{margin:0 0 14px;padding-left:16px;border-left:3px solid var(--rule);font-size:18.5px;color:var(--muted)}
+.lessons li b{color:var(--ink)}
+
+/* intersection */
+.ix{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.lang{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.lang .card{cursor:pointer;transition:border-color .15s}
+.lang .card.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.bridge{font-size:14px;color:var(--muted);margin-top:4px}
+.callout{background:var(--accent-soft);border-radius:8px;padding:14px 16px;font-size:16px}
+.callout b{color:var(--accent)}
+
+/* interop chart */
+.bars{width:100%}
+.bars text{font-family:var(--sans)}
+.seg{display:inline-flex;border:1px solid var(--accent);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+
+/* vision */
+.vis{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:start}
+.cam{position:relative;background:#0F1E2E;border-radius:8px;aspect-ratio:4/3;overflow:hidden}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#B8C7D6;font-size:15px;text-align:center;padding:24px}
+.expr{display:grid;grid-template-columns:90px 1fr 44px;gap:4px 8px;align-items:center;font-size:13.5px;margin-top:8px}
+.expr .bar{height:9px;background:var(--rule);border-radius:5px;overflow:hidden}
+.expr .bar i{display:block;height:100%;background:var(--accent);width:0}
+
+/* certificates */
+.certs{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:start}
+.cert img{width:100%;max-height:330px;object-fit:contain;object-position:left top;background:#fff;border:1px solid var(--rule);border-radius:6px;display:block;cursor:zoom-in}
+.tr{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.tr td{padding:3px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.tr td:first-child{color:var(--faint);white-space:nowrap;width:1%}
+.zh{color:var(--faint);font-size:12.5px}
+
+/* fit table */
+.fit{width:100%;border-collapse:collapse;font-size:16px}
+.fit th{text-align:left;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:0 12px 8px 0;border-bottom:2px solid var(--accent)}
+.fit td{padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.fit td:first-child{font-weight:700;width:31%}
+.fit td:nth-child(2){color:var(--muted)}
+.fit tr:hover td{background:var(--card)}
+
+/* plan */
+.sub{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.pku{display:grid;grid-template-columns:1fr 26px 1fr;gap:8px;align-items:start}
+.pku figure{margin:0}
+.pku a{display:block;position:relative;border-radius:8px;overflow:hidden;line-height:0}
+.pku img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.pku a:after{content:"▶ YouTube";position:absolute;right:8px;bottom:8px;line-height:1;font:700 12px var(--sans);color:#fff;background:rgba(0,0,0,.55);padding:4px 7px;border-radius:4px}
+.pku figcaption{font-size:15px;color:var(--muted);margin-top:6px}
+.pku figcaption b{color:var(--accent)}
+
+.demolinks{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:18px;font-size:15px}
+.demolinks a{border:1px solid var(--accent);border-radius:999px;padding:4px 12px;text-decoration:none;font-weight:600}
+/* journey */
+.jr{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0 20px;position:relative}
+.jr:before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--rule)}
+.jst{appearance:none;border:0;background:none;text-align:left;padding:30px 8px 4px 0;cursor:pointer;font:inherit;color:inherit;position:relative;transition:opacity .25s;border-radius:0}
+.jst:before{content:"";position:absolute;top:1px;left:0;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--accent);transition:transform .2s,background .2s}
+.jst .yr{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.05em}
+.jst .nm{font-size:18.5px;font-weight:700;line-height:1.2;margin:3px 0 2px}
+.jst .pl{font-size:14px;color:var(--faint);line-height:1.3}
+.jr.focus .jst{opacity:.3}
+.jr.focus .jst.on{opacity:1}
+.jst.on:before{background:var(--accent);transform:scale(1.25)}
+.jst:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.show{display:grid;grid-template-columns:1fr 1.3fr;gap:34px;align-items:start;min-height:360px}
+.show.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.show .line{font-size:25px;line-height:1.3;margin:0 0 16px;font-weight:600}
+.show .lessons li{font-size:17.5px}
+.show .jl{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.show .jl a{font-size:14px;font-weight:600;border:1px solid var(--accent);border-radius:999px;padding:4px 12px;text-decoration:none}
+.media{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.media figure{margin:0}
+.media figure.wide{grid-column:1 / -1}
+.media img{width:100%;display:block;border-radius:8px;border:1px solid var(--rule);background:#fff;object-fit:cover}
+.media figure.wide img{max-height:250px}
+.media figure:not(.wide) img{aspect-ratio:16/10}
+.media.three{grid-template-columns:repeat(3,1fr)}
+.media.three img{aspect-ratio:4/3}
+.media figure.contain img{object-fit:contain}
+.media figcaption{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.35}
+.media svg{width:100%;display:block}
+.flow .dot{animation:flow 2.4s linear infinite}
+@keyframes flow{from{offset-distance:0%}to{offset-distance:100%}}
+.jgrid{display:none}
+/* appendix links */
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.links a{display:block;border:1px solid var(--rule);border-radius:8px;padding:11px 13px;margin:0 0 10px;text-decoration:none;font-weight:700;font-size:16px;color:var(--accent);transition:border-color .15s,background .15s}
+.links a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.links a span{display:block;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:2px}
+
+/* journey stage: interactive demos */
+.show{grid-template-columns:.92fr 1.45fr!important;gap:28px!important;min-height:0!important}
+.show .line{font-size:22px!important;margin-bottom:12px!important}
+.show .lessons li{font-size:16px!important;margin-bottom:10px!important}
+.stage .vivui{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px;font-size:14px}
+.stage .vivui label{display:flex;align-items:center;gap:6px}
+.stage .vivui button{padding:5px 10px;font-size:13px}
+.stage .vivout{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.stage .vivout div{background:var(--card);border-radius:6px;padding:5px 8px}
+.stage .vivout b{display:block;font-size:16px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .vivout span{font-size:11.5px;color:var(--faint)}
+.stage .vivchart{width:100%;max-height:110px;margin-top:4px}
+.stage figure{margin:0}.stage figure img{width:100%;border-radius:8px;border:1px solid var(--rule)}
+.stage figcaption{font-size:13px;color:var(--muted);margin-top:5px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.strip figure{margin:0}.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--rule);cursor:zoom-in;display:block}
+.strip figcaption{font-size:11px;color:var(--faint);line-height:1.25;margin-top:3px}
+.jst .pl{display:none}
+.jr{margin:8px 0 14px!important}
+.jst{padding-top:26px!important}
+
+.beyond{margin-top:18px;border-top:1px solid var(--rule);padding-top:12px}.beyond p{margin:0;font-size:17px;color:var(--muted)}.beyond p.sub{margin:0 0 6px}.beyond b{color:var(--ink)}
+/* figure player */
+.player{display:flex;flex-direction:column;gap:8px}
+.ptabs{display:flex;flex-wrap:wrap;gap:6px}
+.ptabs button{padding:5px 11px;font-size:13px}
+.pview{position:relative;aspect-ratio:16/10;background:#fff;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.pframe{position:absolute;inset:0;opacity:0;transition:opacity .55s ease;display:flex;align-items:center;justify-content:center;padding:8px}
+.pframe.on{opacity:1}
+.pframe img,.pframe video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pframe video{width:100%;height:100%;object-fit:cover}
+.ptag{position:absolute;left:10px;top:10px;background:var(--accent);color:#fff;font:700 13px var(--sans);padding:4px 9px;border-radius:4px}
+.pbar{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:start}
+.pplay{padding:2px 9px;font-size:12px}
+.pdots{display:flex;gap:5px;padding-top:6px}.pdots i{width:9px;height:9px;border-radius:50%;background:var(--rule);cursor:pointer}.pdots i.on{background:var(--accent)}
+.pcap{font-size:13.5px;color:var(--muted);line-height:1.35}
+.stage svg.tool,.stage svg.flow{width:100%;display:block;background:#fff;border:1px solid var(--rule);border-radius:8px}
+/* beyond work */
+.life{display:grid;grid-template-columns:repeat(4,1fr) 1.2fr;gap:12px;align-items:start}
+.life figure{margin:0}.life figcaption{color:var(--muted);font-size:13px;line-height:1.3}
+.life a{display:block;text-decoration:none;color:var(--muted);font-size:13px;line-height:1.3}
+.life img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;display:block;margin-bottom:4px}
+.life p{margin:0;font-size:16px;color:var(--muted)}
+
+#s10 .lessons li{font-size:16.5px;margin-bottom:9px}
+#s10 .beyond{margin-top:12px;padding-top:10px}
+#s10 .quote{font-size:21px}
+.pimgs figure{margin:0}.pimgs img{width:100%;max-height:250px;object-fit:contain;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.pimgs figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+.pimgs svg{width:100%;border:1px solid var(--rule);border-radius:6px}
+@media print{ .pstep .phtml .tool{max-height:175px} .pstep .phtml .flow{max-height:70px} .pstep .phtml .monitor{max-height:190px} #a3{break-after:auto!important;page-break-after:auto!important} .slide.pstep{display:flex!important} #s10 .life img{aspect-ratio:3/2} #s10 .beyond{margin-top:8px;padding-top:8px} #s10 .lessons li{margin-bottom:6px} }
+/* 16:9 stage on screen, same as the PDF */
+@media screen and (min-width: 900px) {
+  html{scroll-snap-type:y mandatory}
+  body{background:#DDE5EC}
+  .sw{height:100vh;position:relative;scroll-snap-align:start;overflow:hidden}
+  .sw > .slide{position:absolute;left:50%;top:50%;width:1280px;height:720px;min-height:0;padding:40px 60px 44px;overflow:hidden;transform:translate(-50%,-50%) scale(var(--k,1));border:0;background:#fff;box-shadow:0 2px 18px rgba(16,40,70,.12);scroll-snap-align:none;justify-content:flex-start}
+  .sw > .slide.center{justify-content:center}
+  .nav{top:10px;right:12px}
+}
+.pview{aspect-ratio:16/8.6!important}
+.monitor{width:100%;display:block}.monitor .mdraw{stroke-dasharray:1;stroke-dashoffset:1;animation:mdraw 5s linear infinite}.monitor .mflag{opacity:0;animation:mflag 5s linear infinite}@keyframes mdraw{0%{stroke-dashoffset:1}80%,100%{stroke-dashoffset:0}}@keyframes mflag{0%,62%{opacity:0}66%,100%{opacity:1}}@media print{.monitor .mdraw{animation:none;stroke-dashoffset:0}.monitor .mflag{animation:none;opacity:1}}
+.phtml{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.phtml svg{width:100%;height:auto;border:0!important}
+.stage .ptabs{margin-bottom:8px}
+.tabbody{min-height:0}
+.sysfig{margin:0}.sysfig img{width:100%;max-height:380px;object-fit:contain;background:#fff;border:1px solid var(--rule);border-radius:8px;cursor:zoom-in}
+.sysfig figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+
+/* fit the fixed 1280×720 stage */
+#s2 .rule{display:none}
+.jr{margin:6px 0 12px!important}
+.jst{padding-top:24px!important}
+.jst .nm{font-size:16.5px!important;white-space:nowrap}
+.jst .yr{font-size:12.5px!important}
+.show{grid-template-columns:1fr 1.32fr!important;gap:26px!important}
+.show .line{font-size:21px!important;margin-bottom:10px!important}
+.show .lessons li{font-size:15px!important;margin-bottom:8px!important;line-height:1.4}
+.show .jl{margin-top:2px}
+.strip{grid-template-columns:repeat(4,1fr);margin-top:10px}
+.sysfig img{max-height:300px!important}
+.stage .vivui{margin-top:6px!important}
+.stage .vivout{margin-top:6px!important}
+.stage .vivout div{padding:3px 8px!important}
+#s10 .lessons li{font-size:15.5px!important;margin-bottom:7px!important}
+#s10 .life img{aspect-ratio:3/2}
+#s10 .quote{font-size:20px!important}
+
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:10px 0 24px}
+.plan .card .m{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.close{display:grid;grid-template-columns:1fr 170px;gap:32px;align-items:end}
+.quote{font-size:24px;line-height:1.4;border-left:3px solid var(--accent);padding-left:18px;margin:0}
+
+/* evidence placeholders */
+.ph{border:2px dashed #AFC3D8;border-radius:8px;background:repeating-linear-gradient(45deg,#F7FAFD,#F7FAFD 10px,#EEF3F9 10px,#EEF3F9 20px);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--faint);font-size:13px;padding:12px;min-height:90px}
+.ph b{display:block;color:var(--accent);font-size:13.5px}
+.ph.filled{border:0;background:none;padding:0;min-height:0}
+.ph.filled img,.ph.filled video{width:100%;border-radius:8px;display:block}
+
+/* chrome: nav, timer, notes */
+.nav{position:fixed;top:14px;right:18px;z-index:10;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.92);border:1px solid var(--rule);border-radius:8px;padding:5px 8px;font-size:13px;color:var(--muted)}
+.nav button{padding:3px 9px;font-size:13px}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);min-width:44px;text-align:center}
+#timer.late{color:var(--alarm)}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:11;width:0;transition:width .2s}
+.notes{display:none;margin-top:16px;background:#FFF8E1;border:1px solid #F0D78C;border-radius:6px;padding:8px 12px;font-size:14px;color:#5B4A12}
+body.show-notes .notes{display:block}
+.help{position:fixed;left:18px;top:18px;font-size:12px;color:var(--faint);z-index:10}
+.lightbox{position:fixed;inset:0;background:rgba(10,20,30,.85);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
+.lightbox img{max-width:92vw;max-height:92vh;background:#fff;border-radius:6px}
+.print-only{display:none}
+
+@media (max-width:900px){
+  .slide{padding:64px 20px 40px}
+  h1{font-size:36px} h2{font-size:26px}
+  .grid2,.grid3,.ix,.vis,.certs,.title-grid,.close,.plan,.show,.links,.media{grid-template-columns:1fr}
+  .jr{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr}.tl:before{display:none}
+  .pipe{grid-template-columns:1fr}.arrowrow{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .help{display:none}
+}
+
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html{scroll-snap-type:none}
+  body{font-size:20px}
+  .slide{width:1280px;height:720px;min-height:0;overflow:hidden;break-after:page;page-break-after:always;border:0;padding:40px 60px 44px;justify-content:center}
+  .nav,.progress,.help,.notes,.controls,.no-print,.lightbox{display:none!important}
+  .ph:not(.filled){display:none!important}
+  .print-only{display:block}
+  .jgrid.print-only{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .jgrid figure{margin:0}.jgrid img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#fff;border-radius:6px;border:1px solid var(--rule)}
+  .jgrid .yr{font-size:12px;font-weight:700;color:var(--accent);margin-top:8px}.jgrid .nm{font-size:16px;font-weight:700;line-height:1.2}
+  .jgrid p{font-size:13.5px;color:var(--muted);margin:4px 0 0;line-height:1.35}
+  .jr{margin-bottom:10px}.jr .jst{opacity:1!important}.jr{display:none}
+  .tl .st:before{background:var(--accent)}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="nav no-print" aria-label="Presentation controls">
+  <button id="prev" title="Previous (←)">‹</button>
+  <span id="count">1 / 4</span>
+  <button id="next" title="Next (→)">›</button>
+  <a class="btn" href="Yaolin_Ge_CERN_SY-BI_presentation.pdf" title="PDF version" style="padding:3px 9px;font-size:13px;text-decoration:none">PDF</a>
+</div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<section class="slide center" id="s1">
+ <div class="inner">
+  <p class="kicker">CERN · SY-BI Software section · Panel interview · 9 December 2026</p>
+  <h1>Real-time sensor data<br>to decision under uncertainty</h1>
+  <div class="rule" style="margin-top:26px"></div>
+  <p class="who">Yaolin Ge, PhD</p>
+  <p class="who-sub">Software Engineer at Sandvik Coromant, Trondheim, Norway</p>
+ </div>
+ <div class="brand">YAOLIN GE · SY-BI-SW-2026-175-LD</div><div class="pg">1</div>
+</section>
+
+<section class="slide" id="s2">
+ <div class="inner">
+  <p class="kicker">Who I am</p>
+  <h2>Five steps, one thread: from a signal to a decision</h2>
+  <div class="jr" id="jr"></div>
+  <div class="show no-print" id="show" aria-live="polite"></div>
+  <div class="jgrid print-only" id="jgrid"></div>
+ </div>
+ <div class="brand">YAOLIN GE · WHO I AM</div><div class="pg">2</div>
+</section>
+
+<section class="slide" id="s3">
+ <div class="inner">
+  <p class="kicker">Why my work maps to beam instrumentation</p>
+  <h2>A different machine, the same shape of problem</h2>
+  <p class="lede">A sensor in a cutting tool or an instrument on the beam: the data must be interpreted while it is still useful.</p>
+  <div class="pipe" id="pipe">
+   <div class="row">
+    <div class="lab">Sandvik</div>
+    <div class="box" data-c="0"><b>Sense</b>Strain gauges, accelerometers in the tool</div>
+    <div class="box" data-c="1"><b>Acquire</b>Wireless acquisition hardware, edge PC</div>
+    <div class="box" data-c="2"><b>Real-time</b>Deterministic streams, &lt;16 ms frames</div>
+    <div class="box" data-c="3"><b>Interpret</b>Streaming fault detector, ONNX models</div>
+    <div class="box" data-c="4"><b>Act</b>Operator UI, reports, GPU trace viewer</div>
+   </div>
+   <div class="arrowrow"><span>⇅</span><span>⇅</span><span>⇅</span><span>⇅</span><span>⇅</span></div>
+   <div class="row cern">
+    <div class="lab">CERN BI</div>
+    <div class="box" data-c="0"><b>Sense</b>BPMs, BLMs, cameras, profile monitors</div>
+    <div class="box" data-c="1"><b>Acquire</b>Digitisers, MPSoC / RFSoC boards</div>
+    <div class="box" data-c="2"><b>Real-time</b>FESA C++ classes on timing events</div>
+    <div class="box" data-c="3"><b>Interpret</b>Expert apps, ML diagnostics (e.g. faulty BPMs)</div>
+    <div class="box" data-c="4"><b>Act</b>Operators, physicists, logging (NXCALS)</div>
+   </div>
+  </div>
+  <p class="small" style="margin-top:18px">What transfers directly: thinking in latency budgets, fixed buffers and causal algorithms; and making the Python world and the real-time world read the data the same way.</p>
+ </div>
+ <div class="brand">YAOLIN GE · MAPPING</div><div class="pg">3</div>
+</section>
+
+<section class="slide" id="s10">
+ <div class="inner">
+  <p class="kicker">Fit and first six months</p>
+  <h2>What I bring, and what I would do first</h2>
+  <div class="rule"></div>
+  <div class="grid2" style="gap:44px">
+   <div>
+    <p class="sub">Day one</p>
+    <ul class="lessons">
+     <li><b>Real-time discipline:</b> live streams on acquisition hardware, fixed buffers, latency measured.</li>
+     <li><b>Applied ML:</b> anomaly detection, predictive maintenance and fault diagnosis.</li>
+     <li><b>Across languages and platforms:</b> Python, C++ and C# on Linux, macOS and Windows.</li>
+     <li><b>New tools, well adopted:</b> AI-assisted development with Claude and Copilot; mentored juniors.</li>
+    </ul>
+   </div>
+   <div>
+    <p class="sub">First six months</p>
+    <ul class="lessons">
+     <li><b>Learn</b> one instrument end to end: FESA, timing, acquisition. Ship a first small fix.</li>
+     <li><b>Own</b> one component, such as camera or acquisition integration, with tests and latency histograms.</li>
+     <li><b>Improve</b> diagnostics: a causal, explainable detector in one instrument's data path.</li>
+    </ul>
+   </div>
+  </div>
+  <div class="beyond"><p class="sub">Beyond work</p>
+   <div class="life">
+    <figure><img src="media/life-bike.jpg" alt="Cycling from Trondheim to Oslo"><figcaption>Trondheim → Oslo by bike</figcaption></figure>
+    <figure><img src="media/life-snow.jpg" alt="In the snow on a ski tour"><figcaption>Ski touring</figcaption></figure>
+    <figure><img src="media/life-tkd.jpg" alt="Taekwondo board breaking" style="object-position:50% 40%"><figcaption>Taekwondo (photo: Knut Buer)</figcaption></figure>
+    <figure><img src="media/life-crossfit.jpg" alt="CrossFit training"><figcaption>CrossFit (photo: photobyminh)</figcaption></figure>
+    <p><b>A fast learner:</b> each step of this path began in a field that was new to me.<br><b>Languages:</b> English, Norwegian, Mandarin; French in progress.</p>
+   </div>
+  </div>
+  <div class="close" style="margin-top:14px;grid-template-columns:1fr 220px">
+   <blockquote class="quote">I have looked up at the night sky since I was a child. Joining the team is a chance to realise my dream of exploring the universe through cutting-edge technology.</blockquote>
+   <div class="qr-cap" style="font-size:14px;text-align:right">geyaolin@gmail.com<br>yaolinge.github.io/cern</div>
+  </div>
+ </div>
+ <div class="brand">YAOLIN GE · THANK YOU</div><div class="pg">4</div>
+</section>
+
+<!-- appendix: after the close; A4 (live camera) is not in the PDF -->
+<section class="slide backup" id="a1">
+ <div class="inner">
+  <p class="kicker">Appendix A · Demos and references</p>
+  <h2>Demos, videos and references</h2>
+  <div class="rule"></div>
+  <div class="links">
+   <div><p class="sub">Live demos</p>
+    <a href="https://yaolinge.github.io/cern/#a2">Streaming fault detector<span>score → gate → persistence, inject faults live</span></a>
+    <a href="https://yaolinge.github.io/cern/#a4">Camera demo: hands and face<span>in-browser models, latency histogram</span></a>
+    <a href="https://yaolinge.github.io/cern/hands/">Hand-tracking app<span>gestures with live FPS and inference time</span></a>
+   </div>
+   <div><p class="sub">Videos</p>
+    <a href="https://youtu.be/kmty0bGUTb8">PKU: OpenPose to 3D skeleton<span>real-time motion capture, 2019</span></a>
+    <a href="https://youtu.be/LG3HtLOEfPs">PKU: skeleton to humanoid robot<span>motion mapping, live</span></a>
+    <a href="https://youtu.be/q91gCQDZFi0">PhD: AUV field experiment<span>Trondheimsfjorden</span></a>
+   </div>
+   <div><p class="sub">Work and evidence</p>
+    <a href="https://yaolinge.com/playground/mascot">Ocean-sampling simulator<span>PhD planner rebuilt in the browser</span></a>
+    <a href="https://github.com/YaolinGe/phd">PhD repository<span>code and defence presentation</span></a>
+    <a href="https://yaolinge.github.io/cern/#a3">C++ certificates<span>NCRE Level 2 C++, NVIDIA CUDA C/C++</span></a>
+    <a href="https://yaolinge.com">Portfolio<span>yaolinge.com</span></a>
+   </div>
+  </div>
+ </div>
+ <div class="brand">YAOLIN GE · APPENDIX</div><div class="pg">A</div>
+</section>
+
+<section class="slide backup" id="a2">
+ <div class="inner">
+  <p class="kicker">Appendix B · Live demo · synthetic data</p>
+  <h2>A streaming fault detector you can explain</h2>
+  <div class="grid2" style="grid-template-columns:1.25fr 1fr">
+   <div class="demo">
+    <div class="stages"><span class="s">Score</span><span class="a">→</span><span class="s">Gate</span><span class="a">→</span><span class="s">Persistence</span><span class="tiny" style="margin-left:auto">live demo, simplified: z-score, threshold, persistence</span></div>
+    <canvas id="det" width="1200" height="330" aria-label="Streaming signal with anomaly score and alarms"></canvas>
+    <div class="controls">
+     <button class="primary" id="d-fault">Inject fault</button>
+     <button id="d-spike">Inject spike</button>
+     <button id="d-auto" aria-pressed="true">Auto</button>
+     <label>k <input type="range" id="d-k" min="2" max="8" step="0.5" value="4"> <span id="d-kv">4.0</span></label>
+     <label>persist <input type="range" id="d-p" min="1" max="8" value="3"> <span id="d-pv">3</span></label>
+    </div>
+    <div class="meter">
+     <div><b id="m-caught">0/0</b><span>faults caught</span></div>
+     <div><b id="m-false">0</b><span>false alarms</span></div>
+     <div class="no-print"><b id="m-frame">–</b><span>frame p50 / p99 (ms)</span></div>
+     <div class="no-print"><b id="m-rate">–</b><span>detector cost, ns / sample (JS)</span></div>
+    </div>
+    <p class="print-only tiny" style="margin:8px 0 0">Try it live: <a href="https://yaolinge.github.io/cern/#a2">yaolinge.github.io/cern/#a2</a></p>
+   </div>
+   <div>
+    <ul class="lessons">
+     <li><b>Simpler beats deeper.</b> A causal score, a gate and a persistence rule are easy to explain, test and tune.</li>
+     <li><b>Every channel must earn its place.</b> More inputs can narrow the margin between normal and fault.</li>
+     <li><b>One source of truth.</b> Thresholds are exported by the analysis pipeline into the runtime, never retyped.</li>
+     <li><b>Try it:</b> inject a fault or a spike, change k and persistence, and watch caught faults against false alarms.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ <div class="brand">YAOLIN GE · APPENDIX · DETECTOR DEMO</div><div class="pg">B</div>
+</section>
+
+<section class="slide backup" id="a3">
+ <div class="inner">
+  <p class="kicker">Appendix C · C++ · trained early, used where it counts</p>
+  <h2>C++: training and use</h2>
+  <div class="certs">
+   <div class="cert">
+    <img src="img/ncre-cpp-2016-redacted.jpg" alt="National Computer Rank Examination, Level 2 certificate, C++ Programming, 2016, grade Excellent (identifiers redacted)" data-zoom>
+    <table class="tr">
+     <tr><td>Certificate</td><td>National Computer Rank Examination (NCRE), <b>Level 2 · C++ Programming</b> <span class="zh">全国计算机等级考试 二级 C++语言程序设计</span></td></tr>
+     <tr><td>Result</td><td><b>Excellent</b>, the top grade band <span class="zh">成绩：优秀</span> · March 2016</td></tr>
+     <tr><td>Issuer</td><td>National Education Examinations Authority, Ministry of Education of China <span class="zh">教育部考试中心</span></td></tr>
+     <tr><td>Note</td><td class="tiny">National ID number redacted; examination and certificate numbers shown for verification.</td></tr>
+    </table>
+   </div>
+   <div>
+    <div class="cert"><img src="img/nvidia-dli-cuda-cpp-2024.png" alt="NVIDIA Deep Learning Institute certificate: Getting Started with Accelerated Computing in CUDA C/C++, November 2024" data-zoom style="max-height:200px;object-fit:cover;object-position:top"></div>
+    <p class="small" style="margin:6px 0 12px">NVIDIA DLI · <b>Accelerated Computing in CUDA C/C++</b> · Nov 2024 · <a href="https://learn.nvidia.com/certificates?id=fVpulgXIT7e-D7IpHvRYlw">verify</a></p>
+    <ul class="lessons">
+     <li><b>Used:</b> C on a PIC32 microcontroller (MSc beacon); parallel C++ with MPI, OpenMP and CUDA for agent simulations on the IDUN cluster (PhD); WebAssembly and graphics prototypes at work; modern C++ and OpenGL in my own time.</li>
+     <li><b>Current focus:</b> daily work is in C# and Python; modern C++17/20 and real-time practice are being deepened now, with FESA as the first priority.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ <div class="brand">YAOLIN GE · APPENDIX · C++ EVIDENCE</div><div class="pg">C</div>
+</section>
+
+<section class="slide backup no-print" id="a4">
+ <div class="inner">
+  <p class="kicker">Appendix D · Demo · vision at the edge, measured</p>
+  <h2>A camera, a model, and the numbers that matter</h2>
+  <div class="vis">
+   <div class="print-only">
+    <svg viewBox="0 0 400 300" style="width:100%;background:#0F1E2E;border-radius:8px;display:block" aria-label="Illustration of 21 hand landmarks">
+     <g id="hand-ill" stroke="#7CC4FF" stroke-width="4" stroke-linecap="round" fill="none"></g>
+     <text x="16" y="284" fill="#B8C7D6" font-size="12" font-family="Helvetica, Arial">Illustration: the 21 hand landmarks the model tracks per frame</text>
+    </svg>
+   </div>
+   <div class="no-print">
+    <div class="cam" id="cam">
+     <video id="vid" playsinline muted></video>
+     <canvas id="ov"></canvas>
+     <div class="msg" id="cam-msg">Press <b>&nbsp;Start camera&nbsp;</b>. Everything runs in this browser: no frame leaves the device.</div>
+    </div>
+    <div class="controls no-print">
+     <button class="primary" id="v-start">Start camera</button>
+     <div class="seg" id="v-task"><button data-t="hands" aria-pressed="true">Hands</button><button data-t="face" aria-pressed="false">Face expression</button></div>
+     <a class="btn" href="hands/" style="text-decoration:none">Full hand-tracking app ↗</a>
+    </div>
+   </div>
+   <div>
+    <ul class="lessons print-only">
+     <li><b>Live in the browser:</b> webcam → MediaPipe hand or face landmarker → overlay.</li>
+     <li><b>Measured on screen:</b> frames per second, inference p50 / p95, model load time, and a histogram against the 16.7 ms frame budget.</li>
+     <li><b>Based on my hand-tracking app</b> (Vue 3, TypeScript): gesture recognition with live FPS and inference-time sparklines.</li>
+     <li><b>Engineering choices:</b> WebAssembly + GPU delegate with CPU fallback; models and runtime self-hosted, so it works offline.</li>
+    </ul>
+    <div class="meter no-print" style="grid-template-columns:repeat(2,1fr);margin-top:0">
+     <div><b id="v-fps">–</b><span>frames / s</span></div>
+     <div><b id="v-inf">–</b><span>inference p50 / p95 (ms)</span></div>
+     <div><b id="v-load">–</b><span>model load (ms)</span></div>
+     <div><b id="v-out">–</b><span id="v-outl">hands · fingers up</span></div>
+    </div>
+    <svg id="v-hist" class="no-print" viewBox="0 0 400 120" style="width:100%;margin-top:10px" aria-label="Inference time histogram"></svg>
+    <div class="expr" id="v-expr" style="display:none"></div>
+    <p class="small no-print" style="margin-top:10px">MediaPipe models compiled to WebAssembly, GPU delegate where available, all files self-hosted. The same habit as at work: an inference-time histogram next to every model, because the average hides the frame you drop.</p>
+    <div class="print-only small" style="margin-top:8px"><b>Try it live:</b> yaolinge.github.io/cern#a4</div>
+   </div>
+  </div>
+ </div>
+ <div class="brand">YAOLIN GE · APPENDIX · EDGE VISION</div><div class="pg">D</div>
+</section>
+
+<script>
+/* ── evidence: put files in /cern/media/ and fill in the names ─────────── */
+const EVIDENCE = {
+  "phd-field": "",   // e.g. "media/auv-field.jpg"
+  "renderer":  "",   // e.g. "media/trace-viewer.gif"  (anonymised)
+  "cuda":      "",   // e.g. "media/cuda-kernel.png"
+};
+document.querySelectorAll("[data-evidence]").forEach(f => {
+  const src = EVIDENCE[f.dataset.evidence]; if (!src) return;
+  const el = /\.(mp4|webm|mov)$/i.test(src) ? Object.assign(document.createElement("video"), {src, autoplay:true, loop:true, muted:true, playsInline:true}) : Object.assign(document.createElement("img"), {src, alt:f.textContent.trim()});
+  f.replaceChildren(el); f.classList.add("filled");
+});
+
+
+/* ── navigation, progress, timer, notes ─────────────────────────────── */
+const slides = [...document.querySelectorAll(".slide:not(.print-only)")];
+let cur = 0;
+const count = document.getElementById("count"), prog = document.getElementById("progress");
+function go(i){ cur = Math.max(0, Math.min(slides.length-1, i)); (slides[cur].closest(".sw") || slides[cur]).scrollIntoView({behavior:"smooth"}); }
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .5){ cur = slides.indexOf(e.target); const nMain = slides.filter(x => !x.classList.contains("backup")).length; count.textContent = e.target.classList.contains("backup") ? "Appendix" : `${cur+1} / ${nMain}`; prog.style.width = `${Math.min(1,(cur+1)/nMain)*100}%`; history.replaceState(null, "", "#"+e.target.id); } }), {threshold:[.5]});
+slides.forEach(s => io.observe(s));
+document.getElementById("prev").onclick = () => go(cur-1);
+document.getElementById("next").onclick = () => go(cur+1);
+addEventListener("keydown", e => {
+  if (e.target.closest("input,textarea")) return;
+  if (["ArrowRight","ArrowDown","PageDown"," "].includes(e.key)){ e.preventDefault(); if (!(slides[cur].id === "s2" && window.journeyStep?.(1))) go(cur+1); }
+  else if (["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){ e.preventDefault(); if (!(slides[cur].id === "s2" && window.journeyStep?.(-1))) go(cur-1); }
+  else if (e.key === "Home") go(0); else if (e.key === "End") go(slides.length-1);
+});
+const lb = document.getElementById("lightbox");
+document.querySelectorAll("[data-zoom]").forEach(img => img.onclick = () => { lb.querySelector("img").src = img.src; lb.style.display = "flex"; });
+lb.onclick = () => lb.style.display = "none";
+
+/* ── slide 7 print: hand landmark illustration ─────────────────────── */
+(() => {
+  const P = [[200,262],[160,240],[132,212],[116,184],[104,160],[168,170],[164,130],[161,102],[159,78],[200,166],[200,122],[200,92],[200,66],[230,172],[234,132],[237,105],[239,82],[258,184],[268,154],[274,134],[279,114]];
+  const C = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[0,17],[17,18],[18,19],[19,20]];
+  const g = document.getElementById("hand-ill");
+  g.innerHTML = C.map(([a,b]) => `<line x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join("") + P.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#fff" stroke="none"/>`).join("");
+})();
+
+/* ── beacon demo (MSc): classic script, no modules ── */
+const Beacon = (() => {
+// Receiver chain of the underwater beacon (MSc thesis, KTH), scaled down for a live demo:
+// sample at 160 kHz -> baseband at the request channel -> integrate and dump to 5 kHz
+// -> matched filter (coherent sum over the pulse length) -> cell-averaging CFAR.
+const FS = 160000, F0 = 47000, DEC = 32, FD = FS / DEC, PULSE = 0.004, C = 1500;
+const LREF = Math.round(PULSE * FD);                // 20 decimated samples
+const NTRAIN = 80, GUARD = 4, PFA = 1e-8;
+const ALPHA = NTRAIN * (Math.pow(PFA, -1 / NTRAIN) - 1);
+
+let seed = 12345;
+const rand = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+const gauss = () => { let u = 0; while (!u) u = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand()); };
+
+// waveform of a transmitted signal at time tau since its start
+function wave(kind, tau) {
+  if (kind === "click") return tau < 0.0001 ? 6 : 0;
+  if (tau < 0 || tau > PULSE) return 0;
+  const a = 1.4;
+  if (kind === "request" || kind === "reply") return a * Math.cos(2 * Math.PI * (kind === "reply" ? 60000 : F0) * tau);
+  if (kind === "wrong") return a * Math.cos(2 * Math.PI * 40000 * tau);
+  if (kind === "chirp") { const f1 = 40000, k = 20000 / PULSE; return a * Math.cos(2 * Math.PI * (f1 * tau + 0.5 * k * tau * tau)); }
+  return 0;
+}
+
+function makeReceiver() {
+  let n = 0, accI = 0, accQ = 0;
+  const zI = [], zQ = [], pw = [], th = [];
+  return {
+    zI, zQ, pw, th,
+    // push one raw sample; returns {power, threshold, detect} on each decimated sample, else null
+    push(x) {
+      const ph = 2 * Math.PI * F0 * n / FS; accI += x * Math.cos(ph); accQ -= x * Math.sin(ph); n++;
+      if (n % DEC) return null;
+      zI.push(accI / DEC); zQ.push(accQ / DEC); accI = accQ = 0;
+      const k = zI.length; let sI = 0, sQ = 0;
+      for (let i = Math.max(0, k - LREF); i < k; i++) { sI += zI[i]; sQ += zQ[i]; }
+      const p = sI * sI + sQ * sQ; pw.push(p);
+      const lo = k - 1 - LREF - GUARD - NTRAIN, hi = k - 1 - LREF - GUARD;
+      let noise = 0, cnt = 0; for (let i = Math.max(0, lo); i < hi; i++) { noise += pw[i]; cnt++; }
+      const t = cnt >= NTRAIN ? ALPHA * noise / cnt : Infinity; th.push(t);
+      if (zI.length > 4000) { zI.splice(0, 2000); zQ.splice(0, 2000); pw.splice(0, 2000); th.splice(0, 2000); }
+      return { power: p, threshold: t, detect: p > t };
+    },
+  };
+}
+
+// Animated underwater ranging: the vehicle pings, the beacon listens continuously and
+// replies only to the right signal, the vehicle turns time of flight into range.
+
+const KINDS = {
+  request: { label: "Request, 47 kHz", color: "#00539C" },
+  wrong:   { label: "Wrong channel, 40 kHz", color: "#7A8591" },
+  chirp:   { label: "Chirp, 40–60 kHz", color: "#8E44AD" },
+  click:   { label: "Click (impulsive noise)", color: "#1A1A1A" },
+  reply:   { label: "Reply (other channel)", color: "#E67E22" },
+};
+const TURN = 0.020, LAG = 0.0011;        // beacon turnaround, calibrated detector delay
+
+function mountBeacon(root) {
+  root.innerHTML = `
+    <canvas class="bcv" width="1100" height="560" style="width:100%;display:block;border-radius:8px;background:#fff;border:1px solid var(--rule)"></canvas>
+    <div class="vivui">
+      ${["request", "wrong", "chirp", "click"].map(k => `<button data-send="${k}"${k === "request" ? ' class="primary"' : ""}>${KINDS[k].label}</button>`).join("")}
+      <label>Distance <input type="range" min="10" max="200" step="5" value="80" data-k="d"> <b data-o="d">80 m</b></label>
+    </div>
+    <div class="vivout">
+      <div><b data-o="tof">–</b><span>time of flight</span></div>
+      <div><b data-o="rng">–</b><span>range estimate</span></div>
+      <div><b data-o="err">–</b><span>error vs true range</span></div>
+      <div><b data-o="st">listening</b><span>beacon state</span></div>
+    </div>`;
+  let alive = true;
+  const $ = s => root.querySelector(s) || document.createElement("i"), cv = $(".bcv"), g = cv.getContext("2d");
+  let d = 80, t = 0, raf = 0, rx = makeReceiver(), lastDet = -1, pending = [], emissions = [], dets = [], status = "listening";
+  const raw = new Float32Array(Math.round(0.02 * FS)); let rawI = 0;
+  const hist = []; // {t, r: alpha*p/threshold}
+  const exch = { tx: null, done: true };
+
+  $('[data-k="d"]').oninput = e => { d = +e.target.value; $('[data-o="d"]').textContent = d + " m"; };
+  root.querySelectorAll("[data-send]").forEach(b => b.onclick = () => send(b.dataset.send));
+  function send(kind) {
+    emissions.push({ kind, src: "veh", t0: t, d });
+    if (kind === "request") { exch.tx = t; exch.done = false; $('[data-o="tof"]').textContent = "…"; $('[data-o="rng"]').textContent = "…"; $('[data-o="err"]').textContent = "…"; }
+    pending.push({ kind, t0: t, d, decided: false });
+  }
+
+  const amp = dd => Math.pow(60 / Math.max(dd, 60), 0.3);
+  function step(dtSim) {
+    const n = Math.round(dtSim * FS);
+    for (let i = 0; i < n; i++) {
+      t += 1 / FS;
+      let x = gauss();
+      for (const e of emissions) if (e.src === "veh") x += amp(e.d) * wave(e.kind, t - e.t0 - e.d / C);
+      raw[rawI++ % raw.length] = x;
+      const o = rx.push(x);
+      if (o) {
+        hist.push({ t, r: isFinite(o.threshold) ? ALPHA * o.power / o.threshold : 0 }); if (hist.length > 900) hist.shift();
+        if (o.detect && t - lastDet > 0.03) {
+          lastDet = t; dets.push(t);
+          const src = pending.find(p => !p.decided && t >= p.t0 + p.d / C);
+          if (src) src.decided = true;
+          emissions.push({ kind: "reply", src: "bea", t0: t + TURN, d });
+          status = "match → reply in 20 ms";
+        }
+      }
+    }
+    for (const p of pending) if (!p.decided && t > p.t0 + p.d / C + PULSE + 0.01) { p.decided = true; status = `ignored: ${KINDS[p.kind].label.toLowerCase()}`; }
+    pending = pending.filter(p => !p.decided || t < p.t0 + 1);
+    // vehicle hears the reply
+    for (const e of emissions) if (e.kind === "reply" && !e.heard && t >= e.t0 + e.d / C + LAG + 0.0003 * gauss()) {
+      e.heard = true;
+      if (!exch.done && exch.tx != null) {
+        const tof = t - exch.tx, est = C * (tof - TURN - 2 * LAG) / 2;
+        $('[data-o="tof"]').textContent = (tof * 1000).toFixed(1) + " ms";
+        $('[data-o="rng"]').textContent = est.toFixed(2) + " m";
+        $('[data-o="err"]').textContent = (est - e.d >= 0 ? "+" : "") + (est - e.d).toFixed(2) + " m";
+        exch.done = true; status = "listening";
+      }
+    }
+    emissions = emissions.filter(e => t - e.t0 < 2 * e.d / C + 0.2);
+  }
+
+  function draw() {
+    const W = cv.width, sceneH = 300, x0 = 110, scale = (W - 220) / 200, xb = x0 + d * scale, yv = 150, yb = 236;
+    g.clearRect(0, 0, W, cv.height);
+    const grd = g.createLinearGradient(0, 30, 0, sceneH); grd.addColorStop(0, "#D9E8F5"); grd.addColorStop(1, "#9DBBD6");
+    g.fillStyle = grd; g.fillRect(0, 30, W, sceneH - 30);
+    g.fillStyle = "#C8B994"; g.fillRect(0, 262, W, sceneH - 262);
+    g.font = "15px Helvetica, Arial, sans-serif"; g.fillStyle = "#1A1A1A"; g.fillText("surface", 10, 24);
+    // rings
+    for (const e of emissions) {
+      const ox = e.src === "veh" ? x0 : xb, oy = e.src === "veh" ? yv : yb, tau = t - e.t0;
+      if (tau < 0) continue;
+      const r = C * tau * scale; if (r > (e.d + 30) * scale) continue;
+      g.strokeStyle = KINDS[e.kind].color; g.globalAlpha = Math.max(0.15, 1 - tau * C / (e.d + 30));
+      g.lineWidth = e.kind === "click" ? 1.5 : 3;
+      g.beginPath(); g.arc(ox, oy, r, 0, 2 * Math.PI); g.stroke();
+      const r2 = r - C * PULSE * scale; if (r2 > 0 && e.kind !== "click") { g.lineWidth = 1.2; g.beginPath(); g.arc(ox, oy, r2, 0, 2 * Math.PI); g.stroke(); }
+      g.globalAlpha = 1;
+    }
+    // vehicle
+    g.fillStyle = "#E86A17"; g.beginPath(); g.ellipse(x0, yv, 52, 13, 0, 0, 2 * Math.PI); g.fill();
+    g.fillStyle = "#1A1A1A"; g.fillText("AUV", x0 - 15, yv - 22);
+    // beacon on a mooring
+    g.strokeStyle = "#4A4A4A"; g.lineWidth = 2; g.beginPath(); g.moveTo(xb, yb); g.lineTo(xb, 262); g.stroke();
+    g.fillStyle = "#00539C"; g.fillRect(xb - 9, yb - 26, 18, 40); g.fillStyle = "#1A1A1A"; g.fillText("beacon", xb - 24, yb - 34);
+    // distance bar
+    g.strokeStyle = "#1A1A1A"; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, 284); g.lineTo(xb, 284); g.stroke();
+    g.fillText(`${d} m`, (x0 + xb) / 2 - 16, 280);
+    // receiver panel
+    const py = 318; g.fillStyle = "#4A4A4A"; g.font = "14px Helvetica, Arial, sans-serif";
+    g.fillText("Beacon receiver, always on:  raw hydrophone signal (last 20 ms)", 12, py);
+    g.strokeStyle = "#9AA5B1"; g.lineWidth = 1; g.beginPath();
+    const n = raw.length, cols = W - 24;
+    for (let c = 0; c < cols; c++) {
+      let mn = 9, mx = -9; const a = Math.floor(c * n / cols), b = Math.floor((c + 1) * n / cols);
+      for (let i = a; i < b; i++) { const v = raw[(rawI + i) % n]; if (v < mn) mn = v; if (v > mx) mx = v; }
+      g.moveTo(12 + c, py + 40 - mx * 8); g.lineTo(12 + c, py + 40 - mn * 8);
+    }
+    g.stroke();
+    const my = py + 100, mh = 130;
+    g.fillStyle = "#4A4A4A"; g.fillText("Matched filter output vs CFAR threshold (last 180 ms, log scale)", 12, my - 6);
+    const ly = r => my + mh - (Math.log10(Math.max(r, 0.01)) + 2) / 5 * mh;
+    g.setLineDash([7, 5]); g.strokeStyle = "#C0392B"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(12, ly(ALPHA)); g.lineTo(W - 12, ly(ALPHA)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#C0392B"; g.fillText("CFAR threshold", W - 130, ly(ALPHA) - 6);
+    g.strokeStyle = "#00539C"; g.lineWidth = 1.8; g.beginPath();
+    const span = 0.18 * FD;
+    hist.forEach((h, i) => { const xx = 12 + (1 - (t - h.t) * FD / span) * (W - 24); const yy = ly(h.r); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); });
+    g.stroke();
+    for (const dt of dets) { const xx = 12 + (1 - (t - dt) * FD / span) * (W - 24); if (xx < 12) continue; g.strokeStyle = "#1E7F4F"; g.lineWidth = 2; g.beginPath(); g.moveTo(xx, my); g.lineTo(xx, my + mh); g.stroke(); g.fillStyle = "#1E7F4F"; g.fillText("match", xx + 4, my + 14); }
+    $('[data-o="st"]').textContent = status;
+  }
+
+  let last = performance.now();
+  function frame(now) {
+    const real = Math.min(0.05, (now - last) / 1000); last = now;
+    step(real * 0.06);                       // slow motion: 60 ms of sound per second
+    draw(); raf = requestAnimationFrame(frame);
+  }
+  step(0.05); draw(); raf = requestAnimationFrame(frame);
+  setTimeout(() => { if (alive) send("request"); }, 600);
+  return () => { alive = false; cancelAnimationFrame(raf); root.innerHTML = ""; };
+}
+
+return { mountBeacon };
+})();
+
+/* ── slide 2: journey ─────────────────────────────────────────────── */
+
+// Animated figure player: chapters (tabs) of frames that cross-fade on a timer.
+function mountPlayer(root, chapters, ms = 2600) {
+  root.innerHTML = `<div class="player">
+      <div class="ptabs">${chapters.map((c, i) => `<button data-c="${i}" aria-pressed="${!i}">${c.tab}</button>`).join("")}</div>
+      <div class="pview"></div>
+      <div class="pbar"><button class="pplay" title="Play / pause">❚❚</button><div class="pdots"></div><div class="pcap"></div></div>
+    </div>`;
+  const view = root.querySelector(".pview"), dots = root.querySelector(".pdots"), cap = root.querySelector(".pcap"), play = root.querySelector(".pplay");
+  let ch = 0, fr = 0, timer = 0, playing = true;
+  function show() {
+    const c = chapters[ch], f = c.frames[fr];
+    const el = f.html ? `<div class="phtml">${f.html}</div>` : f.video ? `<video src="${f.video}" poster="${f.poster || ""}" autoplay muted loop playsinline></video>` : `<img src="${f.src}" alt="${f.cap.replace(/<[^>]+>/g, "")}">`;
+    const layer = document.createElement("div"); layer.className = "pframe"; layer.innerHTML = el + (f.tag ? `<span class="ptag">${f.tag}</span>` : "");
+    const old = [...view.children]; old.forEach(o => o.classList.remove("on")); view.appendChild(layer); requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add("on"))); setTimeout(() => old.forEach(o => o.remove()), 650);
+    dots.innerHTML = c.frames.map((_, i) => `<i class="${i === fr ? "on" : ""}"></i>`).join("");
+    dots.querySelectorAll("i").forEach((d, i) => d.onclick = () => { fr = i; restart(); });
+    cap.innerHTML = f.cap;
+    root.querySelectorAll(".ptabs button").forEach((b, i) => b.setAttribute("aria-pressed", i === ch));
+  }
+  function next() { const c = chapters[ch]; fr = (fr + 1) % c.frames.length; show(); }
+  function restart() { clearInterval(timer); show(); const c = chapters[ch]; if (playing && c.frames.length > 1) timer = setInterval(next, c.ms || ms); }
+  root.querySelectorAll(".ptabs button").forEach(b => b.onclick = () => { ch = +b.dataset.c; fr = 0; restart(); });
+  play.onclick = () => { playing = !playing; play.textContent = playing ? "❚❚" : "▶"; restart(); };
+  restart();
+  return () => clearInterval(timer);
+}
+
+const TOOL = `<svg class="tool" viewBox="0 0 640 250" role="img" aria-label="Illustration: a turning tool with a sensor unit cutting a rotating workpiece">
+  <defs>
+    <linearGradient id="wp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D3DC"/><stop offset=".5" stop-color="#F2F5F8"/><stop offset="1" stop-color="#9AA8B5"/></linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A6773"/><stop offset="1" stop-color="#2E3740"/></linearGradient>
+  </defs>
+  <!-- workpiece, rotating -->
+  <rect x="20" y="70" width="170" height="110" fill="url(#wp)" stroke="#7A8591"/>
+  <ellipse cx="190" cy="125" rx="16" ry="55" fill="#E6EBF0" stroke="#7A8591"/>
+  <g stroke="#9AA8B5" stroke-width="2">${[0,1,2,3,4].map(i => `<line x1="${40 + i * 30}" y1="72" x2="${40 + i * 30}" y2="178"><animate attributeName="x1" values="${40 + i * 30};${70 + i * 30}" dur="0.6s" repeatCount="indefinite"/><animate attributeName="x2" values="${40 + i * 30};${70 + i * 30}" dur="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="0.6s" repeatCount="indefinite"/></line>`).join("")}</g>
+  <path d="M60 52 a40 14 0 1 1 60 0" fill="none" stroke="#7A8591" stroke-width="2" marker-end="url(#ah2)"/>
+  <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7A8591"/></marker></defs>
+  <!-- chip -->
+  <path d="M206 112 q14 -26 30 -10 q10 12 -6 18" fill="none" stroke="#B8860B" stroke-width="3"><animateTransform attributeName="transform" type="rotate" values="0 220 110;-12 220 110;0 220 110" dur="0.8s" repeatCount="indefinite"/></path>
+  <!-- tool: insert, head, shank (vibrating slightly) -->
+  <g><animateTransform attributeName="transform" type="translate" values="0 0;0 1.2;0 -1.2;0 0" dur="0.18s" repeatCount="indefinite"/>
+    <polygon points="206,125 228,108 252,125 228,142" fill="#D4A017" stroke="#8A6A00"/>
+    <polygon points="236,105 300,100 300,150 236,145 250,125" fill="url(#sh)"/>
+    <rect x="300" y="100" width="300" height="50" rx="3" fill="url(#sh)"/>
+    <!-- sensor unit -->
+    <rect x="330" y="70" width="120" height="32" rx="6" fill="#00539C"/>
+    <circle cx="438" cy="86" r="5" fill="#7CFC9A"><animate attributeName="opacity" values="1;.25;1" dur="1s" repeatCount="indefinite"/></circle>
+    <text x="345" y="91" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">SENSOR</text>
+  </g>
+  <!-- wireless -->
+  <g fill="none" stroke="#00539C" stroke-width="2.5">${[0, 1, 2].map(i => `<path d="M${470 + i * 18} ${60 - i * 10} a${18 + i * 16} ${18 + i * 16} 0 0 1 0 ${44 + i * 20}" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.5s" begin="${i * 0.3}s" repeatCount="indefinite"/></path>`).join("")}</g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#4A4A4A">
+    <text x="228" y="168" text-anchor="middle">insert</text>
+    <text x="390" y="62" text-anchor="middle">force · vibration · in-cut</text>
+    <text x="540" y="40">wireless, live</text>
+    <text x="20" y="205">workpiece, rotating</text>
+    <text x="300" y="178">tool holder</text>
+  </g>
+  <text x="20" y="240" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#7A8591">Generic illustration of a sensor-equipped turning tool (not a product drawing).</text>
+</svg>`;
+
+const FLOW = `<svg class="flow" viewBox="0 0 640 112" role="img" aria-label="Data flow: tool sensors to real-time stream to anomaly detection to operator and machine control">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#00539C"/></marker></defs>
+  <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    ${[["Sensors","in the tool",0],["Stream","< 16 ms frames",130],["Detector","score → gate → persist",260],["Operator","live view, alert",400],["Machine","protective action",520]].map(([a,b,x]) =>
+      `<rect x="${x}" y="22" width="${x >= 400 ? 112 : 112}" height="62" rx="8" fill="${x >= 400 ? "#E8F0F8" : "#F5F8FB"}" stroke="#B9CFE6"/><text x="${x+56}" y="49" font-size="13.5" font-weight="700" fill="#1A1A1A">${a}</text><text x="${x+56}" y="68" font-size="10.5" fill="#4A4A4A">${b}</text>`).join("")}
+    ${[112,242,372].map(x => `<line x1="${x}" y1="53" x2="${x+16}" y2="53" stroke="#00539C" stroke-width="2" marker-end="url(#ah)"/>`).join("")}
+    <line x1="512" y1="53" x2="518" y2="53" stroke="#00539C" stroke-width="2"/>
+  </g>
+</svg>`;
+const MONITOR = (() => {
+  const X0 = 50, X1 = 620, N = 160, ref = [], sig = [];
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5);
+  for (let i = 0; i <= N; i++) {
+    const x = X0 + (X1 - X0) * i / N, u = i / N;
+    const r = 150 - 70 * Math.min(1, u * 5) + 10 * Math.sin(u * 18) ;
+    const bump = (u > 0.66 && u < 0.78) ? -34 * Math.sin((u - 0.66) / 0.12 * Math.PI) : 0;
+    ref.push([x, r]); sig.push([x, r + 7 * rnd() + bump]);
+  }
+  const pts = a => a.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const band = pts(ref.map(([x, y]) => [x, y - 15])) + " " + pts(ref.slice().reverse().map(([x, y]) => [x, y + 15]));
+  const fx0 = X0 + (X1 - X0) * 0.675, fx1 = X0 + (X1 - X0) * 0.775;
+  return `<svg class="monitor" viewBox="0 0 640 230" role="img" aria-label="Illustration: a live signal compared against a reference band, with one flagged excursion">
+  <line x1="${X0}" y1="196" x2="${X1}" y2="196" stroke="#AAB6C2"/><line x1="${X0}" y1="20" x2="${X0}" y2="196" stroke="#AAB6C2"/>
+  <text x="${X0}" y="214" font-size="12" fill="#6B7785">time →</text><text x="${X0 + 6}" y="30" font-size="12" fill="#6B7785">signal</text>
+  <polygon points="${band}" fill="#00539C" opacity=".12"/>
+  <polyline points="${pts(ref)}" fill="none" stroke="#00539C" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>
+  <rect x="${fx0}" y="20" width="${fx1 - fx0}" height="176" fill="#D33" fill-opacity=".12" class="mflag"/>
+  <polyline class="mdraw" pathLength="1" points="${pts(sig)}" fill="none" stroke="#1F2A36" stroke-width="1.6"/>
+  <text x="${fx0 + 4}" y="36" font-size="12" font-weight="700" fill="#B22" class="mflag">flagged</text>
+  <text x="${X1 - 4}" y="${ref[N][1] - 22}" font-size="12" fill="#00539C" text-anchor="end">reference band</text>
+</svg>`;
+})();
+
+(() => {
+  const thumbs = list => `<div class="strip">${list.map(([s, c]) => `<figure><img src="${s}" alt="${c}" data-zoom><figcaption>${c}</figcaption></figure>`).join("")}</div>`;
+  const J = [
+    { yr: "2014–2018", nm: "BSc, Naval Architecture", pl: "Jiangsu University of Science and Technology · exchange, University of Strathclyde",
+      line: "The foundation: physics, mathematics, and a first program that predicts a physical system.",
+      pts: ["<b>Thesis:</b> a time-domain solver for vortex-induced vibration of deep-sea risers; it iterates the dominant frequency and the added mass until they agree.",
+            "Validated against a 90 m riser experiment (Marintek, Norway), then run on 40 load cases.",
+            "<b>Exchange:</b> University of Strathclyde, Glasgow: CFD and structural dynamics, with strong grades.",
+            "<b>First C++:</b> national exam, Level 2, top grade (2016). First prize in a mechanics competition (2017)."],
+      player: [{ tab: "From physics to result", ms: 3000, frames: [
+        { src: "media/bsc-1-physics.jpg", tag: "1 · Physics", cap: "Vortices shed alternately behind the riser; the lift force oscillates while drag stays positive." },
+        { src: "media/bsc-2-experiment.jpg", tag: "2 · Experiment", cap: "Validation case: a 90 m riser in a sheared current (Marintek experiment, 1997)." },
+        { src: "media/bsc-3-solver.jpg", tag: "3 · My solver", cap: "The solver loop (thesis figure, in Chinese): natural frequencies → dominant mode → added mass from reduced frequency → corrected frequency → repeat until it converges." },
+        { src: "media/bsc-4-validation.jpg", tag: "4 · Validation", cap: "Predicted vs measured response along the riser in shear flow: black, my model with variable added mass; red, constant added mass; blue, experiment." },
+        { src: "media/bsc-viv.png", tag: "5 · Result", cap: "Vibration envelope along the riser: constant added mass (black) and with my added-mass correction (red)." },
+      ] }],
+      short: "Physics and maths; a vibration solver for deep-sea risers, validated against experiments.", thumb: "media/bsc-1-physics.jpg" },
+    { yr: "2018–2020", nm: "MSc, Marine Technology", pl: "KTH Stockholm and NTNU Trondheim",
+      line: "GPS does not work underwater. So I built the beacon that does its job.",
+      pts: ["The vehicle pings; the beacon listens continuously, accepts only the right signal (<b>matched filter + CFAR</b>) and replies after a fixed delay. Time of flight gives range.",
+            "Written in <b>C</b> for a PIC32 microcontroller. Range error ≤&nbsp;1&nbsp;m up to 20 m; sea trials on KTH's LoLo AUV, June 2020.",
+            "<b>Try it:</b> a wrong channel, a chirp or a click gets no reply."],
+      extra: thumbs([["media/msc-board.jpg", "The beacon's control board"], ["media/msc-tank.jpg", "Water-tank test"]]),
+      beacon: true, tabs: [["Live demo", null], ["Full system", `<figure class="sysfig"><img src="media/msc-system.jpg" alt="Flow chart of the beacon and transmitter system" data-zoom><figcaption>Full system (thesis Fig. 2.25): the vehicle sends a pulse and starts a timer; the beacon detects it, waits a fixed delay and replies; the vehicle stops the timer and converts time of flight into range.</figcaption></figure>`], ["Hardware", `<figure class="sysfig"><img src="media/msc-hardware.jpg" alt="Drop node schematic and assembly" data-zoom><figcaption>The drop node: transducer, electronics and battery in a glass casing with a counterweight; assembled, depressurised and deployed (thesis Fig. 4.1).</figcaption></figure>`]], short: "An underwater ranging beacon in C: matched filter, CFAR, ≤&nbsp;1&nbsp;m error at 20 m.", thumb: "media/msc-tank.jpg" },
+    { yr: "2019", nm: "Computer vision, PKU", pl: "Peking University, AI+Art Lab, Beijing",
+      line: "My first closed loop from a camera to a moving machine.",
+      pts: ["<b>Capture:</b> OpenPose keypoints from a live camera, lifted to a 3D skeleton.",
+            "<b>Mapping:</b> the skeleton drives the joints of a humanoid robot as the dancer moves."],
+      links: [["https://youtu.be/kmty0bGUTb8", "Capture video"], ["https://youtu.be/LG3HtLOEfPs", "Robot video"]],
+      media: `<figure><img src="media/pku-capture-robot.gif" alt="Left: a dancer with OpenPose keypoints and the 3D skeleton. Right: the humanoid robot reproducing the motion."><figcaption><b>Left:</b> camera → OpenPose → 3D skeleton. <b>Right:</b> skeleton → robot joints, live.</figcaption></figure>`,
+      short: "Camera to OpenPose to 3D skeleton to a humanoid robot, in real time.", thumb: "media/pku-frame.jpg" },
+    { yr: "2020–2023", nm: "PhD, Applied Statistics", pl: "NTNU, Trondheim",
+      line: "Deciding where to measure next, under uncertainty, on the robot itself.",
+      pts: ["A Gaussian random field estimates the river plume and <b>how uncertain</b> its boundary is; each measurement updates it.",
+            "The planner runs on the AUV's secondary CPU and decides before the next waypoint, within depth, obstacle and time limits.",
+            "<b>Simulation at scale:</b> parallel C++ (MPI, OpenMP, CUDA) on the IDUN cluster ran hundreds to thousands of agents across parameter sweeps; Python for analysis.",
+            "Sea trial, 8 Sep 2022: the adaptive AUV followed the plume front; the pre-planned one could not. Five peer-reviewed papers."],
+      extra: thumbs([["media/phd-satellite.jpg", "Sentinel-2: the plume from space"], ["media/phd-auv-sea.jpg", "The AUV at sea"]]),
+      links: [["https://youtu.be/q91gCQDZFi0", "Field experiment video"]],
+      player: [
+        { tab: "Sea trial 2022", ms: 2200, frames: [0, 1, 2, 3].map(k => ({ src: `media/phd-trial-${k}.jpg`, tag: ["12:50", "13:12", "13:28", "13:53"][k], cap: "Paper III, field data: salinity at four depths as the mission runs. Left, the AUV that adapts onboard follows the front; right, the pre-planned lawnmower." })) },
+        { tab: "Long horizon, RRT*", ms: 2200, frames: [0, 20, 30, 44].map((s, k) => ({ src: `media/phd-rrt-${k}.jpg`, tag: `step ${s}`, cap: "Paper II: estimated salinity, the cost valley the planner minimises, and the probability of being inside the plume, as the AUV moves." })) },
+        { tab: "3D, one step ahead", ms: 3200, frames: [
+          { src: "media/phd-myopic3d.jpg", tag: "3D", cap: "Paper I: the planner scores candidate waypoints in 3D (yellow ones are rejected) around the plume's 3D boundary." },
+          { src: "media/phd-myopic2d.jpg", tag: "2D", cap: "Same mission, planning only in 2D: the path misses where the plume really is in depth." } ] },
+        { tab: "From the drone", frames: [{ video: "media/phd-drone.mp4", poster: "media/phd-drone.jpg", tag: "drone", cap: "The plume front in Trondheimsfjorden, seen from a drone: the line the robot has to find from underwater." }] },
+      ],
+      short: "A robot that maps a river plume with uncertainty and plans onboard where to measure next.", thumb: "media/phd-trial-3.jpg" },
+    { yr: "2023–now", nm: "Software Engineer", pl: "Sandvik Coromant, Trondheim",
+      line: "Sensors inside the cutting tool, and a decision while it cuts.",
+      pts: ["Sensor-equipped tools such as <b>CoroTurn Plus</b> stream force, vibration and chatter live, and can trigger a protective stop in the machine.",
+            "<b>My part:</b> real-time software for these streams (&lt;16 ms) and the anomaly detection on top.",
+            "<b>Stack:</b> Python and C# / .NET (ONNX Runtime, WebGL2), offline at the edge; C++ for WebAssembly and graphics prototypes, benchmarked against the existing solution."],
+      links: [["https://videos.sandvik.coromant.com/coroturn-plus-real-time-process", "CoroTurn Plus video"], ["#a2", "Detector demo"]],
+      player: [
+        { tab: "The idea", frames: [{ html: TOOL + FLOW, tag: "illustration", cap: "Generic illustration: sensors in the tool, a real-time stream, a detector, and a decision for the operator or the machine." }] },
+        { tab: "Monitoring", frames: [{ html: MONITOR, tag: "illustration", cap: "Generic illustration with synthetic data: a live signal checked against a reference band; a sustained excursion is flagged." }] },
+      ],
+      short: "Real-time multi-sensor streams from the cutting tool, with anomaly detection on top.", thumb: "" },
+  ];
+  const jr = document.getElementById("jr"), show = document.getElementById("show");
+  let at = -1, dispose = null;
+  J.forEach((st, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "jst";
+    b.innerHTML = `<div class="yr">${st.yr}</div><div class="nm">${st.nm}</div><div class="pl">${st.pl}</div>`;
+    b.onmouseenter = b.onfocus = b.onclick = () => pick(i); jr.appendChild(b);
+  });
+  function pick(i){
+    if (i === at) return; at = i; const st = J[i];
+    if (dispose) { try { dispose(); } catch {} dispose = null; }
+    jr.classList.add("focus"); [...jr.children].forEach((b, k) => b.classList.toggle("on", k === i));
+    const links = st.links ? `<div class="jl">${st.links.map(([h, t]) => `<a href="${h}"${h[0] === "#" ? "" : ' target="_blank" rel="noopener"'}>${t} ↗</a>`).join("")}</div>` : "";
+    show.innerHTML = `<div><p class="line">${st.line}</p><ul class="lessons">${st.pts.map(x => `<li>${x}</li>`).join("")}</ul>${links}${st.extra || ""}</div><div class="stage">${st.media || ""}</div>`;
+    show.classList.remove("fade"); void show.offsetWidth; show.classList.add("fade");
+    const stage = show.querySelector(".stage");
+    if (st.player) dispose = mountPlayer(stage, st.player);
+    if (st.beacon) {
+      stage.innerHTML = `<div class="ptabs">${st.tabs.map(([t], k) => `<button data-t="${k}" aria-pressed="${!k}">${t}</button>`).join("")}</div><div class="tabbody"></div>`;
+      const body = stage.querySelector(".tabbody");
+      const open = k => {
+        if (dispose) { try { dispose(); } catch {} dispose = null; }
+        stage.querySelectorAll(".ptabs button").forEach((b, j) => b.setAttribute("aria-pressed", j === k));
+        if (st.tabs[k][1] == null) dispose = Beacon.mountBeacon(body);
+        else { body.innerHTML = st.tabs[k][1]; body.querySelectorAll("[data-zoom]").forEach(img => img.onclick = () => { const lb = document.getElementById("lightbox"); lb.querySelector("img").src = img.src; lb.style.display = "flex"; }); }
+      };
+      stage.querySelectorAll(".ptabs button").forEach(b => b.onclick = () => open(+b.dataset.t));
+      open(0);
+    }
+    show.querySelectorAll("[data-zoom]").forEach(img => img.onclick = () => { const lb = document.getElementById("lightbox"); lb.querySelector("img").src = img.src; lb.style.display = "flex"; });
+  }
+  window.journeyStep = d => { const n = at + d; if (n < 0 || n >= J.length) return false; pick(n); return true; };
+  pick(0);
+  // print handout: one page per step, after the overview
+  const PRINT = [
+    ["media/bsc-4-validation.jpg", "Validation: predicted vs measured response along the 90 m riser.", "media/bsc-viv.png", "Result: vibration envelope with constant vs corrected added mass."],
+    ["media/msc-system.jpg", "The full system: beacon and transmitter logic (thesis Fig. 2.25).", "media/msc-hardware.jpg", "The drop node: schematic and assembly (thesis Fig. 4.1)."],
+    ["media/pku-frame.jpg", "Camera → OpenPose → 3D skeleton → humanoid robot, live.", null, null],
+    ["media/phd-trial-3.jpg", "Sea trial 2022: adaptive (left) vs pre-planned (right), 13:53.", "media/phd-rrt-3.jpg", "Long-horizon RRT* planner after 44 steps (Paper II)."],
+    [TOOL + FLOW, "Generic illustration: sensors in the tool, a real-time stream, a detector, a decision.", MONITOR, "Generic illustration, synthetic data: live signal against a reference band; a sustained excursion is flagged."],
+  ];
+  const after = document.getElementById("s2");
+  J.slice().reverse().forEach((st, r) => {
+    const i = J.length - 1 - r, [a, ac, b, bc] = PRINT[i];
+    const sec = document.createElement("section"); sec.className = "slide print-only pstep";
+    const fig = x => x.startsWith("<") ? `<div class="phtml">${x}</div>` : `<img src="${x}" alt="">`;
+    const imgs = `<figure>${fig(a)}<figcaption>${ac}</figcaption></figure>` + (b ? `<figure style="margin-top:10px">${fig(b)}<figcaption>${bc}</figcaption></figure>` : "");
+    const pts = st.pts.filter(x => !x.startsWith("<b>Try it"));
+    const links = (st.links || []).filter(([h]) => h[0] !== "#").map(([h, t]) => `<a href="${h}">${t}</a>`).join(" · ");
+    sec.innerHTML = `<div class="inner"><p class="kicker">Who I am · ${i + 1} of 5 · ${st.yr}</p><h2>${st.nm}</h2><p class="small" style="margin:0 0 14px">${st.pl}</p>
+      <div class="grid2" style="grid-template-columns:1fr 1.15fr;gap:34px;align-items:start"><div><p class="line" style="font-size:24px;font-weight:600;margin:0 0 14px">${st.line}</p><ul class="lessons">${pts.map(x => `<li>${x}</li>`).join("")}</ul>${links ? `<p class="tiny">Videos: ${links}</p>` : ""}</div><div class="pimgs">${imgs}</div></div></div>
+      <div class="brand">YAOLIN GE · WHO I AM</div><div class="pg">2.${i + 1}</div>`;
+    after.after(sec);
+  });
+  document.getElementById("jgrid").innerHTML = J.map(st => `<div><figure>${st.thumb ? `<img src="${st.thumb}" alt="">` : TOOL.replace('class="tool"', 'class="tool" style="width:100%;aspect-ratio:16/10;border:1px solid var(--rule);border-radius:6px;background:#fff"')}</figure><div class="yr">${st.yr}</div><div class="nm">${st.nm}</div><p>${st.short}</p></div>`).join("");
+})();
+
+/* ── slide 3: pair the pipeline stages ─────────────────────────────── */
+document.querySelectorAll("#pipe .box").forEach(b => {
+  b.onmouseenter = () => document.querySelectorAll(`#pipe .box[data-c="${b.dataset.c}"]`).forEach(x => x.classList.add("hl"));
+  b.onmouseleave = () => document.querySelectorAll("#pipe .box.hl").forEach(x => x.classList.remove("hl"));
+});
+
+/* ── slide 4: live streaming detector ──────────────────────────────── */
+class Detector {                       // line-for-line twin of interop/detector.hpp
+  constructor(w, k, p){ this.buf = new Float64Array(w); this.w = w; this.k = k; this.p = p; this.h = this.n = this.run = 0; this.s = this.s2 = 0; this.score = 0; }
+  push(x){
+    let over = false; const w = this.w;
+    if (this.n === w){
+      const m = this.s / w, v = this.s2 / w - m*m, sd = v > 1e-12 ? Math.sqrt(v) : 1e-6;
+      this.score = Math.abs(x - m) / sd; over = this.score > this.k;
+      const o = this.buf[this.h]; this.s -= o; this.s2 -= o*o;
+    } else { this.n++; this.score = 0; }
+    this.buf[this.h] = x; this.h = this.h + 1 === w ? 0 : this.h + 1; this.s += x; this.s2 += x*x;
+    this.run = over ? this.run + 1 : 0; return this.run >= this.p;
+  }
+}
+(() => {
+  const cv = document.getElementById("det"), g = cv.getContext("2d");
+  const W = cv.width, H = cv.height, N = 600, PER_FRAME = 4;
+  const det = new Detector(64, 4, 3);
+  const xs = new Float64Array(N), sc = new Float64Array(N), al = new Uint8Array(N), fl = new Uint8Array(N);
+  let t = 0, prevAlarm = false, faults = [], falseAlarms = 0, pending = [], auto = true, lastAuto = 0, autoKind = 0;
+  const frames = new Float64Array(240); let fi = 0, fcount = 0, rateT = performance.now(), rate = 0;
+  const bench = () => { const d = new Detector(64, det.k, det.p), n = 200000; let acc = 0; const a = performance.now(); for (let i = 0; i < n; i++) acc += d.push(1 + 0.05*Math.sin(i)); return (performance.now() - a) * 1e6 / n + acc*0; };
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+  const kEl = document.getElementById("d-k"), pEl = document.getElementById("d-p");
+  kEl.oninput = () => { det.k = +kEl.value; document.getElementById("d-kv").textContent = (+kEl.value).toFixed(1); };
+  pEl.oninput = () => { det.p = +pEl.value; document.getElementById("d-pv").textContent = pEl.value; };
+  const inject = kind => pending.push({kind, at: t + 20});
+  document.getElementById("d-fault").onclick = () => inject("fault");
+  document.getElementById("d-spike").onclick = () => inject("spike");
+  const ab = document.getElementById("d-auto"); ab.onclick = () => { auto = !auto; ab.setAttribute("aria-pressed", auto); };
+  function sample(){
+    let x = 1 + 0.3*Math.sin(2*Math.PI*t/900) + 0.05*gauss(), flag = 0;
+    for (const f of pending){
+      if (f.kind === "fault" && t >= f.at && t < f.at + 40){ x += 0.6; flag = 1; if (t === f.at) faults.push({start:t, end:t+40, caught:false}); }
+      if (f.kind === "spike" && (t === f.at || t === f.at + 9)){ x += 0.9; flag = 2; }
+    }
+    pending = pending.filter(f => t < f.at + 45);
+    const a = det.push(x);
+    if (a && !prevAlarm){
+      const hit = faults.find(f => t >= f.start && t <= f.end + det.p + 3);
+      if (hit) hit.caught = true; else falseAlarms++;
+    }
+    prevAlarm = a;
+    const i = t % N; xs[i] = x; sc[i] = det.score; al[i] = a; fl[i] = flag; t++;
+  }
+  function draw(){
+    g.clearRect(0, 0, W, H);
+    const top = 0, h1 = 190, h2 = 110, y2 = 210, dx = W / N;
+    // alarm shading
+    g.fillStyle = "rgba(192,57,43,.14)";
+    for (let j = 0; j < N; j++){ const i = (t + j) % N; if (al[i]) g.fillRect(j*dx, 0, dx+1, H); }
+    // signal
+    g.strokeStyle = "#00539C"; g.lineWidth = 2.2; g.beginPath();
+    for (let j = 0; j < N; j++){ const i = (t + j) % N, y = top + h1 - (xs[i] - 0.4) / 1.8 * h1; j ? g.lineTo(j*dx, y) : g.moveTo(j*dx, y); }
+    g.stroke();
+    // injected markers
+    for (let j = 0; j < N; j++){ const i = (t + j) % N; if (fl[i]){ g.fillStyle = fl[i] === 1 ? "#C0392B" : "#E67E22"; g.fillRect(j*dx, h1 + 2, dx+1, 5); } }
+    // score + threshold
+    const smax = 15, ys = s => y2 + h2 - Math.min(s, smax) / smax * h2;
+    g.strokeStyle = "#7A8591"; g.lineWidth = 1.4; g.beginPath();
+    for (let j = 0; j < N; j++){ const i = (t + j) % N, y = ys(sc[i]); j ? g.lineTo(j*dx, y) : g.moveTo(j*dx, y); }
+    g.stroke();
+    g.setLineDash([8, 6]); g.strokeStyle = "#C0392B"; g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, ys(det.k)); g.lineTo(W, ys(det.k)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#4A4A4A"; g.font = "22px Helvetica, Arial, sans-serif";
+    g.fillText("signal", 10, 26); g.fillText("score  (threshold k = " + det.k.toFixed(1) + ")", 10, y2 + 24);
+    g.strokeStyle = "#D5DEE8"; g.lineWidth = 1; g.beginPath(); g.moveTo(0, y2 - 4); g.lineTo(W, y2 - 4); g.stroke();
+  }
+  function stats(){
+    const caught = faults.filter(f => f.caught).length;
+    document.getElementById("m-caught").textContent = `${caught}/${faults.length}`;
+    document.getElementById("m-false").textContent = falseAlarms;
+    const n = Math.min(fcount, frames.length);
+    if (n > 20){ const s = [...frames.slice(0, n)].sort((a,b) => a-b);
+      document.getElementById("m-frame").textContent = `${s[n>>1].toFixed(2)} / ${s[Math.floor(n*.99)].toFixed(2)}`; }
+    document.getElementById("m-rate").textContent = rate ? rate.toFixed(1) : "–";
+  }
+  let visible = true;
+  new IntersectionObserver(es => visible = es[0].isIntersecting).observe(cv);
+  function loop(now){
+    if (visible || matchMedia("print").matches){
+      const a = performance.now();
+      if (auto && now - lastAuto > 2600){ inject(autoKind++ % 2 ? "spike" : "fault"); lastAuto = now; }
+      for (let k = 0; k < PER_FRAME; k++) sample();
+      draw();
+      frames[fi++ % frames.length] = performance.now() - a; fcount++;
+      if (now - rateT > 1000){ if (!rate || fcount % 5 === 0) rate = bench(); rateT = now; stats(); }
+    }
+    requestAnimationFrame(loop);
+  }
+  // warm start so the first view (and the PDF) already shows a caught fault and a suppressed spike
+  for (let k = 0; k < 400; k++) sample(); inject("fault"); for (let k = 0; k < 240; k++) sample(); inject("spike"); for (let k = 0; k < 250; k++) sample();
+  draw(); stats(); requestAnimationFrame(loop);
+})();
+
+
+/* ── wrap each on-screen slide in a 16:9 stage that scales to the window ── */
+(() => {
+  document.querySelectorAll("section.slide:not(.print-only)").forEach(sec => { const w = document.createElement("div"); w.className = "sw"; sec.before(w); w.appendChild(sec); });
+  const fit = () => document.documentElement.style.setProperty("--k", Math.min(innerWidth / 1280, innerHeight / 720).toFixed(4));
+  addEventListener("resize", fit); fit();
+})();
+</script>
+
+<!-- slide 7: in-browser vision, MediaPipe self-hosted -->
+<script type="module">
+const $ = id => document.getElementById(id);
+const vid = $("vid"), ov = $("ov"), msg = $("cam-msg"), startBtn = $("v-start");
+let task = "hands", running = false, stream = null, vision = null;
+const models = {}, lat = [], fpsT = [];
+document.querySelectorAll("#v-task button").forEach(b => b.onclick = () => {
+  task = b.dataset.t; document.querySelectorAll("#v-task button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("v-outl").textContent = task === "hands" ? "hands · fingers up" : "faces · top cue"; $("v-expr").style.display = task === "face" ? "grid" : "none";
+  lat.length = 0; if (running) ensure(task).catch(fail);
+});
+function fail(e){ console.error(e); msg.style.display = "flex"; msg.textContent = "Could not start: " + (e.message || e); startBtn.disabled = false; startBtn.textContent = "Start camera"; running = false; }
+async function ensure(t){
+  if (models[t]) return models[t];
+  vision ??= await import("./vendor/vision_bundle.mjs");
+  const fileset = await vision.FilesetResolver.forVisionTasks(new URL("vendor", location.href).href.replace(/\/$/, ""));
+  const t0 = performance.now();
+  const make = delegate => t === "hands"
+    ? vision.HandLandmarker.createFromOptions(fileset, {baseOptions:{modelAssetPath:"vendor/hand_landmarker.task", delegate}, runningMode:"VIDEO", numHands:2})
+    : vision.FaceLandmarker.createFromOptions(fileset, {baseOptions:{modelAssetPath:"vendor/face_landmarker.task", delegate}, runningMode:"VIDEO", numFaces:1, outputFaceBlendshapes:true});
+  try { models[t] = await make("GPU"); } catch { models[t] = await make("CPU"); }
+  $("v-load").textContent = Math.round(performance.now() - t0).toLocaleString("en");
+  return models[t];
+}
+startBtn.onclick = async () => {
+  if (running){ running = false; stream?.getTracks().forEach(tr => tr.stop()); startBtn.textContent = "Start camera"; msg.style.display = "flex"; msg.textContent = "Stopped."; return; }
+  startBtn.disabled = true; startBtn.textContent = "Loading…"; msg.textContent = "Loading model and camera…";
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video:{width:640, height:480, facingMode:"user"}, audio:false});
+    vid.srcObject = stream; await vid.play(); await ensure(task);
+    running = true; msg.style.display = "none"; startBtn.disabled = false; startBtn.textContent = "Stop"; requestAnimationFrame(loop);
+  } catch (e){ fail(e); }
+};
+const fingersUp = lm => {
+  let n = 0; [[8,6],[12,10],[16,14],[20,18]].forEach(([tip, pip]) => { if (lm[tip].y < lm[pip].y) n++; });
+  if (Math.abs(lm[4].x - lm[17].x) > Math.abs(lm[3].x - lm[17].x) + 0.02) n++;
+  return n;
+};
+const CUES = [["Smile", c => (c.mouthSmileLeft + c.mouthSmileRight) / 2], ["Surprise", c => (c.jawOpen + c.browInnerUp) / 2], ["Frown", c => (c.browDownLeft + c.browDownRight) / 2], ["Blink", c => (c.eyeBlinkLeft + c.eyeBlinkRight) / 2]];
+$("v-expr").innerHTML = CUES.map(([n]) => `<span>${n}</span><div class="bar"><i id="cue-${n}"></i></div><span id="cv-${n}">–</span>`).join("");
+let lastTs = -1;
+function loop(){
+  if (!running) return;
+  const m = models[task];
+  if (m && vid.readyState >= 2 && vid.currentTime !== lastTs){
+    lastTs = vid.currentTime;
+    const a = performance.now(), res = m.detectForVideo(vid, a), dt = performance.now() - a;
+    lat.push(dt); if (lat.length > 300) lat.shift();
+    fpsT.push(a); while (fpsT.length && a - fpsT[0] > 1000) fpsT.shift();
+    ov.width = vid.videoWidth; ov.height = vid.videoHeight;
+    const g = ov.getContext("2d"), du = new vision.DrawingUtils(g); g.clearRect(0, 0, ov.width, ov.height);
+    if (task === "hands"){
+      res.landmarks.forEach(lm => { du.drawConnectors(lm, vision.HandLandmarker.HAND_CONNECTIONS, {color:"#7CC4FF", lineWidth:4}); du.drawLandmarks(lm, {color:"#FFFFFF", radius:3}); });
+      $("v-out").textContent = res.landmarks.length ? `${res.landmarks.length} · ${res.landmarks.map(fingersUp).join(" + ")}` : "0";
+    } else {
+      res.faceLandmarks.forEach(lm => { du.drawConnectors(lm, vision.FaceLandmarker.FACE_LANDMARKS_TESSELATION, {color:"rgba(124,196,255,.35)", lineWidth:1}); du.drawConnectors(lm, vision.FaceLandmarker.FACE_LANDMARKS_LIPS, {color:"#FFFFFF", lineWidth:2}); });
+      const c = Object.fromEntries((res.faceBlendshapes?.[0]?.categories ?? []).map(k => [k.categoryName, k.score]));
+      let best = ["–", 0];
+      CUES.forEach(([n, f]) => { const v = res.faceLandmarks.length ? f(c) : 0; $("cue-" + n).style.width = (v * 100).toFixed(0) + "%"; $("cv-" + n).textContent = v.toFixed(2); if (v > best[1]) best = [n, v]; });
+      $("v-out").textContent = res.faceLandmarks.length ? `${res.faceLandmarks.length} · ${best[1] > .35 ? best[0] : "Neutral"}` : "0";
+    }
+    if (lat.length > 10){
+      const s = [...lat].sort((x, y) => x - y);
+      $("v-inf").textContent = `${s[s.length >> 1].toFixed(1)} / ${s[Math.floor(s.length * .95)].toFixed(1)}`;
+      $("v-fps").textContent = fpsT.length;
+      hist(s);
+    }
+  }
+  requestAnimationFrame(loop);
+}
+function hist(s){
+  const svg = $("v-hist"), B = 25, max = 50, bins = new Array(B).fill(0);
+  s.forEach(v => bins[Math.min(B - 1, Math.floor(v / max * B))]++);
+  const top = Math.max(1, ...bins), bw = 380 / B;
+  svg.innerHTML = bins.map((c, i) => `<rect x="${10 + i*bw}" y="${100 - c/top*86}" width="${bw - 2}" height="${c/top*86}" fill="#00539C"/>`).join("")
+    + `<line x1="10" x2="390" y1="100" y2="100" stroke="#D5DEE8"/>`
+    + [0, 10, 20, 30, 40, 50].map(v => `<text x="${10 + v/max*380}" y="116" font-size="10" fill="#7A8591" text-anchor="${v === 50 ? "end" : "middle"}">${v}${v === 50 ? "+ ms" : ""}</text>`).join("")
+    + `<line x1="${10 + 16.7/max*380}" x2="${10 + 16.7/max*380}" y1="8" y2="100" stroke="#C0392B" stroke-dasharray="4 3"/><text x="${14 + 16.7/max*380}" y="16" font-size="10" fill="#C0392B">16.7 ms frame</text>`;
+}
+hist([]);
+</script>
+</body>
+</html>
